@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Blueprint Design System (landing page) ─────────────────────────────── */
+
+.bp-root {
+  --bg: #f5f3ef;
+  --fg: #0f0f0f;
+  --accent: #FF4D00;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Semantic colour helpers */
+.bp-root .bg-background   { background-color: var(--bg); }
+.bp-root .bg-foreground   { background-color: var(--fg); }
+.bp-root .text-foreground { color: var(--fg); }
+.bp-root .text-background { color: var(--bg); }
+.bp-root .text-accent     { color: var(--accent); }
+.bp-root .bg-accent       { background-color: var(--accent); }
+.bp-root .border-accent   { border-color: var(--accent); }
+.bp-root .border-foreground        { border-color: var(--fg); }
+.bp-root .border-foreground\/10    { border-color: rgba(15,15,15,.1); }
+.bp-root .border-foreground\/20    { border-color: rgba(15,15,15,.2); }
+.bp-root .text-muted-foreground    { color: #888; }
+.bp-root .text-secondary           { color: #999; }
+.bp-root .bg-foreground\/5         { background-color: rgba(15,15,15,.05); }
+.bp-root .bg-foreground\/10        { background-color: rgba(15,15,15,.10); }
+
+/* Stroke text */
+.bp-root .text-stroke {
+  -webkit-text-stroke: 2px var(--fg);
+  color: transparent;
+}
+
+/* Fonts */
+.font-display    { font-family: 'Space Grotesk', sans-serif; }
+.font-mono-tech  { font-family: 'Space Mono', monospace; }
+
+/* Blueprint grids */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(15,15,15,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,15,15,.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.blueprint-grid-fine {
+  background-image:
+    linear-gradient(rgba(15,15,15,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,15,15,.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Clip shapes */
+.clip-corner {
+  clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.clip-tag {
+  clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(245,243,239,.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(15,15,15,.1);
+}
+
+/* Accent button */
+.material-hover {
+  background-color: var(--accent);
+  color: #fff;
+  transition: opacity .2s;
+}
+.material-hover:hover { opacity: .88; }
+
+/* Dashboard inherits the same material palette as the public blueprint. */
+.dashboard-root .text-violet-900, .auth-root .text-violet-900 { color: #0f0f0f !important; }
+.dashboard-root .text-violet-700, .dashboard-root .text-violet-600, .dashboard-root .text-violet-500, .dashboard-root .text-violet-400, .auth-root .text-violet-700, .auth-root .text-violet-600, .auth-root .text-violet-500, .auth-root .text-violet-400 { color: #d93f00 !important; }
+.dashboard-root .bg-violet-600, .dashboard-root .bg-violet-500, .auth-root .bg-violet-600, .auth-root .bg-violet-500 { background-color: #FF4D00 !important; }
+.dashboard-root .bg-violet-400, .auth-root .bg-violet-400 { background-color: #ff8a57 !important; }
+.dashboard-root .hover\:bg-violet-700:hover, .auth-root .hover\:bg-violet-700:hover { background-color: #d93f00 !important; }
+.dashboard-root .bg-violet-50, .auth-root .bg-violet-50 { background-color: #fff8f4 !important; }
+.dashboard-root .bg-violet-100, .auth-root .bg-violet-100 { background-color: #ffe2d3 !important; }
+.dashboard-root .border-violet-100, .dashboard-root .border-violet-200, .auth-root .border-violet-100, .auth-root .border-violet-200 { border-color: rgba(15,15,15,.12) !important; }
+.dashboard-root .border-violet-300, .dashboard-root .border-violet-400, .auth-root .border-violet-300, .auth-root .border-violet-400 { border-color: rgba(255,77,0,.45) !important; }
+.dashboard-root .ring-violet-300, .dashboard-root .ring-violet-400, .auth-root .ring-violet-300, .auth-root .ring-violet-400 { --tw-ring-color: rgba(255,77,0,.45) !important; }
+.dashboard-root .shadow-violet-100, .dashboard-root .shadow-violet-200, .auth-root .shadow-violet-100, .auth-root .shadow-violet-200 { --tw-shadow-color: rgba(255,77,0,.16) !important; }
+.dashboard-root .from-violet-400, .dashboard-root .from-violet-600 { --tw-gradient-from: #FF4D00 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(255,77,0,0) var(--tw-gradient-to-position) !important; }
+.dashboard-root .to-violet-600, .dashboard-root .to-violet-800 { --tw-gradient-to: #d93f00 var(--tw-gradient-to-position) !important; }
+.dashboard-root .accent-violet-600, .auth-root .accent-violet-600 { accent-color: #FF4D00 !important; }
+
+/* Configurações: controles reutilizáveis do painel administrativo. */
+.settings-input {
+  width: 100%;
+  border: 1px solid rgba(15,15,15,.16);
+  background: #fff;
+  padding: .7rem .8rem;
+  color: #0f0f0f;
+  font-size: .875rem;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.settings-input-prefix { padding-left: 2.5rem; }
+.settings-input-icon { padding-left: 2.4rem; }
+.settings-input:focus {
+  border-color: #FF4D00;
+  box-shadow: 0 0 0 3px rgba(255,77,0,.12);
+}
+.settings-input:disabled { cursor: not-allowed; background: rgba(15,15,15,.035); color: rgba(15,15,15,.45); }
+.settings-primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #FF4D00;
+  padding: .7rem 1rem;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 700;
+  transition: background-color .15s, opacity .15s;
+}
+.settings-primary-button:hover { background: #d94100; }
+.settings-primary-button:disabled { cursor: not-allowed; opacity: .5; }
+.settings-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border: 1px solid rgba(15,15,15,.16);
+  background: #fff;
+  padding: .65rem .85rem;
+  color: #0f0f0f;
+  font-size: .75rem;
+  font-weight: 700;
+  transition: border-color .15s, background-color .15s;
+}
+.settings-secondary-button:hover { border-color: #FF4D00; background: #fff8f4; }
+
+/* Project-wide legacy colour bridge. Components still using Tailwind's violet
+   utilities render in the Canonê/Cânone material palette instead. */
+body .bg-violet-50 { background-color: #fff8f4 !important; }
+body .bg-violet-100 { background-color: #ffe2d3 !important; }
+body .bg-violet-200 { background-color: #ffcbb4 !important; }
+body .bg-violet-300 { background-color: #ffae8b !important; }
+body .bg-violet-400 { background-color: #ff8a57 !important; }
+body .bg-violet-500, body .bg-violet-600 { background-color: #FF4D00 !important; }
+body .bg-violet-700 { background-color: #d93f00 !important; }
+body .bg-violet-50\/50 { background-color: rgba(255,248,244,.5) !important; }
+body .bg-violet-600\/10 { background-color: rgba(255,77,0,.1) !important; }
+
+body .text-violet-100 { color: #f5f3ef !important; }
+body .text-violet-200 { color: #ffe2d3 !important; }
+body .text-violet-300 { color: #ffae8b !important; }
+body .text-violet-400 { color: #ff8a57 !important; }
+body .text-violet-500, body .text-violet-600 { color: #FF4D00 !important; }
+body .text-violet-700 { color: #d93f00 !important; }
+body .text-violet-800 { color: #9d2e00 !important; }
+body .text-violet-900 { color: #0f0f0f !important; }
+
+body .border-violet-50 { border-color: #fff8f4 !important; }
+body .border-violet-100 { border-color: rgba(15,15,15,.08) !important; }
+body .border-violet-200 { border-color: rgba(15,15,15,.14) !important; }
+body .border-violet-300 { border-color: rgba(255,77,0,.35) !important; }
+body .border-violet-400 { border-color: rgba(255,77,0,.55) !important; }
+body .border-violet-500, body .border-violet-600 { border-color: #FF4D00 !important; }
+body .border-violet-100\/50 { border-color: rgba(15,15,15,.05) !important; }
+
+body .ring-violet-300, body .ring-violet-400 { --tw-ring-color: rgba(255,77,0,.45) !important; }
+body .shadow-violet-100, body .shadow-violet-200 { --tw-shadow-color: rgba(255,77,0,.16) !important; }
+body .accent-violet-600 { accent-color: #FF4D00 !important; }
+body .from-violet-50 { --tw-gradient-from: #fff8f4 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(255,248,244,0) var(--tw-gradient-to-position) !important; }
+body .from-violet-400, body .from-violet-600, body .from-violet-700 { --tw-gradient-from: #FF4D00 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(255,77,0,0) var(--tw-gradient-to-position) !important; }
+body .to-violet-600, body .to-violet-700, body .to-violet-800, body .to-violet-900 { --tw-gradient-to: #d93f00 var(--tw-gradient-to-position) !important; }
+
+body .hover\:bg-violet-50:hover { background-color: #fff8f4 !important; }
+body .hover\:bg-violet-100:hover, body .hover\:bg-violet-200:hover { background-color: #ffe2d3 !important; }
+body .hover\:bg-violet-300:hover, body .hover\:bg-violet-400:hover { background-color: #ffae8b !important; }
+body .hover\:bg-violet-700:hover { background-color: #d93f00 !important; }
+body .hover\:text-violet-500:hover, body .hover\:text-violet-600:hover, body .hover\:text-violet-700:hover { color: #d93f00 !important; }
+body .hover\:text-violet-800:hover { color: #9d2e00 !important; }
+body .hover\:border-violet-200:hover, body .hover\:border-violet-300:hover, body .hover\:border-violet-400:hover, body .hover\:border-violet-500:hover { border-color: #FF4D00 !important; }
+body .focus\:ring-violet-300:focus, body .focus\:ring-violet-400:focus { --tw-ring-color: rgba(255,77,0,.5) !important; }
+body .focus\:border-violet-200:focus, body .focus\:border-violet-300:focus, body .focus\:border-violet-400:focus { border-color: #FF4D00 !important; }
+body .disabled\:bg-violet-300:disabled { background-color: #ffae8b !important; }
+body .disabled\:bg-violet-400:disabled { background-color: #ff8a57 !important; }
+
+/* Animations */
+@keyframes scan {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+.animate-scan { animation: scan 4s linear infinite; }
+
+@keyframes cursor-pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .45; }
+}
+.animate-cursor-pulse { animation: cursor-pulse 2s ease-in-out infinite; }

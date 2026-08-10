@@ -1,0 +1,800 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── NextAuth ───────────────────────────────────────────────────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  ARQUITETO
+  DESIGNER
+  ESTAGIARIO
+  CLIENTE
+}
+
+enum ProjectStatus {
+  BRIEFING
+  CONCEITO
+  ANTEPROJETO
+  EXECUTIVO
+  OBRA
+  ENTREGUE
+  PAUSADO
+  CANCELADO
+}
+
+enum StageStatus {
+  PENDENTE
+  EM_ANDAMENTO
+  APROVACAO
+  APROVADO
+  REPROVADO
+}
+
+enum QuoteStatus {
+  AGUARDANDO
+  RECEBIDA
+  APROVADA
+  REJEITADA
+}
+
+enum QuotePricingMode {
+  UNIT
+  FIXED
+}
+
+enum ChangeRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProjectInvoiceStatus {
+  PENDING
+  PAID
+  VOID
+}
+
+enum InvoiceReminderType {
+  DUE_SOON
+  DUE_TODAY
+  OVERDUE_3
+  OVERDUE_10
+}
+
+enum FileApprovalStatus {
+  PENDING
+  APPROVED
+  CHANGES_REQUESTED
+}
+
+enum ProjectPermission {
+  VIEWER
+  EDITOR
+  MANAGER
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum FormalApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum StudioInvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+// ─── Users & Studio ─────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  authVersion   Int       @default(0)
+  role          Role      @default(ARQUITETO)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  studioMember   StudioMember?
+  timeEntries    TimeEntry[]
+  comments       Comment[]
+  changeRequests ChangeRequest[]
+  messages       Message[]
+  channelMembers ChannelMember[]
+  stageFiles     StageFile[]
+  plannedAllocations PlannedAllocation[]
+  projectMemberships ProjectMember[]
+  projectActivities ProjectActivity[]
+  assignedTasks StageTask[] @relation("TaskAssignee")
+  notifications Notification[]
+  requestedApprovals FormalApproval[] @relation("ApprovalRequester")
+  decidedApprovals FormalApproval[] @relation("ApprovalDecider")
+  sentStudioInvitations StudioInvitation[] @relation("StudioInvitationInviter")
+}
+
+model Studio {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  logoUrl   String?
+  plan      String   @default("free") // free | pro | pro_ai | enterprise
+  approvalThreshold Float? // valor acima do qual cotações exigem aprovação de ADMIN
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members      StudioMember[]
+  projects     Project[]
+  suppliers    Supplier[]
+  subscription Subscription?
+  channels     Channel[]
+  proposals    BudgetProposal[]
+  invitations StudioInvitation[]
+}
+
+model StudioMember {
+  id           String @id @default(cuid())
+  userId       String @unique
+  studioId     String
+  role         Role   @default(ARQUITETO)
+  hourlyCost   Float  @default(0) // custo interno da hora deste colaborador
+  billableRate Float  @default(0) // valor cobrado do cliente pela hora deste colaborador
+  weeklyCapacityHours Float @default(40) // capacidade semanal padrão, usada no dashboard de equipe
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studio   Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+model StudioInvitation {
+  id           String                 @id @default(cuid())
+  studioId     String
+  invitedById  String
+  email        String
+  role         Role                   @default(ARQUITETO)
+  hourlyCost   Float                  @default(0)
+  billableRate Float                  @default(0)
+  status       StudioInvitationStatus @default(PENDING)
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  studio    Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  invitedBy User   @relation("StudioInvitationInviter", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@unique([studioId, email])
+  @@index([email, status, expiresAt])
+}
+
+// ─── Projects ───────────────────────────────────────────────────────────────
+
+model Project {
+  id          String        @id @default(cuid())
+  studioId    String
+  name        String
+  clientName  String
+  clientEmail String?
+  clientPhone String?
+  type        String        @default("residencial")
+  status      ProjectStatus @default(BRIEFING)
+  progress    Int           @default(0)
+  budget      Float         @default(0)
+  spent       Float         @default(0)
+  area        Float?
+  address     String?
+  startDate   DateTime?
+  endDate     DateTime?
+  description String?       @db.Text
+  tags        String[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  studio      Studio       @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  stages      Stage[]
+  channels    Channel[]
+  proposals   BudgetProposal[]
+  timeEntries   TimeEntry[]
+  quotes        Quote[]
+  quoteRequests QuoteRequest[]
+  comments      Comment[]
+  changeRequests ChangeRequest[]
+  invoices      ProjectInvoice[]
+  members       ProjectMember[]
+  activities    ProjectActivity[]
+  tasks         StageTask[]
+  approvals     FormalApproval[]
+  briefing    Briefing?
+  clientToken    ClientToken?
+  briefingToken  BriefingToken?
+}
+
+model Stage {
+  id          String      @id @default(cuid())
+  projectId   String
+  name        String
+  description String?     @db.Text
+  status      StageStatus @default(PENDENTE)
+  progress    Int         @default(0)
+  order       Int         @default(0)
+  estimatedHours Float?   // horas previstas para esta etapa — alimenta comparação previsto vs. realizado
+  startDate   DateTime?
+  endDate     DateTime?
+  dependsOnIds String[]    @default([])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  deliverables Deliverable[]
+  files        StageFile[]
+  comments     Comment[]
+  timeEntries  TimeEntry[]
+  plannedAllocations PlannedAllocation[]
+  tasks        StageTask[]
+}
+
+model StageTask {
+  id           String       @id @default(cuid())
+  projectId    String
+  stageId      String
+  title        String
+  description  String?      @db.Text
+  status       TaskStatus   @default(TODO)
+  priority     TaskPriority @default(MEDIUM)
+  dueDate      DateTime?
+  assignedToId String?
+  completedAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  stage   Stage   @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  assignedTo User? @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  checklist TaskChecklist[]
+  @@index([projectId, status, dueDate])
+  @@index([assignedToId, status])
+}
+
+model TaskChecklist {
+  id        String   @id @default(cuid())
+  taskId    String
+  label     String
+  completed Boolean  @default(false)
+  order     Int      @default(0)
+  task StageTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  projectId String?
+  type      String
+  title     String
+  body      String
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, readAt, createdAt])
+}
+
+model FormalApproval {
+  id            String               @id @default(cuid())
+  projectId     String
+  stageId       String?
+  title         String
+  documentUrl   String?
+  status        FormalApprovalStatus @default(PENDING)
+  requestedById String
+  decidedById   String?
+  signerName    String?
+  signerIp      String?
+  feedback      String?              @db.Text
+  decidedAt     DateTime?
+  createdAt     DateTime             @default(now())
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requestedBy User @relation("ApprovalRequester", fields: [requestedById], references: [id], onDelete: Cascade)
+  decidedBy User? @relation("ApprovalDecider", fields: [decidedById], references: [id], onDelete: SetNull)
+  @@index([projectId, status])
+}
+
+model ProjectMember {
+  id         String            @id @default(cuid())
+  projectId  String
+  userId     String
+  permission ProjectPermission @default(EDITOR)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@index([userId])
+}
+
+model ProjectActivity {
+  id        String   @id @default(cuid())
+  projectId String
+  actorId   String?
+  type      String
+  message   String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  actor   User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt])
+}
+
+model Deliverable {
+  id        String   @id @default(cuid())
+  stageId   String
+  name      String
+  done      Boolean  @default(false)
+  fileUrl   String?
+  fileSize  Int?
+  mimeType  String?
+  uploadedBy String?   // "team" | "client"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stage Stage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  files StageFile[]
+}
+
+// ─── Briefing ───────────────────────────────────────────────────────────────
+
+model Briefing {
+  id        String   @id @default(cuid())
+  projectId String   @unique
+  data      Json     // stores all briefing answers as JSON
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// ─── Time Tracking ──────────────────────────────────────────────────────────
+
+model TimeEntry {
+  id          String   @id @default(cuid())
+  projectId   String
+  stageId     String?  // vincula a hora a uma etapa específica, não só ao projeto
+  userId      String
+  date        DateTime @default(now())
+  hours       Float
+  description String
+  billable    Boolean  @default(true)
+  category    String   @default("Projeto")
+  hourlyCost   Float @default(0) // snapshot do custo interno no momento do lançamento
+  billableRate Float @default(0) // snapshot do valor cobrado no momento do lançamento
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  stage   Stage?  @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Carga futura alocada a uma pessoa em uma etapa. O valor representa a
+// expectativa total da semana, não um lançamento de horas realizadas.
+model PlannedAllocation {
+  id           String   @id @default(cuid())
+  stageId      String
+  userId       String
+  weekStart    DateTime
+  plannedHours Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  stage Stage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([stageId, userId, weekStart])
+  @@index([userId, weekStart])
+  @@index([weekStart])
+}
+
+// ─── Quotes & Suppliers ─────────────────────────────────────────────────────
+
+model Supplier {
+  id        String   @id @default(cuid())
+  studioId  String
+  name      String
+  category  String
+  contact   String?
+  email     String?
+  phone     String?
+  rating    Float    @default(0) // calculado automaticamente — ver recalculateSupplierRating()
+  notes     String?  @db.Text
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  studio Studio  @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  quotes Quote[]
+}
+
+model Quote {
+  id          String      @id @default(cuid())
+  projectId   String
+  supplierId  String
+  quoteRequestId String?
+  status      QuoteStatus @default(AGUARDANDO)
+  total       Float       @default(0)
+  currency    String      @default("BRL")
+  subtotalCents     Int   @default(0)
+  freightCents      Int   @default(0)
+  installationCents Int   @default(0)
+  discountCents     Int   @default(0)
+  taxCents          Int   @default(0)
+  totalCents        Int   @default(0)
+  validUntil  DateTime?
+  promisedDeliveryDate DateTime?
+  actualDeliveryDate   DateTime?
+  approvedById         String?
+  supplierToken        String?   @unique @default(cuid()) // token público para o fornecedor responder sem login
+  supplierViewedAt     DateTime? // quando o fornecedor abriu o link pela primeira vez
+  notes       String?     @db.Text
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  supplier     Supplier      @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  quoteRequest QuoteRequest? @relation(fields: [quoteRequestId], references: [id], onDelete: SetNull)
+  items        QuoteItem[]
+}
+
+// Uma "rodada de cotação": define itens desejados → distribui para N
+// fornecedores → compara respostas lado a lado.
+model QuoteRequest {
+  id        String   @id @default(cuid())
+  projectId String
+  studioId  String
+  title     String
+  deadline  DateTime?
+  status    String   @default("OPEN")  // OPEN | CLOSED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  items   QuoteRequestItem[]
+  quotes  Quote[]
+}
+
+model QuoteRequestItem {
+  id             String @id @default(cuid())
+  quoteRequestId String
+  name           String
+  qty            Float
+  unit           String @default("un")
+
+  quoteRequest QuoteRequest @relation(fields: [quoteRequestId], references: [id], onDelete: Cascade)
+}
+
+model QuoteItem {
+  id        String @id @default(cuid())
+  quoteId   String
+  name      String
+  qty       Float
+  unit      String @default("un")
+  unitPrice Float
+  total     Float
+  pricingMode    QuotePricingMode @default(UNIT)
+  unitPriceCents Int              @default(0)
+  totalCents     Int              @default(0)
+
+  quote Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+}
+
+// ─── Comments ───────────────────────────────────────────────────────────────
+
+model Comment {
+  id        String   @id @default(cuid())
+  projectId String
+  stageId   String?
+  userId    String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  stage   Stage?  @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Alterações de escopo precisam ter impacto e decisão rastreáveis.
+model ChangeRequest {
+  id             String              @id @default(cuid())
+  projectId      String
+  requestedById  String
+  title          String
+  description    String              @db.Text
+  impactHours    Float               @default(0)
+  impactAmount   Float               @default(0)
+  impactDays     Int                 @default(0)
+  status         ChangeRequestStatus @default(PENDING)
+  clientFeedback String?             @db.Text
+  decidedAt      DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requestedBy User    @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+}
+
+// Contas a receber do cliente do projeto; independente do billing do Canonê.
+model ProjectInvoice {
+  id          String               @id @default(cuid())
+  projectId   String
+  description String
+  amountCents Int
+  issueDate   DateTime             @default(now())
+  dueDate     DateTime
+  status      ProjectInvoiceStatus @default(PENDING)
+  paidAt      DateTime?
+  notes       String?              @db.Text
+  paymentInstructions String?      @db.Text
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  project   Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reminders InvoiceReminder[]
+}
+
+// Histórico idempotente dos lembretes enviados ao cliente para uma cobrança.
+model InvoiceReminder {
+  id        String              @id @default(cuid())
+  invoiceId String
+  type      InvoiceReminderType
+  email     String
+  sentAt    DateTime            @default(now())
+
+  invoice ProjectInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([invoiceId, type])
+  @@index([sentAt])
+}
+
+// ─── Billing ────────────────────────────────────────────────────────────────
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+  INCOMPLETE
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  studioId             String             @unique
+  stripeCustomerId     String             @unique
+  stripeSubscriptionId String?            @unique
+  stripePriceId        String?
+  plan                 String             @default("free")  // free | pro | pro_ai | enterprise
+  status               SubscriptionStatus @default(TRIALING)
+  currentPeriodStart   DateTime?
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+  trialEnd             DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+// ─── Client Portal Token ─────────────────────────────────────────────────────
+
+model BriefingToken {
+  id        String   @id @default(cuid())
+  projectId String   @unique
+  token     String   @unique @default(cuid())
+  active    Boolean  @default(true)
+  expiresAt DateTime?
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ClientToken {
+  id        String   @id @default(cuid())
+  projectId String   @unique
+  token     String   @unique @default(cuid())
+  active    Boolean  @default(true)
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// ─── Messaging ───────────────────────────────────────────────────────────────
+
+enum ChannelType {
+  TEAM       // internal team channel
+  PROJECT    // project-scoped team channel  
+  CLIENT     // team ↔ client channel (visible in portal)
+}
+
+enum MessageType {
+  TEXT
+  FILE
+  STATUS_UPDATE   // automated: "Stage X was approved"
+  SYSTEM          // automated: "User X joined"
+}
+
+model Channel {
+  id        String      @id @default(cuid())
+  studioId  String
+  projectId String?     // null = studio-wide channel
+  name      String
+  type      ChannelType @default(TEAM)
+  createdAt DateTime    @default(now())
+
+  studio   Studio    @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  project  Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  messages Message[]
+  members  ChannelMember[]
+}
+
+model ChannelMember {
+  id        String   @id @default(cuid())
+  channelId String
+  userId    String
+  lastRead  DateTime @default(now())
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, userId])
+}
+
+model Message {
+  id          String      @id @default(cuid())
+  channelId   String
+  userId      String
+  content     String      @db.Text
+  type        MessageType @default(TEXT)
+  fileUrl     String?
+  fileName    String?
+  isFromClient Boolean    @default(false)
+  clientName  String?     // name when sent from client portal
+  createdAt   DateTime    @default(now())
+  editedAt    DateTime?
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Budget Calculator ────────────────────────────────────────────────────────
+
+model BudgetProposal {
+  id          String   @id @default(cuid())
+  projectId   String
+  studioId    String
+  title       String
+  area        Float?
+  totalHours  Float    @default(0)
+  hourlyRate  Float    @default(0)
+  areaRate    Float    @default(0)
+  subtotal    Float    @default(0)
+  discount    Float    @default(0)
+  indirectCostPct Float @default(0) // custos indiretos do escritório, rateados (%)
+  taxPct          Float @default(0) // impostos (ISS/Simples) (%)
+  riskReservePct   Float @default(0) // reserva de risco (%)
+  estimatedCost    Float @default(0) // custo interno previsto (usado no simulador de lucro)
+  total       Float    @default(0)
+  currency    String   @default("BRL")
+  validDays   Int      @default(30)
+  notes       String?  @db.Text
+  aiGenerated Boolean  @default(false)
+  tier        String?  // economica | intermediaria | premium
+  proposalGroupId String? // agrupa as 3 versões geradas a partir do mesmo briefing
+  status      String   @default("draft") // draft | sent | accepted | rejected
+  sentAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  studio  Studio         @relation(fields: [studioId],  references: [id], onDelete: Cascade)
+  items   BudgetItem[]
+}
+
+model BudgetItem {
+  id          String  @id @default(cuid())
+  proposalId  String
+  category    String
+  description String
+  unit        String  @default("h")
+  qty         Float
+  unitPrice   Float
+  total       Float
+
+  proposal BudgetProposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
+}
+
+// ─── Stage Files (entregáveis com arquivos reais) ─────────────────────────────
+
+model StageFile {
+  id           String   @id @default(cuid())
+  stageId      String
+  deliverableId String?
+  uploadedById String
+  name         String
+  url          String
+  size         Int?
+  mimeType     String?
+  description  String?
+  visibleToClient Boolean @default(true)
+  version      Int                @default(1)
+  replacesFileId String?
+  approvalStatus FileApprovalStatus @default(PENDING)
+  clientFeedback String?          @db.Text
+  reviewedAt   DateTime?
+  createdAt    DateTime @default(now())
+
+  stage        Stage       @relation(fields: [stageId],        references: [id], onDelete: Cascade)
+  deliverable  Deliverable? @relation(fields: [deliverableId], references: [id], onDelete: SetNull)
+  uploadedBy   User         @relation(fields: [uploadedById],  references: [id], onDelete: Cascade)
+}
