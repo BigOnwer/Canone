@@ -1,3 +1,5 @@
+import BrandLogo from "@/app/components/BrandLogo";
+
 const footerSections: Record<string, string[]> = {
   Plataforma: ["Blueprint Intelligence", "Gestão de Projetos", "Colaboração em Tempo Real", "Cronograma BIM"],
   Empresa:    ["Sobre o Cânone", "Manifesto", "Carreiras", "Imprensa"],
@@ -60,10 +62,8 @@ export default function BlueprintFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pt-8 border-t border-background/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 border-2 border-background relative">
-              <div className="absolute inset-1 bg-accent" />
-            </div>
-            <span className="font-display font-bold text-2xl tracking-tight">CÂNONE DIGITAL</span>
+            <BrandLogo size={44} className="h-11 w-11 bg-white" />
+            <span className="font-display font-bold text-2xl tracking-tight">CANONÊ DIGITAL</span>
           </div>
           <div className="font-mono-tech text-[10px] uppercase tracking-widest text-background/40">
             © 2026 / Blueprint Intelligence / Todos os direitos reservados

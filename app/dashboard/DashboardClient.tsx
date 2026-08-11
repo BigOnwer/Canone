@@ -69,7 +69,7 @@ export default function DashboardClient({ session }: Props) {
   };
 
   return (
-    <div className="dashboard-root flex min-h-screen bg-[#f5f3ef] text-[#0f0f0f]">
+    <div className="dashboard-root flex min-h-screen bg-[#f5f3ef] text-[#0f0f0f] lg:h-screen lg:overflow-hidden">
       <Sidebar
         currentPage={currentPage}
         onNavigate={(page, id) => navigate(page as Page, id)}
@@ -78,7 +78,7 @@ export default function DashboardClient({ session }: Props) {
         onOpenTutorial={() => setTutorialOpen(true)}
         accessPlan={accessPlan}
       />
-      <main className="flex-1 overflow-auto min-h-screen blueprint-grid-fine">
+      <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 pt-16 blueprint-grid-fine lg:pb-0 lg:pt-0">
         {currentPage === "dashboard" && (
           <Dashboard
             onNavigate={(page, id) => navigate(page as Page, id)}

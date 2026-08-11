@@ -122,7 +122,7 @@ export default function NotificationCenter({ collapsed, onNavigate }: Notificati
       </button>
 
       {open && (
-        <div className="absolute bottom-0 left-[calc(100%+12px)] z-50 w-[min(390px,calc(100vw-90px))] overflow-hidden border border-black/15 bg-[#f5f3ef] text-[#0f0f0f] shadow-2xl">
+        <div className="fixed inset-x-3 top-20 z-50 max-h-[calc(100dvh-7rem)] overflow-hidden border border-black/15 bg-[#f5f3ef] text-[#0f0f0f] shadow-2xl lg:absolute lg:inset-x-auto lg:bottom-0 lg:left-[calc(100%+12px)] lg:top-auto lg:w-[min(390px,calc(100vw-90px))]">
           <div className="flex items-center justify-between border-b border-black/10 bg-white px-4 py-3.5">
             <div><p className="font-display text-sm font-bold">Notificações</p><p className="mt-0.5 text-[10px] text-black/45">Atualização automática a cada 30 segundos</p></div>
             <div className="flex items-center gap-1">

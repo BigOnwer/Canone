@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api, type Project } from "../lib/api-client";
-import { Globe, ExternalLink, Loader2, Building2, Link2, ChevronDown } from "lucide-react";
+import { Globe, Loader2, ChevronDown } from "lucide-react";
 import ClientPortalManager from "./ClientPortalManager";
 
 export default function ClientPortal() {
@@ -23,10 +23,11 @@ export default function ClientPortal() {
   );
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-violet-900">Portal do Cliente</h1>
-        <p className="text-slate-400 text-sm mt-0.5">
+    <div className="mx-auto max-w-4xl p-4 sm:p-6">
+      <div className="mb-5 sm:mb-6">
+        <p className="font-mono-tech text-[9px] tracking-[0.18em] text-[#FF4D00]">ACESSO EXTERNO</p>
+        <h1 className="mt-1 font-display text-2xl font-bold text-violet-900 sm:text-3xl">Portal do Cliente</h1>
+        <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500 sm:text-sm">
           Compartilhe o progresso do projeto com seu cliente via link exclusivo
         </p>
       </div>
@@ -40,7 +41,7 @@ export default function ClientPortal() {
       ) : (
         <div className="space-y-5">
           {/* Project selector */}
-          <div className="bg-white rounded-2xl border border-violet-100 p-4">
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
             <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
               Selecionar projeto
             </label>
@@ -48,7 +49,7 @@ export default function ClientPortal() {
               <select
                 value={selected?.id ?? ""}
                 onChange={e => setSelected(projects.find(p => p.id === e.target.value) ?? null)}
-                className="w-full appearance-none border border-violet-200 rounded-xl px-4 py-3 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-violet-300 font-medium pr-10"
+                className="min-h-12 w-full appearance-none rounded-xl border border-violet-200 bg-white px-4 pr-10 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-300"
               >
                 {projects.map(p => (
                   <option key={p.id} value={p.id}>{p.name} — {p.clientName}</option>
@@ -60,10 +61,10 @@ export default function ClientPortal() {
 
           {/* Portal manager */}
           {selected && (
-            <div className="bg-white rounded-2xl border border-violet-100 p-5">
-              <div className="flex items-center gap-2 mb-5">
+            <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
+              <div className="mb-5 flex min-w-0 items-center gap-2">
                 <Globe size={16} className="text-violet-500" />
-                <h2 className="font-bold text-violet-900">
+                <h2 className="truncate font-bold text-violet-900">
                   Portal — {selected.name}
                 </h2>
               </div>
@@ -72,9 +73,9 @@ export default function ClientPortal() {
           )}
 
           {/* How it works */}
-          <div className="bg-violet-50 rounded-2xl border border-violet-100 p-5">
+          <div className="rounded-2xl border border-violet-100 bg-violet-50 p-4 sm:p-5">
             <h3 className="font-bold text-violet-900 text-sm mb-4">Como funciona</h3>
-            <div className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {[
                 { step: "1", text: "Ative o portal para o projeto desejado" },
                 { step: "2", text: "Copie o link exclusivo gerado" },

@@ -2,11 +2,12 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useParams } from "next/navigation";
 import {
-  Building2, CheckCircle2, Circle, Zap, AlertCircle, XCircle,
+  CheckCircle2, Circle, Zap, AlertCircle, XCircle,
   MessageSquare, ThumbsUp, ThumbsDown, Loader2, Send, Download,
   Calendar, MapPin, FileText, Clock, Star, ArrowRight, Lock,
-  RefreshCw, ChevronRight, ChevronLeft, Image, File as FileIcon,
+  RefreshCw, ChevronRight, ChevronLeft, Image as ImageIcon, File as FileIcon,
 } from "lucide-react";
+import BrandLogo from "@/app/components/BrandLogo";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface StageFile {
@@ -34,11 +35,12 @@ interface ChangeRequest {
   status: "PENDING"|"APPROVED"|"REJECTED"; clientFeedback?: string | null; createdAt: string;
   requestedBy?: { name?: string | null };
 }
+type BriefingValue = string | string[] | number | null | undefined;
 interface Project {
   id: string; name: string; clientName: string; type: string; status: string;
   progress: number; area?: number; address?: string;
   startDate?: string; endDate?: string; description?: string;
-  stages: Stage[]; hasBriefing: boolean; briefingData: any; changeRequests: ChangeRequest[];
+  stages: Stage[]; hasBriefing: boolean; briefingData: Record<string, BriefingValue> | null; changeRequests: ChangeRequest[];
 }
 interface Studio { name: string; logoUrl?: string; }
 
@@ -99,7 +101,7 @@ function Arc({ value, size=110 }: { value: number; size?: number }) {
 }
 
 function fileTypeIcon(mime?: string) {
-  if (mime?.startsWith("image/")) return <Image size={16} className="text-blue-500"/>;
+  if (mime?.startsWith("image/")) return <ImageIcon size={16} className="text-blue-500"/>;
   return <FileIcon size={16} className="text-violet-500"/>;
 }
 
@@ -126,18 +128,18 @@ function ApprovalModal({ stage, clientName, token, onDone, onClose }: {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       onDone(stage.id, action);
-    } catch(e: any) { setError(e.message); }
+    } catch(e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível registrar sua decisão."); }
     finally { setLoading(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl">
-        <div className="p-6 border-b border-violet-100">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-lg overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl">
+        <div className="border-b border-violet-100 p-4 sm:p-6">
           <h3 className="font-bold text-violet-900 text-lg">Revisar: {stage.name}</h3>
           <p className="text-slate-500 text-sm mt-1">Analise os entregáveis e registre sua decisão</p>
         </div>
-        <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div className="max-h-[calc(92dvh-11rem)] space-y-4 overflow-y-auto p-4 sm:max-h-[70vh] sm:p-6">
           {/* Files */}
           {stage.files.length > 0 && (
             <div>
@@ -175,11 +177,11 @@ function ApprovalModal({ stage, clientName, token, onDone, onClose }: {
           <div>
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Sua decisão *</p>
             <div className="grid grid-cols-2 gap-3">
-              <button onClick={()=>setAction("approve")} className={`p-4 rounded-xl border-2 text-sm font-semibold flex flex-col items-center gap-2 transition-all ${action==="approve"?"border-green-500 bg-green-50 text-green-700":"border-slate-200 text-slate-500 hover:border-green-300"}`}>
+              <button onClick={()=>setAction("approve")} className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border-2 p-3 text-sm font-semibold transition-all sm:p-4 ${action==="approve"?"border-green-500 bg-green-50 text-green-700":"border-slate-200 text-slate-500 hover:border-green-300"}`}>
                 <ThumbsUp size={22} className={action==="approve"?"text-green-600":"text-slate-300"}/>
                 Aprovar etapa
               </button>
-              <button onClick={()=>setAction("reject")} className={`p-4 rounded-xl border-2 text-sm font-semibold flex flex-col items-center gap-2 transition-all ${action==="reject"?"border-red-400 bg-red-50 text-red-600":"border-slate-200 text-slate-500 hover:border-red-300"}`}>
+              <button onClick={()=>setAction("reject")} className={`flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border-2 p-3 text-sm font-semibold transition-all sm:p-4 ${action==="reject"?"border-red-400 bg-red-50 text-red-600":"border-slate-200 text-slate-500 hover:border-red-300"}`}>
                 <ThumbsDown size={22} className={action==="reject"?"text-red-500":"text-slate-300"}/>
                 Solicitar alterações
               </button>
@@ -192,14 +194,14 @@ function ApprovalModal({ stage, clientName, token, onDone, onClose }: {
             </label>
             <textarea value={feedback} onChange={e=>setFeedback(e.target.value)} rows={3}
               placeholder={action==="reject"?"Ex: Gostaria de alterar as cores da sala e reposicionar a cozinha...":"Alguma observação sobre esta etapa?"}
-              className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 resize-none"/>
+              className="w-full resize-none rounded-xl border border-violet-200 px-4 py-3 text-base placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
           </div>
           {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-3 py-2">{error}</p>}
         </div>
-        <div className="p-6 pt-0 flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 border border-slate-200 rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-50">Cancelar</button>
+        <div className="flex gap-3 border-t border-violet-100 bg-white p-4 sm:border-0 sm:p-6 sm:pt-0">
+          <button onClick={onClose} className="min-h-12 flex-1 rounded-xl border border-slate-200 text-sm font-semibold text-slate-500 hover:bg-slate-50">Cancelar</button>
           <button onClick={submit} disabled={!action||loading}
-            className={`flex-1 py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-40 ${action==="approve"?"bg-green-600 hover:bg-green-700":"bg-violet-600 hover:bg-violet-700"}`}>
+            className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-2 text-sm font-semibold text-white disabled:opacity-40 ${action==="approve"?"bg-green-600 hover:bg-green-700":"bg-violet-600 hover:bg-violet-700"}`}>
             {loading?<><Loader2 size={14} className="animate-spin"/>Enviando...</>:
              action==="approve"?<><CheckCircle2 size={14}/>Confirmar aprovação</>:
              action==="reject"?<><XCircle size={14}/>Solicitar alterações</>:"Selecione uma opção"}
@@ -212,10 +214,10 @@ function ApprovalModal({ stage, clientName, token, onDone, onClose }: {
 
 // ── Briefing Form ─────────────────────────────────────────────────────────────
 function BriefingForm({ token, clientName, existingData, onSaved }: {
-  token: string; clientName: string; existingData: any; onSaved: (data: any) => void;
+  token: string; clientName: string; existingData: Record<string, BriefingValue> | null; onSaved: (data: Record<string, BriefingValue>) => void;
 }) {
   const [step, setStep] = useState(0);
-  const [formData, setFormData] = useState<Record<string,any>>(existingData ?? {});
+  const [formData, setFormData] = useState<Record<string, BriefingValue>>(existingData ?? {});
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -223,7 +225,7 @@ function BriefingForm({ token, clientName, existingData, onSaved }: {
   const section = BRIEFING_SECTIONS[step];
   const total = BRIEFING_SECTIONS.length;
 
-  const set = (key: string, val: any) => setFormData(p => ({ ...p, [key]: val }));
+  const set = (key: string, val: BriefingValue) => setFormData(p => ({ ...p, [key]: val }));
   const toggleMulti = (key: string, opt: string) => {
     const cur = formData[key] as string[] ?? [];
     set(key, cur.includes(opt) ? cur.filter(v=>v!==opt) : [...cur, opt]);
@@ -238,7 +240,7 @@ function BriefingForm({ token, clientName, existingData, onSaved }: {
       });
       if (!res.ok) { const d = await res.json(); throw new Error(d.error); }
       if (final) { setSaved(true); onSaved(formData); }
-    } catch(e: any) { setError(e.message); }
+    } catch(e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível salvar o briefing."); }
     finally { setSaving(false); }
   };
 
@@ -278,26 +280,26 @@ function BriefingForm({ token, clientName, existingData, onSaved }: {
             {field.type === "text" && (
               <input value={formData[field.id] ?? ""} onChange={e=>set(field.id,e.target.value)}
                 placeholder={field.placeholder}
-                className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+                className="min-h-12 w-full rounded-xl border border-violet-200 px-4 text-base placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
             )}
             {field.type === "number" && (
               <input type="number" value={formData[field.id] ?? ""} onChange={e=>set(field.id,e.target.value)}
                 placeholder={field.placeholder}
-                className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+                className="min-h-12 w-full rounded-xl border border-violet-200 px-4 text-base placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
             )}
             {field.type === "date" && (
               <input type="date" value={formData[field.id] ?? ""} onChange={e=>set(field.id,e.target.value)}
-                className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+                className="min-h-12 w-full rounded-xl border border-violet-200 px-4 text-base focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
             )}
             {field.type === "textarea" && (
               <textarea value={formData[field.id] ?? ""} onChange={e=>set(field.id,e.target.value)}
                 placeholder={field.placeholder} rows={3}
-                className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 resize-none"/>
+                className="w-full resize-none rounded-xl border border-violet-200 px-4 py-3 text-base placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
             )}
             {field.type === "select" && (
               <div className="relative">
                 <select value={formData[field.id] ?? ""} onChange={e=>set(field.id,e.target.value)}
-                  className="w-full appearance-none border border-violet-200 rounded-xl px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
+                  className="min-h-12 w-full appearance-none rounded-xl border border-violet-200 bg-white px-4 text-base focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm">
                   <option value="">Selecione...</option>
                   {field.options?.map(o => <option key={o}>{o}</option>)}
                 </select>
@@ -309,7 +311,7 @@ function BriefingForm({ token, clientName, existingData, onSaved }: {
                   const selected = (formData[field.id] as string[] ?? []).includes(opt);
                   return (
                     <button key={opt} onClick={() => toggleMulti(field.id, opt)}
-                      className={`px-3 py-1.5 rounded-xl text-sm font-medium border transition-all ${selected?"bg-violet-600 text-white border-violet-600":"bg-white text-slate-600 border-violet-200 hover:border-violet-400"}`}>
+                      className={`min-h-10 rounded-xl border px-3 py-1.5 text-sm font-medium transition-all ${selected?"bg-violet-600 text-white border-violet-600":"bg-white text-slate-600 border-violet-200 hover:border-violet-400"}`}>
                       {selected && <CheckCircle2 size={11} className="inline mr-1"/>}{opt}
                     </button>
                   );
@@ -322,20 +324,20 @@ function BriefingForm({ token, clientName, existingData, onSaved }: {
 
       {error && <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl px-3 py-2 mt-4">{error}</p>}
 
-      <div className="flex items-center justify-between mt-8 pt-5 border-t border-violet-100">
+      <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t border-violet-100 pt-5">
         <button onClick={() => setStep(s=>Math.max(0,s-1))} disabled={step===0}
-          className="flex items-center gap-1.5 px-4 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500 hover:bg-violet-50 disabled:opacity-40">
+          className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-violet-200 px-3 text-sm font-semibold text-slate-500 hover:bg-violet-50 disabled:opacity-40">
           <ChevronLeft size={15}/> Anterior
         </button>
         <span className="text-xs text-slate-400">{step+1} de {total}</span>
         {step < total-1 ? (
           <button onClick={next} disabled={saving}
-            className="flex items-center gap-1.5 px-5 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:opacity-50">
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-violet-600 px-3 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50">
             {saving?<Loader2 size={14} className="animate-spin"/>:<>Próximo<ChevronRight size={15}/></>}
           </button>
         ) : (
           <button onClick={finish} disabled={saving}
-            className="flex items-center gap-2 px-5 py-2.5 bg-green-600 text-white rounded-xl text-sm font-semibold hover:bg-green-700 disabled:opacity-50">
+            className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-green-600 px-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50">
             {saving?<Loader2 size={14} className="animate-spin"/>:<><CheckCircle2 size={14}/>Enviar briefing</>}
           </button>
         )}
@@ -351,8 +353,7 @@ function PortalChat({ token, clientName }: { token: string; clientName: string }
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const pollRef = useRef<NodeJS.Timeout|null>(null);
-  const stageId = undefined; // general project comment
+  const pollRef = useRef<number | null>(null);
 
   const fetchMessages = useCallback(async () => {
     const res = await fetch(`/api/client-portal/${token}/messages`);
@@ -364,9 +365,12 @@ function PortalChat({ token, clientName }: { token: string; clientName: string }
   }, [token]);
 
   useEffect(() => {
-    fetchMessages();
-    pollRef.current = setInterval(fetchMessages, 4000);
-    return () => { if (pollRef.current) clearInterval(pollRef.current); };
+    const frame = window.requestAnimationFrame(() => void fetchMessages());
+    pollRef.current = window.setInterval(() => void fetchMessages(), 4000);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      if (pollRef.current) window.clearInterval(pollRef.current);
+    };
   }, [fetchMessages]);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages.length]);
@@ -389,7 +393,7 @@ function PortalChat({ token, clientName }: { token: string; clientName: string }
   };
 
   return (
-    <div className="flex flex-col" style={{height:"380px"}}>
+    <div className="flex h-[min(58dvh,430px)] min-h-[340px] flex-col sm:h-[430px]">
       <div className="flex-1 overflow-y-auto px-1 py-2 space-y-3">
         {loading ? (
           <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-violet-300"/></div>
@@ -420,12 +424,12 @@ function PortalChat({ token, clientName }: { token: string; clientName: string }
         )}
         <div ref={bottomRef}/>
       </div>
-      <form onSubmit={send} className="flex gap-2 pt-3 border-t border-violet-100 mt-2">
+      <form onSubmit={send} className="mt-2 flex gap-2 border-t border-violet-100 pt-3">
         <input value={text} onChange={e=>setText(e.target.value)}
           placeholder="Escreva para a equipe..." disabled={sending}
-          className="flex-1 border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-violet-200 px-3 text-base focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
         <button type="submit" disabled={!text.trim()||sending}
-          className="w-10 h-10 bg-violet-600 hover:bg-violet-700 disabled:bg-violet-300 text-white rounded-xl flex items-center justify-center">
+          className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-violet-600 text-white hover:bg-violet-700 disabled:bg-violet-300">
           {sending?<Loader2 size={14} className="animate-spin"/>:<Send size={14}/>}
         </button>
       </form>
@@ -452,7 +456,7 @@ function FileReviewActions({ file, token, onReviewed }: { file: StageFile; token
   };
   if (file.approvalStatus === "APPROVED") return <span className="text-xs text-green-700 font-semibold">Arquivo aprovado</span>;
   if (file.approvalStatus === "CHANGES_REQUESTED") return <span className="text-xs text-amber-700 font-semibold">Ajustes enviados</span>;
-  return <div className="mt-2"><div className="flex gap-2"><button onClick={() => submit("approve")} disabled={saving} className="text-xs text-green-700 border border-green-200 px-2 py-1 hover:bg-green-50">Aprovar arquivo</button><button onClick={() => setRequestingChanges((value) => !value)} disabled={saving} className="text-xs text-amber-700 border border-amber-200 px-2 py-1 hover:bg-amber-50">Pedir ajustes</button></div>{requestingChanges && <div className="mt-2"><textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} placeholder="Quais ajustes você precisa?" className="w-full border border-violet-200 rounded-lg p-2 text-xs" /><button onClick={() => submit("requestChanges")} disabled={saving} className="mt-1 text-xs bg-amber-500 text-white px-2.5 py-1.5">Enviar solicitação</button></div>}{error && <p className="text-xs text-red-600 mt-1">{error}</p>}</div>;
+  return <div className="mt-3"><div className="grid grid-cols-2 gap-2"><button onClick={() => submit("approve")} disabled={saving} className="min-h-10 rounded-lg border border-green-200 px-2 text-xs font-semibold text-green-700 hover:bg-green-50">Aprovar arquivo</button><button onClick={() => setRequestingChanges((value) => !value)} disabled={saving} className="min-h-10 rounded-lg border border-amber-200 px-2 text-xs font-semibold text-amber-700 hover:bg-amber-50">Pedir ajustes</button></div>{requestingChanges && <div className="mt-2"><textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} placeholder="Quais ajustes você precisa?" className="w-full rounded-lg border border-violet-200 p-2 text-base sm:text-xs" /><button onClick={() => submit("requestChanges")} disabled={saving} className="mt-1 min-h-10 rounded-lg bg-amber-500 px-3 text-xs font-semibold text-white">Enviar solicitação</button></div>}{error && <p className="mt-1 text-xs text-red-600">{error}</p>}</div>;
 }
 
 function ChangeApprovalCard({ change, token, onDecided }: { change: ChangeRequest; token: string; onDecided: (id: string, status: ChangeRequest["status"], feedback: string) => void }) {
@@ -473,7 +477,7 @@ function ChangeApprovalCard({ change, token, onDecided }: { change: ChangeReques
     finally { setSaving(false); }
   };
 
-  return <article className="bg-white rounded-2xl border-2 border-amber-300 p-5"><div className="flex items-center gap-2 text-amber-800"><AlertCircle size={17} /><span className="font-bold text-sm">Alteração de escopo para sua decisão</span></div><h3 className="font-bold text-violet-900 mt-3">{change.title}</h3><p className="text-sm text-slate-600 mt-1 whitespace-pre-wrap">{change.description}</p><div className="grid grid-cols-3 gap-2 mt-4 text-center"><div className="bg-violet-50 p-2"><p className="text-lg font-bold text-violet-800">+{change.impactHours}h</p><p className="text-[10px] text-slate-500">horas</p></div><div className="bg-violet-50 p-2"><p className="text-lg font-bold text-violet-800">+{change.impactDays}</p><p className="text-[10px] text-slate-500">dias</p></div><div className="bg-violet-50 p-2"><p className="text-sm font-bold text-violet-800">{total}</p><p className="text-[10px] text-slate-500">adicional</p></div></div><label className="block mt-4 text-xs font-semibold text-slate-600">Comentário <span className="font-normal text-slate-400">(obrigatório se recusar)</span><textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} placeholder="Confirme ou explique o que gostaria de ajustar." className="mt-1.5 w-full border border-violet-200 rounded-xl px-3 py-2 text-sm resize-none outline-none focus:ring-2 focus:ring-violet-400" /></label>{error && <p className="mt-2 text-xs text-red-600">{error}</p>}<div className="grid grid-cols-2 gap-3 mt-4"><button onClick={() => decide("reject")} disabled={saving} className="border border-red-200 text-red-700 hover:bg-red-50 disabled:opacity-50 py-2.5 rounded-xl text-sm font-semibold">Recusar</button><button onClick={() => decide("approve")} disabled={saving} className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white py-2.5 rounded-xl text-sm font-semibold flex justify-center items-center gap-2">{saving && <Loader2 size={14} className="animate-spin" />}Aprovar alteração</button></div></article>;
+  return <article className="rounded-2xl border-2 border-amber-300 bg-white p-4 sm:p-5"><div className="flex items-center gap-2 text-amber-800"><AlertCircle size={17} /><span className="text-sm font-bold">Alteração de escopo para sua decisão</span></div><h3 className="mt-3 font-bold text-violet-900">{change.title}</h3><p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">{change.description}</p><div className="mt-4 grid grid-cols-3 gap-2 text-center"><div className="rounded-xl bg-violet-50 p-2"><p className="text-lg font-bold text-violet-800">+{change.impactHours}h</p><p className="text-[10px] text-slate-500">horas</p></div><div className="rounded-xl bg-violet-50 p-2"><p className="text-lg font-bold text-violet-800">+{change.impactDays}</p><p className="text-[10px] text-slate-500">dias</p></div><div className="min-w-0 rounded-xl bg-violet-50 p-2"><p className="truncate text-xs font-bold text-violet-800 sm:text-sm">{total}</p><p className="text-[10px] text-slate-500">adicional</p></div></div><label className="mt-4 block text-xs font-semibold text-slate-600">Comentário <span className="block font-normal text-slate-400 sm:inline">(obrigatório se recusar)</span><textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={2} placeholder="Confirme ou explique o que gostaria de ajustar." className="mt-1.5 w-full resize-none rounded-xl border border-violet-200 px-3 py-2 text-base outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm" /></label>{error && <p className="mt-2 text-xs text-red-600">{error}</p>}<div className="mt-4 grid grid-cols-2 gap-3"><button onClick={() => decide("reject")} disabled={saving} className="min-h-12 rounded-xl border border-red-200 px-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50">Recusar</button><button onClick={() => decide("approve")} disabled={saving} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-600 px-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50">{saving && <Loader2 size={14} className="animate-spin" />}Aprovar alteração</button></div></article>;
 }
 
 export default function ClientPortalPage() {
@@ -494,10 +498,8 @@ export default function ClientPortalPage() {
       .then(data => {
         if (data.error) { setError(data.error); return; }
         setProject(data.project); setStudio(data.studio);
-        if (!activeStage) {
-          const first = data.project.stages?.find((s:Stage)=>s.status==="APROVACAO"||s.status==="EM_ANDAMENTO") ?? data.project.stages?.[0];
-          if (first) setActiveStage(first);
-        }
+        const first = data.project.stages?.find((s:Stage)=>s.status==="APROVACAO"||s.status==="EM_ANDAMENTO") ?? data.project.stages?.[0];
+        if (first) setActiveStage((current) => current ?? first);
         // Switch to briefing tab if not filled yet
         if (!data.project.hasBriefing) setMainTab("briefing");
       })
@@ -538,19 +540,17 @@ export default function ClientPortalPage() {
 
   // ── Name gate ──────────────────────────────────────────────────────────────
   if (!nameConfirmed && !loading && !error) return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 to-white flex items-center justify-center p-6">
-      <div className="bg-white rounded-3xl shadow-xl border border-violet-100 p-8 w-full max-w-sm text-center">
-        <div className="w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center mx-auto mb-5">
-          <Building2 size={24} className="text-violet-600"/>
-        </div>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-violet-50 to-white p-4 sm:p-6">
+      <div className="w-full max-w-sm rounded-3xl border border-violet-100 bg-white p-6 text-center shadow-xl sm:p-8">
+        <BrandLogo size={56} className="mx-auto mb-5 h-14 w-14" />
         <h1 className="text-xl font-bold text-violet-900 mb-2">Portal do Cliente</h1>
         <p className="text-slate-500 text-sm mb-6">{studio?.name ?? "Seu escritório"} compartilhou o andamento do seu projeto.</p>
         <input value={clientName} onChange={e=>setClientName(e.target.value)}
           placeholder="Seu nome completo"
           onKeyDown={e=>e.key==="Enter"&&clientName.trim()&&setNameConfirmed(true)}
-          className="w-full border border-violet-200 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 mb-4"/>
+          className="mb-4 min-h-12 w-full rounded-xl border border-violet-200 px-4 text-center text-base text-slate-700 placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:text-sm"/>
         <button onClick={()=>setNameConfirmed(true)} disabled={!clientName.trim()}
-          className="w-full bg-violet-600 hover:bg-violet-700 disabled:bg-violet-300 text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 text-sm font-semibold text-white hover:bg-violet-700 disabled:bg-violet-300">
           <ArrowRight size={15}/> Acessar meu projeto
         </button>
         <p className="text-xs text-slate-400 mt-4 flex items-center justify-center gap-1"><Lock size={11}/>Link privado e exclusivo</p>
@@ -583,19 +583,17 @@ export default function ClientPortalPage() {
       )}
 
       {/* Header */}
-      <header className="bg-white border-b border-violet-100 sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+      <header className="sticky top-0 z-40 border-b border-violet-100 bg-white/95 backdrop-blur-lg">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-5">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-violet-600 flex items-center justify-center">
-              <Building2 size={15} className="text-white"/>
-            </div>
+            <BrandLogo size={32} className="h-8 w-8" />
             <div>
               <p className="text-xs text-slate-400 leading-none">Portal do Cliente</p>
               <p className="text-sm font-bold text-violet-900 leading-tight">{studio?.name}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={load} className="text-slate-400 hover:text-violet-500 p-2 rounded-xl hover:bg-violet-50"><RefreshCw size={14}/></button>
+            <button onClick={load} aria-label="Atualizar portal" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 hover:bg-violet-50 hover:text-violet-500"><RefreshCw size={15}/></button>
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center text-xs font-bold text-violet-700">{clientName.slice(0,2).toUpperCase()}</div>
               <span className="text-sm font-medium text-slate-700 hidden sm:block">{clientName}</span>
@@ -604,12 +602,12 @@ export default function ClientPortalPage() {
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-5 py-6 space-y-5">
+      <div className="mx-auto max-w-5xl space-y-4 px-4 py-4 sm:space-y-5 sm:px-5 sm:py-6">
 
         {/* Approval banner */}
         {pendingStages.length > 0 && (
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
-            <div className="flex items-start justify-between gap-4">
+          <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5">
+            <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <AlertCircle size={18} className="text-amber-600"/>
@@ -618,7 +616,7 @@ export default function ClientPortalPage() {
                 <p className="text-sm text-amber-700">{pendingStages.map(s=>s.name).join(", ")}</p>
               </div>
               <button onClick={()=>{setActiveStage(pendingStages[0]);setApprovingStage(pendingStages[0]);setMainTab("projeto");}}
-                className="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl whitespace-nowrap flex-shrink-0">
+                className="flex min-h-12 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-4 text-sm font-bold text-white hover:bg-amber-600">
                 Revisar agora <ArrowRight size={14}/>
               </button>
             </div>
@@ -633,8 +631,8 @@ export default function ClientPortalPage() {
 
         {/* Briefing banner */}
         {!project.hasBriefing && (
-          <div className="bg-violet-50 border-2 border-violet-200 rounded-2xl p-5">
-            <div className="flex items-start justify-between gap-4">
+          <div className="rounded-2xl border-2 border-violet-200 bg-violet-50 p-4 sm:p-5">
+            <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <FileText size={16} className="text-violet-600"/>
@@ -643,7 +641,7 @@ export default function ClientPortalPage() {
                 <p className="text-sm text-violet-600">Suas preferências ajudam a equipe a criar o projeto ideal para você.</p>
               </div>
               <button onClick={()=>setMainTab("briefing")}
-                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl whitespace-nowrap flex-shrink-0">
+                className="flex min-h-12 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-violet-600 px-4 text-sm font-bold text-white hover:bg-violet-700">
                 Preencher <ArrowRight size={14}/>
               </button>
             </div>
@@ -651,8 +649,8 @@ export default function ClientPortalPage() {
         )}
 
         {/* Hero */}
-        <div className="bg-white rounded-2xl border border-violet-100 p-6">
-          <div className="flex items-start gap-5">
+        <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-6">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-5">
             <div className="relative flex-shrink-0">
               <Arc value={project.progress}/>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -660,65 +658,67 @@ export default function ClientPortalPage() {
                 <span className="text-xs text-slate-400">concluído</span>
               </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <h1 className="text-xl font-bold text-violet-900">{project.name}</h1>
+            <div className="min-w-0 flex-1 text-center sm:text-left">
+              <div className="mb-1 flex flex-col items-center gap-2 sm:flex-row">
+                <h1 className="break-words font-display text-xl font-bold text-violet-900">{project.name}</h1>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-100 text-violet-700">
                   {PS[project.status]??project.status}
                 </span>
               </div>
               {project.description && <p className="text-sm text-slate-500 mb-3">{project.description}</p>}
-              <div className="flex flex-wrap gap-4 text-xs text-slate-500 mb-4">
+              <div className="mb-4 flex flex-wrap justify-center gap-3 text-xs text-slate-500 sm:justify-start sm:gap-4">
                 {project.address && <span className="flex items-center gap-1.5"><MapPin size={12} className="text-violet-400"/>{project.address}</span>}
                 {project.area && <span className="flex items-center gap-1.5"><FileText size={12} className="text-violet-400"/>{project.area}m²</span>}
                 {project.endDate && <span className="flex items-center gap-1.5"><Calendar size={12} className="text-violet-400"/>Previsão: {new Date(project.endDate).toLocaleDateString("pt-BR",{month:"short",year:"numeric"})}</span>}
               </div>
-              <div className="flex gap-5">
-                <div className="text-center"><p className="text-lg font-black text-green-600">{approvedCount}</p><p className="text-xs text-slate-400">aprovadas</p></div>
-                <div className="text-center"><p className="text-lg font-black text-amber-500">{pendingStages.length}</p><p className="text-xs text-slate-400">p/ aprovar</p></div>
-                <div className="text-center"><p className="text-lg font-black text-slate-400">{project.stages.filter(s=>s.status==="PENDENTE").length}</p><p className="text-xs text-slate-400">a iniciar</p></div>
+              <div className="grid grid-cols-3 gap-2 rounded-xl bg-violet-50 p-3 sm:flex sm:gap-5 sm:bg-transparent sm:p-0">
+                <div className="text-center"><p className="text-lg font-black text-green-600">{approvedCount}</p><p className="text-[10px] text-slate-400 sm:text-xs">aprovadas</p></div>
+                <div className="text-center"><p className="text-lg font-black text-amber-500">{pendingStages.length}</p><p className="text-[10px] text-slate-400 sm:text-xs">p/ aprovar</p></div>
+                <div className="text-center"><p className="text-lg font-black text-slate-400">{project.stages.filter(s=>s.status==="PENDENTE").length}</p><p className="text-[10px] text-slate-400 sm:text-xs">a iniciar</p></div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Main tabs */}
-        <div className="flex items-center gap-1 bg-white border border-violet-100 rounded-2xl p-1">
+        <div className="sticky top-[4.5rem] z-30 flex items-center gap-1 rounded-2xl border border-violet-100 bg-white/95 p-1 shadow-sm backdrop-blur-lg sm:static sm:shadow-none">
           {([
-            { id:"projeto", label:"Projeto & Etapas" },
+            { id:"projeto", label:"Etapas" },
             { id:"briefing", label:"Briefing", badge: !project.hasBriefing },
-            { id:"chat", label:"Falar com a Equipe" },
+            { id:"chat", label:"Mensagens" },
           ] as const).map(t => (
             <button key={t.id} onClick={()=>setMainTab(t.id)}
-              className={`flex-1 relative py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-1.5 ${mainTab===t.id?"bg-violet-600 text-white shadow-sm":"text-slate-500 hover:text-slate-700"}`}>
+              className={`relative flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl px-1 text-xs font-semibold transition-all sm:text-sm ${mainTab===t.id?"bg-violet-600 text-white shadow-sm":"text-slate-500 hover:text-slate-700"}`}>
               {t.label}
-              {(t as any).badge && <span className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0"/>}
+              {"badge" in t && t.badge && <span className="h-2 w-2 flex-shrink-0 rounded-full bg-amber-400"/>}
             </button>
           ))}
         </div>
 
         {/* ── PROJETO ── */}
         {mainTab==="projeto" && (
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid gap-4 md:grid-cols-3 md:gap-5">
             {/* Timeline */}
-            <div className="bg-white rounded-2xl border border-violet-100 p-5">
+            <div className="overflow-hidden rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
               <h2 className="font-bold text-violet-900 text-sm mb-4">Linha do Tempo</h2>
-              <div className="space-y-1">
+              <div className="scrollbar-hide -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:mx-0 md:block md:space-y-1 md:overflow-visible md:px-0 md:pb-0">
                 {project.stages.map((s,i) => {
                   const cfg = SS[s.status];
                   const Icon = cfg.icon;
                   const isLast = i===project.stages.length-1;
                   const isActive = s.id===activeStage?.id;
                   return (
-                    <div key={s.id} className="flex gap-3">
+                    <div key={s.id} className="flex min-w-[9.5rem] gap-3 rounded-xl border border-violet-100 p-3 md:min-w-0 md:rounded-none md:border-0 md:p-0">
                       <div className="flex flex-col items-center">
                         <button onClick={()=>setActiveStage(s)}
                           className={`w-8 h-8 rounded-full flex items-center justify-center transition-all flex-shrink-0 ${s.status==="APROVADO"?"bg-green-500":s.status==="APROVACAO"?"bg-amber-400 animate-pulse":isActive?"bg-violet-600":"bg-white border-2 border-violet-100"}`}>
                           <Icon size={14} className={s.status==="APROVADO"||s.status==="APROVACAO"||isActive?"text-white":cfg.color}/>
                         </button>
-                        {!isLast && <div className={`w-0.5 h-8 mt-1 rounded-full ${s.status==="APROVADO"?"bg-green-200":"bg-violet-100"}`}/>}
+                        {!isLast && (
+                          <div className={`mt-1 hidden h-8 w-0.5 rounded-full md:block ${s.status==="APROVADO"?"bg-green-200":"bg-violet-100"}`}/>
+                        )}
                       </div>
-                      <button onClick={()=>setActiveStage(s)} className={`pb-6 text-left flex-1 min-w-0 ${isActive?"":"opacity-60 hover:opacity-90"}`}>
+                      <button onClick={()=>setActiveStage(s)} className={`min-w-0 flex-1 pb-0 text-left md:pb-6 ${isActive?"":"opacity-60 hover:opacity-90"}`}>
                         <p className={`text-sm font-semibold truncate ${isActive?"text-violet-700":"text-slate-700"}`}>{s.name}</p>
                         <span className={`text-xs font-medium ${cfg.color}`}>{cfg.label}</span>
                         {s.status==="EM_ANDAMENTO"&&s.progress>0&&(
@@ -740,8 +740,8 @@ export default function ClientPortalPage() {
                 const Icon = cfg.icon;
                 return (
                   <>
-                    <div className={`bg-white rounded-2xl border-2 p-5 ${cfg.border}`}>
-                      <div className="flex items-start justify-between mb-4">
+                    <div className={`rounded-2xl border-2 bg-white p-4 sm:p-5 ${cfg.border}`}>
+                      <div className="mb-4 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-start">
                         <div>
                           <h2 className="font-bold text-violet-900 text-lg">{activeStage.name}</h2>
                           <div className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-semibold mt-1 ${cfg.bg} ${cfg.color}`}>
@@ -750,7 +750,7 @@ export default function ClientPortalPage() {
                         </div>
                         {activeStage.status==="APROVACAO" && (
                           <button onClick={()=>setApprovingStage(activeStage)}
-                            className="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl">
+                            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 text-sm font-bold text-white hover:bg-amber-600">
                             <Star size={14}/> Revisar & aprovar
                           </button>
                         )}
@@ -759,7 +759,7 @@ export default function ClientPortalPage() {
                       {activeStage.description && <p className="text-sm text-slate-500 mb-4">{activeStage.description}</p>}
 
                       {(activeStage.startDate||activeStage.endDate) && (
-                        <div className="flex gap-4 text-xs text-slate-400 mb-4">
+                        <div className="mb-4 flex flex-col gap-2 text-xs text-slate-400 sm:flex-row sm:gap-4">
                           {activeStage.startDate && <span className="flex items-center gap-1"><Calendar size={11}/>Início: {new Date(activeStage.startDate).toLocaleDateString("pt-BR")}</span>}
                           {activeStage.endDate && <span className="flex items-center gap-1"><Clock size={11}/>Conclusão: {new Date(activeStage.endDate).toLocaleDateString("pt-BR")}</span>}
                         </div>
@@ -832,7 +832,7 @@ export default function ClientPortalPage() {
 
                     {/* Comments on this stage */}
                     {activeStage.comments.length > 0 && (
-                      <div className="bg-white rounded-2xl border border-violet-100 p-5">
+                      <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
                         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Comentários da equipe</p>
                         <div className="space-y-3">
                           {activeStage.comments.filter(c=>c.user.role!=="CLIENTE").map(c => (
@@ -859,7 +859,7 @@ export default function ClientPortalPage() {
 
         {/* ── BRIEFING ── */}
         {mainTab==="briefing" && (
-          <div className="bg-white rounded-2xl border border-violet-100 p-6">
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-6">
             {project.hasBriefing && project.briefingData ? (
               <div>
                 <div className="flex items-center gap-2 mb-5">
@@ -904,7 +904,7 @@ export default function ClientPortalPage() {
 
         {/* ── CHAT ── */}
         {mainTab==="chat" && (
-          <div className="bg-white rounded-2xl border border-violet-100 p-5">
+          <div className="rounded-2xl border border-violet-100 bg-white p-4 sm:p-5">
             <div className="flex items-center gap-2 mb-5">
               <MessageSquare size={16} className="text-violet-500"/>
               <div>

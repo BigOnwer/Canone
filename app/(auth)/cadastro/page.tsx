@@ -7,6 +7,7 @@ import {
   Building2, Eye, EyeOff, Loader2, AlertCircle,
   CheckCircle2, User, Mail, Lock, ChevronRight, ChevronLeft
 } from "lucide-react";
+import BrandLogo from "@/app/components/BrandLogo";
 
 type Step = 1 | 2;
 
@@ -142,9 +143,7 @@ function CadastroForm() {
       <div className="bg-white rounded-3xl shadow-xl shadow-violet-100 border border-violet-100 p-8">
         {/* Logo */}
         <div className="flex flex-col items-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-violet-600 flex items-center justify-center mb-3 shadow-md shadow-violet-200">
-            <Building2 size={22} className="text-white" />
-          </div>
+          <BrandLogo size={64} className="mb-3 h-16 w-16 shadow-md shadow-orange-100" />
           <h1 className="text-2xl font-bold text-violet-900">Criar conta</h1>
           <p className="text-slate-400 text-sm mt-1">Comece grátis no Canonê</p>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import BrandLogo from "@/app/components/BrandLogo";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,10 +20,8 @@ export default function Header() {
     >
       <div className="px-6 md:px-12 lg:px-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-7 h-7 border-2 border-foreground relative transition-transform group-hover:rotate-90">
-            <div className="absolute inset-1 bg-accent" />
-          </div>
-          <span className="font-display font-bold text-lg tracking-tight">CÂNONE</span>
+          <BrandLogo size={36} className="h-9 w-9 transition-transform duration-300 group-hover:scale-105" />
+          <span className="font-display font-bold text-lg tracking-tight">Canonê</span>
           <span className="font-mono-tech text-[9px] uppercase tracking-widest text-secondary mt-1">v2.0</span>
         </Link>
 

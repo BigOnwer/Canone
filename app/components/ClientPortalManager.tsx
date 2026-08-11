@@ -98,8 +98,8 @@ export default function ClientPortalManager({ projectId }: Props) {
       )}
 
       {/* Status card */}
-      <div className={`rounded-2xl border-2 p-5 ${token?.active ? "border-green-200 bg-green-50" : "border-slate-200 bg-slate-50"}`}>
-        <div className="flex items-center justify-between mb-3">
+      <div className={`rounded-2xl border-2 p-4 sm:p-5 ${token?.active ? "border-green-200 bg-green-50" : "border-slate-200 bg-slate-50"}`}>
+        <div className="mb-3 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
             <div className={`w-2.5 h-2.5 rounded-full ${token?.active ? "bg-green-500 animate-pulse" : "bg-slate-400"}`} />
             <span className={`text-sm font-bold ${token?.active ? "text-green-700" : "text-slate-600"}`}>
@@ -116,18 +116,18 @@ export default function ClientPortalManager({ projectId }: Props) {
 
         {token?.active && portalUrl ? (
           <>
-            <div className="flex items-center gap-2 bg-white border border-green-200 rounded-xl px-3 py-2.5 mb-3">
+            <div className="mb-3 flex items-center gap-2 rounded-xl border border-green-200 bg-white px-3 py-2.5">
               <Link2 size={13} className="text-violet-400 flex-shrink-0" />
               <p className="text-xs text-slate-600 flex-1 truncate font-mono">{portalUrl}</p>
-              <button onClick={copy}
-                className={`flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded-lg transition-all flex-shrink-0 ${copied ? "bg-green-100 text-green-700" : "bg-violet-100 text-violet-700 hover:bg-violet-200"}`}>
-                {copied ? <><Check size={11} /> Copiado!</> : <><Copy size={11} /> Copiar</>}
+              <button onClick={copy} aria-label="Copiar link do portal"
+                className={`flex min-h-9 flex-shrink-0 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-all ${copied ? "bg-green-100 text-green-700" : "bg-violet-100 text-violet-700 hover:bg-violet-200"}`}>
+                {copied ? <><Check size={13} /> <span className="hidden sm:inline">Copiado!</span></> : <><Copy size={13} /> <span className="hidden sm:inline">Copiar</span></>}
               </button>
             </div>
             <p className="text-xs text-green-600">
               Compartilhe este link diretamente com o cliente. Ele não precisa criar conta para acessar.
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs"><span className="text-slate-500 self-center">Validade: {token.expiresAt ? new Date(token.expiresAt).toLocaleDateString("pt-BR") : "sem expiração"}</span><button onClick={() => void setExpiry(7)} className="border border-green-200 px-2 py-1 hover:bg-green-100">7 dias</button><button onClick={() => void setExpiry(30)} className="border border-green-200 px-2 py-1 hover:bg-green-100">30 dias</button><button onClick={() => void setExpiry(null)} className="border border-green-200 px-2 py-1 hover:bg-green-100">Sem expiração</button></div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><span className="w-full text-slate-500 sm:w-auto">Validade: {token.expiresAt ? new Date(token.expiresAt).toLocaleDateString("pt-BR") : "sem expiração"}</span><button onClick={() => void setExpiry(7)} className="min-h-9 rounded-lg border border-green-200 px-3 hover:bg-green-100">7 dias</button><button onClick={() => void setExpiry(30)} className="min-h-9 rounded-lg border border-green-200 px-3 hover:bg-green-100">30 dias</button><button onClick={() => void setExpiry(null)} className="min-h-9 rounded-lg border border-green-200 px-3 hover:bg-green-100">Sem expiração</button></div>
           </>
         ) : (
           <p className="text-sm text-slate-500">
@@ -137,7 +137,7 @@ export default function ClientPortalManager({ projectId }: Props) {
       </div>
 
       {/* Info boxes */}
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         {[
           { icon: Users, title: "Sem cadastro", desc: "Cliente acessa via link único, sem precisar criar conta" },
           { icon: Shield, title: "Link privado", desc: "Apenas quem tem o link pode visualizar o projeto" },
@@ -152,20 +152,20 @@ export default function ClientPortalManager({ projectId }: Props) {
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2">
+      <div className="grid gap-2 sm:flex">
         {token?.active ? (
           <>
             <button onClick={copy}
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold rounded-xl transition-all">
+              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white transition-all hover:bg-violet-700">
               {copied ? <><Check size={14} /> Copiado!</> : <><Copy size={14} /> Copiar link</>}
             </button>
             <button onClick={regenerate} disabled={regenerating}
-              className="flex items-center gap-2 px-4 py-2.5 border border-violet-200 text-violet-600 text-sm font-semibold rounded-xl hover:bg-violet-50 disabled:opacity-50 transition-all">
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-violet-200 px-4 text-sm font-semibold text-violet-600 transition-all hover:bg-violet-50 disabled:opacity-50">
               {regenerating ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
               Novo link
             </button>
             <button onClick={deactivate} disabled={deactivating}
-              className="flex items-center gap-2 px-4 py-2.5 border border-red-200 text-red-500 text-sm font-semibold rounded-xl hover:bg-red-50 disabled:opacity-50 transition-all">
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-200 px-4 text-sm font-semibold text-red-500 transition-all hover:bg-red-50 disabled:opacity-50">
               {deactivating ? <Loader2 size={14} className="animate-spin" /> : <EyeOff size={14} />}
               Desativar
             </button>

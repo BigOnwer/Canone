@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock3, Loader2, Play, Square } from "lucide-react";
+import { Clock3, Loader2, Play, Square, X } from "lucide-react";
 import { api, type Project, type Stage } from "@/app/lib/api-client";
 
 function formatDuration(milliseconds: number) {
@@ -24,6 +24,7 @@ export default function TimeTracker() {
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -68,11 +69,24 @@ export default function TimeTracker() {
   };
 
   const elapsed = startedAt ? now - startedAt : 0;
-  return <aside className="fixed right-4 bottom-4 z-40 w-[min(23rem,calc(100vw-2rem))] bg-[#0f0f0f] text-white shadow-2xl border border-white/10 clip-corner">
-    <div className="p-4"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><Clock3 size={16} className="text-[#FF4D00]" /><span className="font-mono-tech text-[10px] tracking-[.16em] text-white/60">TIME TRACKER</span></div>{startedAt && <span className="text-[#ff8a57] font-mono-tech text-sm">{formatDuration(elapsed)}</span>}</div>
+  return <>
+    <button
+      onClick={() => setMobileOpen((current) => !current)}
+      aria-expanded={mobileOpen}
+      aria-label={mobileOpen ? "Fechar cronômetro" : "Abrir cronômetro"}
+      className="fixed bottom-[5.25rem] right-4 z-40 flex min-h-12 items-center gap-2 rounded-full border border-white/10 bg-[#0f0f0f] px-4 text-white shadow-xl lg:hidden"
+    >
+      {mobileOpen ? <X size={17} /> : <Clock3 size={17} className="text-[#ff8a57]" />}
+      <span className="font-mono-tech text-[10px] tracking-[.12em]">{startedAt ? formatDuration(elapsed) : "HORAS"}</span>
+      {startedAt && <span className="h-2 w-2 animate-pulse rounded-full bg-[#FF4D00]" />}
+    </button>
+
+    <aside className={`fixed bottom-[5.25rem] right-4 z-40 max-h-[calc(100dvh-11rem)] w-[min(23rem,calc(100vw-2rem))] overflow-y-auto border border-white/10 bg-[#0f0f0f] text-white shadow-2xl clip-corner lg:bottom-4 lg:block lg:max-h-none ${mobileOpen ? "block" : "hidden"}`}>
+    <div className="p-4"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><Clock3 size={16} className="text-[#FF4D00]" /><span className="font-mono-tech text-[10px] tracking-[.16em] text-white/60">TIME TRACKER</span></div><div className="flex items-center gap-2">{startedAt && <span className="text-[#ff8a57] font-mono-tech text-sm">{formatDuration(elapsed)}</span>}<button onClick={() => setMobileOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 lg:hidden" aria-label="Fechar cronômetro"><X size={16} /></button></div></div>
       {!startedAt && <div className="grid gap-2 mt-3"><select value={projectId} onChange={(event) => { setProjectId(event.target.value); setStages([]); setStageId(""); }} disabled={loadingProjects} className="w-full bg-white/10 border border-white/15 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#FF4D00]/50"><option value="" className="text-black">{loadingProjects ? "Carregando projetos..." : "Selecione o projeto"}</option>{projects.map((project) => <option key={project.id} value={project.id} className="text-black">{project.name}</option>)}</select><select value={stageId} onChange={(event) => setStageId(event.target.value)} disabled={!projectId} className="w-full bg-white/10 border border-white/15 px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#FF4D00]/50"><option value="" className="text-black">Sem etapa específica</option>{stages.map((stage) => <option key={stage.id} value={stage.id} className="text-black">{stage.name}</option>)}</select><input value={description} onChange={(event) => setDescription(event.target.value)} placeholder="No que você vai trabalhar?" className="bg-white/10 border border-white/15 px-3 py-2 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-[#FF4D00]/50" /><label className="text-xs text-white/65 flex items-center gap-2"><input type="checkbox" checked={billable} onChange={(event) => setBillable(event.target.checked)} className="accent-[#FF4D00]" />Hora faturável</label></div>}
       {error && <p className="mt-3 text-xs text-red-200">{error}</p>}
       <button onClick={startedAt ? stop : start} disabled={saving || loadingProjects} className="mt-3 w-full py-2.5 bg-[#FF4D00] hover:bg-[#d93f00] disabled:opacity-50 text-sm font-bold flex justify-center items-center gap-2">{saving ? <><Loader2 size={15} className="animate-spin" />Lançando horas...</> : startedAt ? <><Square size={15} />Parar e lançar</> : <><Play size={15} />Iniciar cronômetro</>}</button>
     </div>
-  </aside>;
+    </aside>
+  </>;
 }

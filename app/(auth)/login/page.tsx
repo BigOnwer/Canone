@@ -4,7 +4,8 @@ import { Suspense, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Building2, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import BrandLogo from "@/app/components/BrandLogo";
 
 function LoginForm() {
   const router = useRouter();
@@ -54,9 +55,7 @@ function LoginForm() {
       <div className="bg-white rounded-3xl shadow-xl shadow-violet-100 border border-violet-100 p-8">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 rounded-2xl bg-violet-600 flex items-center justify-center mb-3 shadow-md shadow-violet-200">
-            <Building2 size={22} className="text-white" />
-          </div>
+          <BrandLogo size={64} className="mb-3 h-16 w-16 shadow-md shadow-orange-100" />
           <h1 className="text-2xl font-bold text-violet-900">Canonê</h1>
           <p className="text-slate-400 text-sm mt-1">Entre na sua conta</p>
         </div>
