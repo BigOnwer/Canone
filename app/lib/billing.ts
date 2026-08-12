@@ -5,7 +5,17 @@ import { PLAN_FEATURE_LABELS, PLAN_FEATURE_MINIMUM, planIncludesFeature, type Pl
 import type Stripe from "stripe";
 import type { SubscriptionStatus } from "@/app/generated/prisma/enums";
 
-const ENTITLED_SUBSCRIPTION_STATUSES = new Set(["ACTIVE", "TRIALING", "PAST_DUE"]);
+const ENTITLED_SUBSCRIPTION_STATUSES = new Set(["ACTIVE", "TRIALING"]);
+const PAYMENT_PAUSED_SUBSCRIPTION_STATUSES = new Set(["PAST_DUE", "UNPAID", "INCOMPLETE"]);
+const INACTIVE_PROJECT_STATUSES = new Set(["ENTREGUE", "CANCELADO"]);
+
+export type ProjectAccessPolicy = {
+  paymentPaused: boolean;
+  subscriptionStatus: string;
+  priorityLimit: number;
+  activeProjectCount: number;
+  selectedPriorityCount: number;
+};
 
 const STRIPE_SUBSCRIPTION_STATUS: Record<Stripe.Subscription.Status, SubscriptionStatus> = {
   trialing: "TRIALING",
@@ -25,6 +35,63 @@ function getEntitledPlan(plan: string, status: string): PlanKey {
 
   if (normalizedPlan === "free") return "free";
   return ENTITLED_SUBSCRIPTION_STATUSES.has(status) ? normalizedPlan : "free";
+}
+
+export function isPaymentPausedSubscription(plan: string, status: string) {
+  return plan !== "free" && PAYMENT_PAUSED_SUBSCRIPTION_STATUSES.has(status);
+}
+
+export function isActiveProjectStatus(status: string) {
+  return !INACTIVE_PROJECT_STATUSES.has(status);
+}
+
+export function isProjectLockedByBilling(
+  project: { status: string; isPriority: boolean },
+  policy: Pick<ProjectAccessPolicy, "paymentPaused">,
+) {
+  return policy.paymentPaused && isActiveProjectStatus(project.status) && !project.isPriority;
+}
+
+/**
+ * Returns the project-access rules applied while a paid subscription is paused
+ * after an unsuccessful payment. Historical projects remain available and the
+ * free-plan project limit determines how many active priorities may be kept.
+ */
+export async function getProjectAccessPolicy(studioId: string): Promise<ProjectAccessPolicy> {
+  const subscription = await getSubscription(studioId);
+  const paymentPaused = isPaymentPausedSubscription(subscription.plan, subscription.status);
+  const priorityLimit = PLANS.free.limits.projects;
+
+  if (!paymentPaused) {
+    return {
+      paymentPaused: false,
+      subscriptionStatus: subscription.status,
+      priorityLimit,
+      activeProjectCount: 0,
+      selectedPriorityCount: 0,
+    };
+  }
+
+  const [activeProjectCount, selectedPriorityCount] = await Promise.all([
+    prisma.project.count({
+      where: { studioId, status: { notIn: ["ENTREGUE", "CANCELADO"] } },
+    }),
+    prisma.project.count({
+      where: {
+        studioId,
+        isPriority: true,
+        status: { notIn: ["ENTREGUE", "CANCELADO"] },
+      },
+    }),
+  ]);
+
+  return {
+    paymentPaused,
+    subscriptionStatus: subscription.status,
+    priorityLimit,
+    activeProjectCount,
+    selectedPriorityCount,
+  };
 }
 
 /**

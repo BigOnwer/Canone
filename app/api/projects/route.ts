@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
 import { requireAuth, isAuthError } from "@/app/lib/auth-helpers";
-import { checkPlanLimit } from "@/app/lib/billing";
+import { checkPlanLimit, getProjectAccessPolicy, isProjectLockedByBilling } from "@/app/lib/billing";
 import { z } from "zod";
 
 const createSchema = z.object({
@@ -41,29 +41,37 @@ export async function GET(req: NextRequest) {
   const type = searchParams.get("type");
   const search = searchParams.get("q");
 
-  const projects = await prisma.project.findMany({
-    where: {
-      studioId: ctx.studioId,
-      ...(status && { status }),
-      ...(type && { type }),
-      ...(search && {
-        OR: [
-          { name: { contains: search, mode: "insensitive" } },
-          { clientName: { contains: search, mode: "insensitive" } },
-        ],
-      }),
-    },
-    include: {
-      stages: {
-        orderBy: { order: "asc" },
-        select: { id: true, name: true, status: true, progress: true, order: true },
+  const [projects, billingPolicy] = await Promise.all([
+    prisma.project.findMany({
+      where: {
+        studioId: ctx.studioId,
+        ...(status && { status }),
+        ...(type && { type }),
+        ...(search && {
+          OR: [
+            { name: { contains: search, mode: "insensitive" } },
+            { clientName: { contains: search, mode: "insensitive" } },
+          ],
+        }),
       },
-      _count: { select: { timeEntries: true, quotes: true, comments: true } },
-    },
-    orderBy: { updatedAt: "desc" },
-  });
+      include: {
+        stages: {
+          orderBy: { order: "asc" },
+          select: { id: true, name: true, status: true, progress: true, order: true },
+        },
+        _count: { select: { timeEntries: true, quotes: true, comments: true } },
+      },
+      orderBy: { updatedAt: "desc" },
+    }),
+    getProjectAccessPolicy(ctx.studioId),
+  ]);
 
-  return NextResponse.json(projects);
+  return NextResponse.json(
+    projects.map((project) => ({
+      ...project,
+      billingLocked: isProjectLockedByBilling(project, billingPolicy),
+    })),
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -94,7 +102,7 @@ export async function POST(req: NextRequest) {
   let project;
   try {
     project = await prisma.$transaction(async (transaction) => {
-      await transaction.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${ctx.studioId}))`;
+      await transaction.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${ctx.studioId}))`;
 
       if (limit.limit !== -1) {
         const activeProjects = await transaction.project.count({
@@ -137,5 +145,12 @@ export async function POST(req: NextRequest) {
     throw error;
   }
 
-  return NextResponse.json(project, { status: 201 });
+  const billingPolicy = await getProjectAccessPolicy(ctx.studioId);
+  return NextResponse.json(
+    {
+      ...project,
+      billingLocked: isProjectLockedByBilling(project, billingPolicy),
+    },
+    { status: 201 },
+  );
 }

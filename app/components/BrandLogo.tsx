@@ -13,7 +13,7 @@ export default function BrandLogo({ size = 48, className = "" }: BrandLogoProps)
       width={size}
       height={size}
       unoptimized
-      className={`object-contain ${className}`}
+      className={`clip-corner border border-[#FF4D00]/35 bg-white p-0.5 object-contain shadow-sm ${className}`}
     />
   );
 }

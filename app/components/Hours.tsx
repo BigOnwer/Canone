@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api, type TimeEntry, type Project } from "../lib/api-client";
 import { Plus, ChevronDown, Clock, DollarSign, TrendingUp, TrendingDown, Calendar, Loader2, X, AlertCircle } from "lucide-react";
 
@@ -12,7 +12,11 @@ const categoryColors: Record<string, string> = {
 const FMT = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
 function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; onClose: () => void; onCreated: (e: TimeEntry) => void }) {
-  const [form, setForm] = useState({
+  type EntryForm = {
+    projectId: string; stageId: string; date: string; hours: string;
+    description: string; billable: boolean; category: string;
+  };
+  const [form, setForm] = useState<EntryForm>({
     projectId: projects[0]?.id ?? "",
     stageId: "",
     date: new Date().toISOString().slice(0,10),
@@ -25,17 +29,20 @@ function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; 
   const [loadingStages, setLoadingStages] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const set = (k: string, v: any) => setForm(p => ({ ...p, [k]: v }));
+  const set = <K extends keyof EntryForm>(k: K, v: EntryForm[K]) => setForm(p => ({ ...p, [k]: v }));
 
   // Carrega as etapas do projeto selecionado para permitir vincular a hora a
   // uma etapa específica — necessário para a comparação previsto vs. realizado.
   useEffect(() => {
-    if (!form.projectId) { setStages([]); return; }
-    setLoadingStages(true);
-    api.stages.list(form.projectId)
-      .then(setStages)
-      .catch(() => setStages([]))
-      .finally(() => setLoadingStages(false));
+    const frame = requestAnimationFrame(() => {
+      if (!form.projectId) { setStages([]); return; }
+      setLoadingStages(true);
+      api.stages.list(form.projectId)
+        .then(setStages)
+        .catch(() => setStages([]))
+        .finally(() => setLoadingStages(false));
+    });
+    return () => cancelAnimationFrame(frame);
   }, [form.projectId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -50,26 +57,26 @@ function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; 
         description: form.description,
         billable: form.billable,
         category: form.category,
-      } as any);
+      });
       onCreated(entry);
-    } catch (err: any) { setError(err.message); }
+    } catch (err: unknown) { setError(err instanceof Error ? err.message : "Não foi possível salvar as horas."); }
     finally { setLoading(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-violet-100 flex-shrink-0">
           <h2 className="font-bold text-violet-900">Lançar Horas</h2>
-          <button onClick={onClose}><X size={18} className="text-slate-400"/></button>
+          <button type="button" aria-label="Fechar" onClick={onClose} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl hover:bg-violet-50"><X size={19} className="text-slate-400"/></button>
         </div>
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain">
           {error && <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2.5 rounded-xl"><AlertCircle size={14}/>{error}</div>}
           <div>
             <label className="block text-xs font-semibold text-slate-500 mb-1.5">Projeto *</label>
             <div className="relative">
               <select value={form.projectId} onChange={e=>{set("projectId",e.target.value); set("stageId","");}} required
-                className="w-full appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
+                className="w-full min-h-12 appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
                 {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
               <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"/>
@@ -81,7 +88,7 @@ function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; 
             </label>
             <div className="relative">
               <select value={form.stageId} onChange={e=>set("stageId",e.target.value)} disabled={loadingStages}
-                className="w-full appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 disabled:opacity-50">
+                className="w-full min-h-12 appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 disabled:opacity-50">
                 <option value="">Sem etapa específica</option>
                 {stages.map(s => <option key={s.id} value={s.id}>{s.name}{s.estimatedHours ? ` (${s.estimatedHours}h previstas)` : ""}</option>)}
               </select>
@@ -89,23 +96,23 @@ function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; 
             </div>
             <p className="text-xs text-slate-400 mt-1">Vincular à etapa permite comparar horas previstas vs. realizadas</p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">Data *</label>
               <input type="date" value={form.date} onChange={e=>set("date",e.target.value)} required
-                className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+                className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">Horas *</label>
               <input type="number" step="0.25" min="0.25" max="24" value={form.hours} onChange={e=>set("hours",e.target.value)} required placeholder="Ex: 2.5"
-                className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+                className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
             </div>
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-500 mb-1.5">Categoria</label>
             <div className="relative">
               <select value={form.category} onChange={e=>set("category",e.target.value)}
-                className="w-full appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
+                className="w-full min-h-12 appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
                 {Object.keys(categoryColors).map(c => <option key={c} value={c}>{c}</option>)}
               </select>
               <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"/>
@@ -114,16 +121,16 @@ function NewEntryModal({ projects, onClose, onCreated }: { projects: Project[]; 
           <div>
             <label className="block text-xs font-semibold text-slate-500 mb-1.5">Descrição *</label>
             <input value={form.description} onChange={e=>set("description",e.target.value)} required placeholder="O que foi feito..."
-              className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+              className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
           </div>
           <label className="flex items-center gap-2 cursor-pointer">
             <input type="checkbox" checked={form.billable} onChange={e=>set("billable",e.target.checked)} className="w-4 h-4 accent-violet-600"/>
             <span className="text-sm font-medium text-slate-700">Hora faturável</span>
           </label>
-          <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-50">Cancelar</button>
+          <div className="flex gap-3 pt-2 sticky bottom-0 bg-white pb-[max(0px,env(safe-area-inset-bottom))]">
+            <button type="button" onClick={onClose} className="flex-1 min-h-12 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-50">Cancelar</button>
             <button type="submit" disabled={loading}
-              className="flex-1 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
+              className="flex-1 min-h-12 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
               {loading ? <><Loader2 size={14} className="animate-spin"/>Salvando...</> : "Salvar"}
             </button>
           </div>
@@ -144,7 +151,7 @@ export default function Hours() {
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
-  const load = () => {
+  const load = useCallback(() => {
     const from = new Date(Date.now() - period * 86_400_000).toISOString();
     Promise.all([
       api.timeEntries.list({ from }),
@@ -157,12 +164,15 @@ export default function Hours() {
       setTotalBilled(timeData.totalBilled ?? 0);
       setProjects(projs);
     }).finally(() => setLoading(false));
-  };
+  }, [period]);
 
   // Recarrega sempre que o filtro de período muda — antes a tela dizia
   // "últimos 7 dias" sem nunca passar `from` na chamada, então sempre
   // mostrava o histórico inteiro com um rótulo incorreto.
-  useEffect(() => { load(); }, [period]);
+  useEffect(() => {
+    const frame = requestAnimationFrame(load);
+    return () => cancelAnimationFrame(frame);
+  }, [load]);
 
   const grouped = entries.reduce<Record<string, TimeEntry[]>>((acc, e) => {
     const d = new Date(e.date).toISOString().slice(0,10);
@@ -170,10 +180,13 @@ export default function Hours() {
     return acc;
   }, {});
   const sortedDates = Object.keys(grouped).sort((a,b) => b.localeCompare(a));
+  const [calendarReference] = useState(() => new Date());
 
   const formatDate = (d: string) => {
-    const today = new Date().toISOString().slice(0,10);
-    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    const today = calendarReference.toISOString().slice(0,10);
+    const yesterdayDate = new Date(calendarReference);
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterday = yesterdayDate.toISOString().slice(0,10);
     if (d === today) return "Hoje";
     if (d === yesterday) return "Ontem";
     return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"});
@@ -184,15 +197,15 @@ export default function Hours() {
   if (loading) return <div className="flex items-center justify-center h-96"><Loader2 size={28} className="animate-spin text-violet-400"/></div>;
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto">
       {showModal && <NewEntryModal projects={projects} onClose={() => setShowModal(false)} onCreated={() => { setShowModal(false); load(); }}/>}
 
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-violet-900">Controle de Horas</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-violet-900">Controle de Horas</h1>
           <p className="text-slate-400 text-sm mt-0.5">Horas lançadas nos últimos {period} dias</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="flex bg-violet-50 border border-violet-100 rounded-xl p-1">
             {([7, 30, 90] as const).map(p => (
               <button key={p} onClick={() => setPeriod(p)}
@@ -202,27 +215,27 @@ export default function Hours() {
             ))}
           </div>
           <button onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm shadow-violet-200">
+            className="min-h-11 flex-1 sm:flex-none flex items-center justify-center gap-2 bg-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm shadow-violet-200">
             <Plus size={15}/> Lançar horas
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mb-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
         {[
           { label: `Total (${period}d)`, value: `${totalHours}h`, icon: Clock, color: "text-violet-600", bg: "bg-violet-50" },
           { label: "Faturáveis", value: `${billableHours}h`, icon: Calendar, color: "text-blue-600", bg: "bg-blue-50" },
           { label: "Custo real (equipe)", value: FMT(totalCost), icon: DollarSign, color: "text-amber-600", bg: "bg-amber-50" },
           { label: "Valor faturável gerado", value: FMT(totalBilled), icon: TrendingUp, color: "text-green-600", bg: "bg-green-50" },
         ].map(s => (
-          <div key={s.label} className="bg-white rounded-2xl border border-violet-100 p-4">
+          <div key={s.label} className="bg-white rounded-2xl border border-violet-100 p-3 sm:p-4 min-w-0">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-slate-400 font-medium">{s.label}</span>
               <div className={`w-7 h-7 ${s.bg} rounded-lg flex items-center justify-center`}>
                 <s.icon size={13} className={s.color}/>
               </div>
             </div>
-            <p className="text-2xl font-bold text-violet-900">{s.value}</p>
+            <p className="text-lg sm:text-2xl font-bold text-violet-900 break-words">{s.value}</p>
           </div>
         ))}
       </div>
@@ -231,7 +244,7 @@ export default function Hours() {
           o que custa internamente. É a métrica que fecha o ciclo entre
           "horas lançadas" e "rentabilidade real". */}
       {(totalCost > 0 || totalBilled > 0) && (
-        <div className={`flex items-center justify-between p-4 rounded-2xl mb-6 ${margin >= 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
+        <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-4 rounded-2xl mb-6 ${margin >= 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
           <div className="flex items-center gap-2">
             {margin >= 0 ? <TrendingUp size={16} className="text-green-600"/> : <TrendingDown size={16} className="text-red-600"/>}
             <span className={`text-sm font-semibold ${margin >= 0 ? "text-green-700" : "text-red-700"}`}>
@@ -263,7 +276,7 @@ export default function Hours() {
                 </div>
                 <div className="space-y-2">
                   {dayEntries.map(entry => (
-                    <div key={entry.id} className="bg-white rounded-xl border border-violet-100 p-4 flex items-center gap-4 hover:border-violet-200">
+                    <div key={entry.id} className="bg-white rounded-xl border border-violet-100 p-4 grid grid-cols-[auto_minmax(0,1fr)] sm:flex sm:items-center gap-3 sm:gap-4 hover:border-violet-200">
                       <div className="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-xs font-bold text-violet-700 flex-shrink-0">
                         {entry.user?.name?.slice(0,2).toUpperCase() ?? "?"}
                       </div>
@@ -280,7 +293,7 @@ export default function Hours() {
                           {!entry.billable && <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-400 font-medium">Não faturável</span>}
                         </div>
                       </div>
-                      <div className="text-right flex-shrink-0">
+                      <div className="text-left sm:text-right flex-shrink-0 col-start-2 sm:col-auto -mt-1 sm:mt-0">
                         <p className="text-lg font-bold text-violet-700">{entry.hours}h</p>
                         {entry.billable && (entry.billableRate ?? 0) > 0 ? (
                           <p className="text-xs text-green-600 font-medium">{FMT(entry.hours * (entry.billableRate ?? 0))}</p>

@@ -45,7 +45,7 @@ function invoiceSubscriptionId(invoice: Stripe.Invoice) {
   return typeof subscription === "string" ? subscription : subscription.id;
 }
 
-async function synchronizeInvoiceSubscription(invoice: Stripe.Invoice) {
+async function synchronizeInvoiceSubscription(invoice: Stripe.Invoice, paymentFailed = false) {
   const subscriptionId = invoiceSubscriptionId(invoice);
   if (!subscriptionId) return;
 
@@ -57,7 +57,23 @@ async function synchronizeInvoiceSubscription(invoice: Stripe.Invoice) {
   if (!studioId) {
     throw new Error(`Studio não encontrado para a assinatura ${subscription.id}.`);
   }
-  await syncStripeSubscription(subscription, studioId);
+  const synchronized = await syncStripeSubscription(subscription, studioId);
+
+  // Stripe normally changes the subscription to past_due before this event,
+  // but applying the pause explicitly guarantees immediate access revocation
+  // even when event ordering briefly exposes the previous active status.
+  if (paymentFailed && ["ACTIVE", "TRIALING"].includes(synchronized.status)) {
+    await prisma.$transaction([
+      prisma.subscription.update({
+        where: { studioId },
+        data: { status: "PAST_DUE" },
+      }),
+      prisma.studio.update({
+        where: { id: studioId },
+        data: { plan: "free" },
+      }),
+    ]);
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -111,7 +127,10 @@ export async function POST(request: NextRequest) {
       case "customer.subscription.created":
       case "customer.subscription.updated":
       case "customer.subscription.trial_will_end": {
-        const subscription = event.data.object as Stripe.Subscription;
+        const eventSubscription = event.data.object as Stripe.Subscription;
+        // Webhook delivery order is not guaranteed. Always retrieve the latest
+        // Stripe state so an older event cannot accidentally unlock a paused plan.
+        const subscription = await stripe.subscriptions.retrieve(eventSubscription.id);
         const studioId = await resolveStudioId(
           subscriptionCustomerId(subscription),
           subscription.metadata,
@@ -148,9 +167,13 @@ export async function POST(request: NextRequest) {
         break;
       }
 
-      case "invoice.payment_succeeded":
-      case "invoice.payment_failed": {
+      case "invoice.payment_succeeded": {
         await synchronizeInvoiceSubscription(event.data.object as Stripe.Invoice);
+        break;
+      }
+
+      case "invoice.payment_failed": {
+        await synchronizeInvoiceSubscription(event.data.object as Stripe.Invoice, true);
         break;
       }
 

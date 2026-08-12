@@ -60,7 +60,7 @@ export default function BudgetPage({
   if (loading) return <div className="flex items-center justify-center h-96"><Loader2 size={28} className="animate-spin text-violet-400" /></div>;
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto">
       {showDialog && (
         <BudgetDialog
           onClose={() => { setShowDialog(false); load(); }}
@@ -71,29 +71,29 @@ export default function BudgetPage({
       )}
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex items-start justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-violet-900">Orçamentos & Propostas</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-violet-900">Orçamentos & Propostas</h1>
           <p className="text-slate-400 text-sm mt-0.5">Crie e gerencie propostas comerciais profissionais</p>
         </div>
         <button onClick={() => setShowDialog(true)}
-          className="flex items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm">
-          <Plus size={15} /> Nova proposta
+          className="min-h-11 flex flex-shrink-0 items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm">
+          <Plus size={15} /> <span className="hidden sm:inline">Nova </span>proposta
         </button>
       </div>
 
       {/* Stats */}
       {proposals.length > 0 && (
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
           {[
             { label: "Total de propostas", value: proposals.length },
             { label: "Aceitas", value: proposals.filter(p => p.status === "accepted").length, color: "text-green-600" },
             { label: "Enviadas", value: proposals.filter(p => p.status === "sent").length, color: "text-blue-600" },
             { label: "Valor total (aceitas)", value: FMT(proposals.filter(p => p.status === "accepted").reduce((s, p) => s + p.total, 0)), isValue: true },
           ].map((stat, i) => (
-            <div key={i} className="bg-white rounded-2xl border border-violet-100 p-4">
+            <div key={i} className="bg-white rounded-2xl border border-violet-100 p-3 sm:p-4 min-w-0">
               <p className="text-xs text-slate-400 mb-1">{stat.label}</p>
-              <p className={`text-xl font-bold ${stat.color ?? "text-violet-900"}`}>{stat.value}</p>
+              <p className={`text-lg sm:text-xl font-bold break-words ${stat.color ?? "text-violet-900"}`}>{stat.value}</p>
             </div>
           ))}
         </div>
@@ -119,10 +119,10 @@ export default function BudgetPage({
               : null;
 
             return (
-              <div key={prop.id} className="bg-white rounded-2xl border border-violet-100 p-5 hover:border-violet-200 transition-all">
-                <div className="flex items-start justify-between gap-4">
+              <div key={prop.id} className="bg-white rounded-2xl border border-violet-100 p-4 sm:p-5 hover:border-violet-200 transition-all">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2.5 mb-1">
+                    <div className="flex items-center gap-2.5 mb-1 min-w-0">
                       <h3 className="font-bold text-violet-900 truncate">{prop.title}</h3>
                       <span className={`text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0 ${st.color}`}>{st.label}</span>
                       {prop.aiGenerated && <Sparkles size={13} className="text-violet-400 flex-shrink-0" />}
@@ -141,32 +141,34 @@ export default function BudgetPage({
                       )}
                     </p>
                   </div>
-                  <div className="text-right flex-shrink-0">
-                    <p className="text-2xl font-black text-violet-700">{FMT(prop.total)}</p>
+                  <div className="text-left sm:text-right flex-shrink-0">
+                    <p className="text-xl sm:text-2xl font-black text-violet-700 break-words">{FMT(prop.total)}</p>
                     {prop.discount > 0 && <p className="text-xs text-green-600">{prop.discount}% desc.</p>}
                   </div>
                 </div>
 
                 {/* Status actions + controls */}
-                <div className="flex items-center gap-2 mt-4 pt-4 border-t border-violet-50">
-                  <div className="flex gap-1.5 flex-wrap">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-2 mt-4 pt-4 border-t border-violet-50">
+                  <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:p-0 sm:m-0">
                     {["draft", "sent", "accepted", "rejected"].map(s => (
                       <button key={s} onClick={() => updateStatus(prop.id, s)}
-                        className={`text-xs px-2.5 py-1.5 rounded-lg font-medium border transition-all ${prop.status === s ? STATUS_CFG[s].color + " border-transparent" : "border-slate-200 text-slate-400 hover:border-violet-300 hover:text-slate-600"}`}>
+                        className={`min-h-10 whitespace-nowrap text-xs px-2.5 py-1.5 rounded-lg font-medium border transition-all ${prop.status === s ? STATUS_CFG[s].color + " border-transparent" : "border-slate-200 text-slate-400 hover:border-violet-300 hover:text-slate-600"}`}>
                         {STATUS_CFG[s].label}
                       </button>
                     ))}
                   </div>
-                  <div className="flex-1" />
+                  <div className="hidden sm:block flex-1" />
+                  <div className="flex gap-2 sm:contents">
                   <button
                     onClick={() => setShowDialog(true)}
-                    className="flex items-center gap-1.5 text-xs text-violet-500 hover:text-violet-700 font-semibold px-3 py-1.5 border border-violet-200 rounded-xl hover:bg-violet-50">
+                    className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-xs text-violet-500 hover:text-violet-700 font-semibold px-3 py-1.5 border border-violet-200 rounded-xl hover:bg-violet-50">
                     <Plus size={12} /> Duplicar
                   </button>
-                  <button onClick={() => deleteProposal(prop.id)}
-                    className="text-xs text-red-400 hover:text-red-600 px-3 py-1.5 border border-red-100 rounded-xl hover:bg-red-50">
+                  <button onClick={() => deleteProposal(prop.id)} aria-label="Excluir proposta"
+                    className="min-h-11 min-w-11 flex items-center justify-center text-xs text-red-400 hover:text-red-600 px-3 py-1.5 border border-red-100 rounded-xl hover:bg-red-50">
                     <Trash2 size={13} />
                   </button>
+                  </div>
                 </div>
               </div>
             );

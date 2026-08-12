@@ -17,7 +17,16 @@ interface SubscriptionData {
   currentPeriodEnd: string | null;
   trialEnd: string | null;
   stripeSubscriptionId: string | null;
+  stripeCustomerId: string | null;
   planDetails: typeof PLANS[PlanKey];
+}
+
+interface BillingState {
+  paymentPaused: boolean;
+  priorityLimit: number;
+  activeProjectCount: number;
+  selectedPriorityCount: number;
+  selectionRequired: boolean;
 }
 
 interface UsageData {
@@ -45,6 +54,7 @@ export default function BillingClient({ onBack }: BillingClientProps) {
   const [accessPlan, setAccessPlan] = useState<PlanKey>("free");
   const [usage, setUsage] = useState<UsageData | null>(null);
   const [canManageBilling, setCanManageBilling] = useState(false);
+  const [billingState, setBillingState] = useState<BillingState | null>(null);
   const [loading, setLoading] = useState(true);
   const [upgrading, setUpgrading] = useState<PlanKey | null>(null);
   const [openingPortal, setOpeningPortal] = useState(false);
@@ -64,6 +74,7 @@ export default function BillingClient({ onBack }: BillingClientProps) {
       setAccessPlan(data.accessPlan ?? "free");
       setUsage(data.usage);
       setCanManageBilling(data.canManageBilling === true);
+      setBillingState(data.billingState ?? null);
     } finally {
       setLoading(false);
     }
@@ -174,7 +185,7 @@ export default function BillingClient({ onBack }: BillingClientProps) {
     </div>
   );
 
-  const currentPlan = accessPlan;
+  const currentPlan = subscription?.plan ?? accessPlan;
   const statusInfo = statusConfig[subscription?.status ?? "ACTIVE"];
   const StatusIcon = statusInfo.icon;
 
@@ -207,7 +218,7 @@ export default function BillingClient({ onBack }: BillingClientProps) {
                 <Building2 size={18} className="text-violet-600" />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-medium">Plano atual</p>
+                <p className="text-xs text-slate-400 font-medium">Plano contratado</p>
                 <div className="flex items-center gap-2">
                   <h2 className="text-xl font-bold text-violet-900">{PLANS[currentPlan].name}</h2>
                   <span className={`text-xs px-2.5 py-1 rounded-full font-semibold ${statusInfo.color}`}>
@@ -238,16 +249,19 @@ export default function BillingClient({ onBack }: BillingClientProps) {
               </div>
             )}
 
-            {subscription?.status === "PAST_DUE" && (
-              <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2 rounded-xl mt-2">
-                <AlertCircle size={14} />
-                Pagamento com problema. Atualize seu método de pagamento para manter o acesso.
+            {billingState?.paymentPaused && (
+              <div className="mt-2 flex max-w-xl items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                <AlertCircle size={14} className="mt-0.5 flex-none" />
+                <span>
+                  Pagamento não concluído. O plano está pausado e o acesso foi limitado temporariamente ao Free.
+                  Apenas {billingState.priorityLimit} projetos ativos escolhidos como prioridade ficam disponíveis.
+                </span>
               </div>
             )}
           </div>
 
           <div className="flex flex-col gap-2 items-end">
-            {currentPlan !== "free" && canManageBilling && (
+            {subscription?.stripeCustomerId && canManageBilling && (
               <button onClick={handlePortal} disabled={openingPortal}
                 className="flex items-center gap-2 px-4 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-violet-600 hover:bg-violet-50 disabled:opacity-50 transition-all">
                 {openingPortal ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}

@@ -57,6 +57,7 @@ export type ProjectMinAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   description: string | null
+  isPriority: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -78,6 +79,7 @@ export type ProjectMaxAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   description: string | null
+  isPriority: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -100,6 +102,7 @@ export type ProjectCountAggregateOutputType = {
   endDate: number
   description: number
   tags: number
+  isPriority: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -137,6 +140,7 @@ export type ProjectMinAggregateInputType = {
   startDate?: true
   endDate?: true
   description?: true
+  isPriority?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -158,6 +162,7 @@ export type ProjectMaxAggregateInputType = {
   startDate?: true
   endDate?: true
   description?: true
+  isPriority?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -180,6 +185,7 @@ export type ProjectCountAggregateInputType = {
   endDate?: true
   description?: true
   tags?: true
+  isPriority?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -289,6 +295,7 @@ export type ProjectGroupByOutputType = {
   endDate: Date | null
   description: string | null
   tags: string[]
+  isPriority: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -334,6 +341,7 @@ export type ProjectWhereInput = {
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
+  isPriority?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   studio?: Prisma.XOR<Prisma.StudioScalarRelationFilter, Prisma.StudioWhereInput>
@@ -373,6 +381,7 @@ export type ProjectOrderByWithRelationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   tags?: Prisma.SortOrder
+  isPriority?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   studio?: Prisma.StudioOrderByWithRelationInput
@@ -415,6 +424,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
+  isPriority?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   studio?: Prisma.XOR<Prisma.StudioScalarRelationFilter, Prisma.StudioWhereInput>
@@ -454,6 +464,7 @@ export type ProjectOrderByWithAggregationInput = {
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   tags?: Prisma.SortOrder
+  isPriority?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -484,6 +495,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
+  isPriority?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -505,6 +517,7 @@ export type ProjectCreateInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -544,6 +557,7 @@ export type ProjectUncheckedCreateInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -581,6 +595,7 @@ export type ProjectUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -620,6 +635,7 @@ export type ProjectUncheckedUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -658,6 +674,7 @@ export type ProjectCreateManyInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -679,6 +696,7 @@ export type ProjectUpdateManyMutationInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -701,6 +719,7 @@ export type ProjectUncheckedUpdateManyInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -741,6 +760,7 @@ export type ProjectCountOrderByAggregateInput = {
   endDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
   tags?: Prisma.SortOrder
+  isPriority?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -769,6 +789,7 @@ export type ProjectMaxOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isPriority?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -790,6 +811,7 @@ export type ProjectMinOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isPriority?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -864,6 +886,10 @@ export type EnumProjectStatusFieldUpdateOperationsInput = {
 export type ProjectUpdatetagsInput = {
   set?: string[]
   push?: string | string[]
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type ProjectCreateNestedOneWithoutStagesInput = {
@@ -1109,6 +1135,7 @@ export type ProjectCreateWithoutStudioInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageCreateNestedManyWithoutProjectInput
@@ -1146,6 +1173,7 @@ export type ProjectUncheckedCreateWithoutStudioInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -1213,6 +1241,7 @@ export type ProjectScalarWhereInput = {
   endDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Project"> | string | null
   tags?: Prisma.StringNullableListFilter<"Project">
+  isPriority?: Prisma.BoolFilter<"Project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
@@ -1234,6 +1263,7 @@ export type ProjectCreateWithoutStagesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -1272,6 +1302,7 @@ export type ProjectUncheckedCreateWithoutStagesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.ChannelUncheckedCreateNestedManyWithoutProjectInput
@@ -1324,6 +1355,7 @@ export type ProjectUpdateWithoutStagesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -1362,6 +1394,7 @@ export type ProjectUncheckedUpdateWithoutStagesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.ChannelUncheckedUpdateManyWithoutProjectNestedInput
@@ -1398,6 +1431,7 @@ export type ProjectCreateWithoutTasksInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -1436,6 +1470,7 @@ export type ProjectUncheckedCreateWithoutTasksInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -1488,6 +1523,7 @@ export type ProjectUpdateWithoutTasksInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -1526,6 +1562,7 @@ export type ProjectUncheckedUpdateWithoutTasksInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -1562,6 +1599,7 @@ export type ProjectCreateWithoutApprovalsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -1600,6 +1638,7 @@ export type ProjectUncheckedCreateWithoutApprovalsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -1652,6 +1691,7 @@ export type ProjectUpdateWithoutApprovalsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -1690,6 +1730,7 @@ export type ProjectUncheckedUpdateWithoutApprovalsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -1726,6 +1767,7 @@ export type ProjectCreateWithoutMembersInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -1764,6 +1806,7 @@ export type ProjectUncheckedCreateWithoutMembersInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -1816,6 +1859,7 @@ export type ProjectUpdateWithoutMembersInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -1854,6 +1898,7 @@ export type ProjectUncheckedUpdateWithoutMembersInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -1890,6 +1935,7 @@ export type ProjectCreateWithoutActivitiesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -1928,6 +1974,7 @@ export type ProjectUncheckedCreateWithoutActivitiesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -1980,6 +2027,7 @@ export type ProjectUpdateWithoutActivitiesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2018,6 +2066,7 @@ export type ProjectUncheckedUpdateWithoutActivitiesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2054,6 +2103,7 @@ export type ProjectCreateWithoutBriefingInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2092,6 +2142,7 @@ export type ProjectUncheckedCreateWithoutBriefingInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2144,6 +2195,7 @@ export type ProjectUpdateWithoutBriefingInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2182,6 +2234,7 @@ export type ProjectUncheckedUpdateWithoutBriefingInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2218,6 +2271,7 @@ export type ProjectCreateWithoutTimeEntriesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2256,6 +2310,7 @@ export type ProjectUncheckedCreateWithoutTimeEntriesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2308,6 +2363,7 @@ export type ProjectUpdateWithoutTimeEntriesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2346,6 +2402,7 @@ export type ProjectUncheckedUpdateWithoutTimeEntriesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2382,6 +2439,7 @@ export type ProjectCreateWithoutQuotesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2420,6 +2478,7 @@ export type ProjectUncheckedCreateWithoutQuotesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2472,6 +2531,7 @@ export type ProjectUpdateWithoutQuotesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2510,6 +2570,7 @@ export type ProjectUncheckedUpdateWithoutQuotesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2546,6 +2607,7 @@ export type ProjectCreateWithoutQuoteRequestsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2584,6 +2646,7 @@ export type ProjectUncheckedCreateWithoutQuoteRequestsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2636,6 +2699,7 @@ export type ProjectUpdateWithoutQuoteRequestsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2674,6 +2738,7 @@ export type ProjectUncheckedUpdateWithoutQuoteRequestsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2710,6 +2775,7 @@ export type ProjectCreateWithoutCommentsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2748,6 +2814,7 @@ export type ProjectUncheckedCreateWithoutCommentsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2800,6 +2867,7 @@ export type ProjectUpdateWithoutCommentsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -2838,6 +2906,7 @@ export type ProjectUncheckedUpdateWithoutCommentsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -2874,6 +2943,7 @@ export type ProjectCreateWithoutChangeRequestsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -2912,6 +2982,7 @@ export type ProjectUncheckedCreateWithoutChangeRequestsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -2964,6 +3035,7 @@ export type ProjectUpdateWithoutChangeRequestsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3002,6 +3074,7 @@ export type ProjectUncheckedUpdateWithoutChangeRequestsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3038,6 +3111,7 @@ export type ProjectCreateWithoutInvoicesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -3076,6 +3150,7 @@ export type ProjectUncheckedCreateWithoutInvoicesInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -3128,6 +3203,7 @@ export type ProjectUpdateWithoutInvoicesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3166,6 +3242,7 @@ export type ProjectUncheckedUpdateWithoutInvoicesInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3202,6 +3279,7 @@ export type ProjectCreateWithoutBriefingTokenInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -3240,6 +3318,7 @@ export type ProjectUncheckedCreateWithoutBriefingTokenInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -3292,6 +3371,7 @@ export type ProjectUpdateWithoutBriefingTokenInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3330,6 +3410,7 @@ export type ProjectUncheckedUpdateWithoutBriefingTokenInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3366,6 +3447,7 @@ export type ProjectCreateWithoutClientTokenInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -3404,6 +3486,7 @@ export type ProjectUncheckedCreateWithoutClientTokenInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -3456,6 +3539,7 @@ export type ProjectUpdateWithoutClientTokenInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3494,6 +3578,7 @@ export type ProjectUncheckedUpdateWithoutClientTokenInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3530,6 +3615,7 @@ export type ProjectCreateWithoutChannelsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -3568,6 +3654,7 @@ export type ProjectUncheckedCreateWithoutChannelsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -3620,6 +3707,7 @@ export type ProjectUpdateWithoutChannelsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3658,6 +3746,7 @@ export type ProjectUncheckedUpdateWithoutChannelsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3694,6 +3783,7 @@ export type ProjectCreateWithoutProposalsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   studio: Prisma.StudioCreateNestedOneWithoutProjectsInput
@@ -3732,6 +3822,7 @@ export type ProjectUncheckedCreateWithoutProposalsInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   stages?: Prisma.StageUncheckedCreateNestedManyWithoutProjectInput
@@ -3784,6 +3875,7 @@ export type ProjectUpdateWithoutProposalsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   studio?: Prisma.StudioUpdateOneRequiredWithoutProjectsNestedInput
@@ -3822,6 +3914,7 @@ export type ProjectUncheckedUpdateWithoutProposalsInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3858,6 +3951,7 @@ export type ProjectCreateManyStudioInput = {
   endDate?: Date | string | null
   description?: string | null
   tags?: Prisma.ProjectCreatetagsInput | string[]
+  isPriority?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -3879,6 +3973,7 @@ export type ProjectUpdateWithoutStudioInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUpdateManyWithoutProjectNestedInput
@@ -3916,6 +4011,7 @@ export type ProjectUncheckedUpdateWithoutStudioInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   stages?: Prisma.StageUncheckedUpdateManyWithoutProjectNestedInput
@@ -3953,6 +4049,7 @@ export type ProjectUncheckedUpdateManyWithoutStudioInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tags?: Prisma.ProjectUpdatetagsInput | string[]
+  isPriority?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -4114,6 +4211,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   endDate?: boolean
   description?: boolean
   tags?: boolean
+  isPriority?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   studio?: boolean | Prisma.StudioDefaultArgs<ExtArgs>
@@ -4154,6 +4252,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endDate?: boolean
   description?: boolean
   tags?: boolean
+  isPriority?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   studio?: boolean | Prisma.StudioDefaultArgs<ExtArgs>
@@ -4177,6 +4276,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   endDate?: boolean
   description?: boolean
   tags?: boolean
+  isPriority?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   studio?: boolean | Prisma.StudioDefaultArgs<ExtArgs>
@@ -4200,11 +4300,12 @@ export type ProjectSelectScalar = {
   endDate?: boolean
   description?: boolean
   tags?: boolean
+  isPriority?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studioId" | "name" | "clientName" | "clientEmail" | "clientPhone" | "type" | "status" | "progress" | "budget" | "spent" | "area" | "address" | "startDate" | "endDate" | "description" | "tags" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studioId" | "name" | "clientName" | "clientEmail" | "clientPhone" | "type" | "status" | "progress" | "budget" | "spent" | "area" | "address" | "startDate" | "endDate" | "description" | "tags" | "isPriority" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   studio?: boolean | Prisma.StudioDefaultArgs<ExtArgs>
   stages?: boolean | Prisma.Project$stagesArgs<ExtArgs>
@@ -4271,6 +4372,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     endDate: Date | null
     description: string | null
     tags: string[]
+    isPriority: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -4730,6 +4832,7 @@ export interface ProjectFieldRefs {
   readonly endDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
   readonly tags: Prisma.FieldRef<"Project", 'String[]'>
+  readonly isPriority: Prisma.FieldRef<"Project", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }

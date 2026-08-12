@@ -29,6 +29,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
   if (isAuthError(ctx)) return ctx;
   const { id } = await params;
 
+  const access = await requireProjectAccess(id, ctx.studioId);
+  if (access instanceof NextResponse) return access;
+
   const [timeAccess, quoteAccess] = await Promise.all([
     checkPlanFeature(ctx.studioId, "timeTracking"),
     checkPlanFeature(ctx.studioId, "quotes"),
@@ -94,6 +97,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
     where: { id },
     data: {
       ...rest,
+      ...(rest.status && ["ENTREGUE", "CANCELADO"].includes(rest.status) && { isPriority: false }),
       ...(startDate !== undefined && { startDate: startDate ? new Date(startDate) : null }),
       ...(endDate !== undefined && { endDate: endDate ? new Date(endDate) : null }),
     },

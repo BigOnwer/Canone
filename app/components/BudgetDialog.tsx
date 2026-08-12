@@ -60,22 +60,22 @@ function ProposalPreview({ form, project, studioName, onClose }: {
   }, {});
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl max-h-[95vh] flex flex-col">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 flex-shrink-0">
+    <div className="fixed inset-0 bg-black/60 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[96dvh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 flex-shrink-0">
           <h2 className="font-bold text-slate-800">Prévia da Proposta</h2>
           <div className="flex gap-2">
             <button onClick={() => window.print()}
-              className="flex items-center gap-2 text-sm font-semibold text-violet-600 border border-violet-200 px-4 py-2 rounded-xl hover:bg-violet-50">
-              <Download size={14} /> Imprimir / PDF
+              className="min-h-11 flex items-center gap-2 text-sm font-semibold text-violet-600 border border-violet-200 px-3 sm:px-4 py-2 rounded-xl hover:bg-violet-50">
+              <Download size={14} /> <span className="hidden sm:inline">Imprimir / </span>PDF
             </button>
-            <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600"><X size={18} /></button>
+            <button aria-label="Fechar prévia" onClick={onClose} className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-50"><X size={18} /></button>
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          <div className="bg-gradient-to-r from-violet-700 to-violet-900 px-10 py-8 text-white">
-            <div className="flex items-start justify-between">
+          <div className="bg-violet-900 bg-gradient-to-r from-violet-700 to-violet-900 px-5 sm:px-10 py-6 sm:py-8 text-white">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
               <div>
                 <div className="flex items-center gap-2.5 mb-4">
                   <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center">
@@ -86,7 +86,7 @@ function ProposalPreview({ form, project, studioName, onClose }: {
                 <h1 className="text-2xl font-black leading-tight mb-1">{form.title}</h1>
                 <p className="text-violet-200 text-sm">Proposta Técnica e Comercial</p>
               </div>
-              <div className="text-right text-sm text-violet-200 space-y-1">
+              <div className="text-left sm:text-right text-sm text-violet-200 space-y-1">
                 <p>Data: <span className="text-white font-semibold">{today}</span></p>
                 <p>Validade: <span className="text-white font-semibold">{form.validDays} dias</span></p>
                 <div className="mt-3 bg-white/15 rounded-xl px-3 py-2">
@@ -102,9 +102,9 @@ function ProposalPreview({ form, project, studioName, onClose }: {
             </div>
           </div>
 
-          <div className="px-10 py-8 space-y-7">
+          <div className="px-4 sm:px-10 py-6 sm:py-8 space-y-7">
             {/* Dados */}
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div className="bg-slate-50 rounded-xl p-4">
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <Building2 size={12} className="text-violet-500" /> Projeto
@@ -136,14 +136,14 @@ function ProposalPreview({ form, project, studioName, onClose }: {
                         <span className="text-sm font-bold text-violet-900">{cat}</span>
                         <span className="text-sm font-bold text-violet-700">{FMT(catTotal)}</span>
                       </div>
-                      <table className="w-full text-sm">
-                        <tbody>
+                       <table className="block sm:table w-full text-sm">
+                         <tbody className="block sm:table-row-group">
                           {catItems.map((item, i) => (
-                            <tr key={i} className="border-t border-slate-100">
-                              <td className="px-4 py-2.5 text-slate-700">{item.description || item.category}</td>
-                              <td className="px-4 py-2.5 text-center text-slate-500 w-24">{FMT_N(item.qty)} {item.unit}</td>
-                              <td className="px-4 py-2.5 text-right text-slate-500 w-28">{FMT(item.unitPrice)}/{item.unit}</td>
-                              <td className="px-4 py-2.5 text-right font-semibold text-slate-800 w-32">{FMT(item.qty * item.unitPrice)}</td>
+                            <tr key={i} className="grid grid-cols-2 sm:table-row border-t border-slate-100 px-4 py-3 sm:p-0 gap-1 sm:gap-0">
+                              <td className="block sm:table-cell col-span-2 sm:px-4 sm:py-2.5 text-slate-700">{item.description || item.category}</td>
+                              <td className="block sm:table-cell sm:px-4 sm:py-2.5 sm:text-center text-slate-500 sm:w-24">{FMT_N(item.qty)} {item.unit}</td>
+                              <td className="hidden sm:table-cell px-4 py-2.5 text-right text-slate-500 w-28">{FMT(item.unitPrice)}/{item.unit}</td>
+                              <td className="block sm:table-cell sm:px-4 sm:py-2.5 text-right font-semibold text-slate-800 sm:w-32">{FMT(item.qty * item.unitPrice)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -155,7 +155,7 @@ function ProposalPreview({ form, project, studioName, onClose }: {
             </div>
 
             {/* Totais */}
-            <div className="flex gap-6 justify-between">
+            <div className="flex flex-col sm:flex-row gap-6 justify-between">
               {(totalHours > 0 || form.area) && (
                 <div className="bg-violet-50 rounded-xl p-4 flex-1 space-y-2">
                   <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Resumo Técnico</p>
@@ -164,7 +164,7 @@ function ProposalPreview({ form, project, studioName, onClose }: {
                   {form.area && <div className="flex justify-between text-sm"><span className="text-slate-500 flex items-center gap-1.5"><DollarSign size={12} />R$/m²</span><strong>{FMT(total / form.area)}</strong></div>}
                 </div>
               )}
-              <div className="space-y-2 min-w-52">
+              <div className="space-y-2 sm:min-w-52">
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Valores</p>
                 <div className="flex justify-between text-sm py-1.5 border-b border-slate-100"><span className="text-slate-500">Subtotal</span><span className="font-semibold">{FMT(sub)}</span></div>
                 {form.discount > 0 && <div className="flex justify-between text-sm py-1.5 border-b border-slate-100 text-green-600"><span>Desconto ({form.discount}%)</span><span>-{FMT(sub * form.discount / 100)}</span></div>}
@@ -188,7 +188,7 @@ function ProposalPreview({ form, project, studioName, onClose }: {
             )}
 
             {/* Assinaturas */}
-            <div className="grid grid-cols-2 gap-8 mt-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 mt-4">
               {[studioName, project?.clientName ?? "Cliente"].map(name => (
                 <div key={name}>
                   <div className="border-t-2 border-slate-300 pt-3 mt-12">
@@ -320,39 +320,39 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
           onClose={() => setShowPreview(false)} />
       )}
 
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl w-full max-w-5xl max-h-[95vh] flex flex-col shadow-2xl">
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-5xl h-[96dvh] sm:h-auto sm:max-h-[95vh] flex flex-col shadow-2xl overflow-hidden">
 
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100 flex-shrink-0">
-            <div>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-b border-violet-100 flex-shrink-0">
+            <div className="min-w-0">
               <h2 className="font-bold text-violet-900 text-lg">Calculadora de Orçamento</h2>
-              <p className="text-xs text-slate-400">Crie propostas profissionais para seus clientes</p>
+              <p className="hidden sm:block text-xs text-slate-400">Crie propostas profissionais para seus clientes</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <button onClick={() => setShowPreview(true)} disabled={form.items.length === 0}
-                className="flex items-center gap-1.5 text-sm font-semibold text-violet-600 border border-violet-200 px-3 py-2 rounded-xl hover:bg-violet-50 disabled:opacity-40">
+                className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-sm font-semibold text-violet-600 border border-violet-200 px-3 py-2 rounded-xl hover:bg-violet-50 disabled:opacity-40">
                 <Eye size={14} /> Prévia
               </button>
               <button onClick={save} disabled={saving || form.items.length === 0}
-                className="flex items-center gap-1.5 text-sm font-semibold text-white bg-violet-600 px-4 py-2 rounded-xl hover:bg-violet-700 disabled:bg-violet-400">
+                className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-sm font-semibold text-white bg-violet-600 px-4 py-2 rounded-xl hover:bg-violet-700 disabled:bg-violet-400">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : saved ? <Check size={14} /> : <FileText size={14} />}
                 {saved ? "Salvo!" : "Salvar"}
               </button>
-              <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600"><X size={18} /></button>
+              <button aria-label="Fechar orçamento" onClick={onClose} className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 hover:bg-violet-50"><X size={18} /></button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-hidden flex">
+          <div className="flex-1 min-h-0 overflow-y-auto md:overflow-hidden flex flex-col md:flex-row">
             {/* Sidebar config */}
-            <div className="w-64 border-r border-violet-100 flex flex-col overflow-y-auto flex-shrink-0 p-4 space-y-4">
+            <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-violet-100 flex flex-col overflow-visible md:overflow-y-auto flex-shrink-0 p-4 space-y-4">
 
               {/* Project selector */}
               <div>
                 <label className="block text-xs font-semibold text-slate-500 mb-1.5">Projeto</label>
                 <div className="relative">
                   <select value={form.projectId} onChange={e => setForm(f => ({ ...f, projectId: e.target.value }))}
-                    className="w-full appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 pr-7">
+                    className="w-full min-h-12 appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 pr-7">
                     <option value="">Selecione...</option>
                     {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                   </select>
@@ -365,7 +365,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
               <div className="flex bg-violet-50 rounded-xl p-1">
                 {(["itens","config"] as const).map(t => (
                   <button key={t} onClick={() => setTab(t)}
-                    className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${tab===t?"bg-white text-violet-700 shadow-sm":"text-slate-500"}`}>
+                    className={`flex-1 min-h-11 py-1.5 rounded-lg text-xs font-semibold transition-all ${tab===t?"bg-white text-violet-700 shadow-sm":"text-slate-500"}`}>
                     {t === "itens" ? "Atalhos" : "Config"}
                   </button>
                 ))}
@@ -380,7 +380,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                     </div>
                     <p className="text-xs text-violet-200 mb-2.5">Usa dados do projeto e briefing para sugerir itens e valores.</p>
                     <button onClick={canUseAI ? generateAI : onUpgrade} disabled={canUseAI && (aiGenerating || !form.projectId)}
-                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-white text-violet-700 font-semibold text-xs rounded-lg hover:bg-violet-50 disabled:opacity-50">
+                      className="w-full min-h-11 flex items-center justify-center gap-1.5 px-3 py-2 bg-white text-violet-700 font-semibold text-xs rounded-lg hover:bg-violet-50 disabled:opacity-50">
                       {aiGenerating ? <Loader2 size={12} className="animate-spin" /> : canUseAI ? <Sparkles size={12} /> : <LockKeyhole size={12} />}
                       {aiGenerating ? "Gerando..." : canUseAI ? "Gerar orçamento" : "Disponível no plano Pro IA"}
                     </button>
@@ -393,7 +393,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                     <div className="space-y-1.5">
                       {[["Briefing",8],["Estudo Preliminar",20],["Anteprojeto",40],["Projeto Executivo",60],["Visualização 3D",24],["Gerenciamento",16]].map(([cat, hrs]) => (
                         <button key={String(cat)} onClick={() => addQuickItem(String(cat), Number(hrs))}
-                          className="w-full flex items-center justify-between px-3 py-1.5 bg-violet-50 border border-violet-100 rounded-lg hover:border-violet-300 transition-all text-xs">
+                          className="w-full min-h-11 flex items-center justify-between px-3 py-1.5 bg-violet-50 border border-violet-100 rounded-lg hover:border-violet-300 transition-all text-xs">
                           <span className="font-medium text-slate-600">{cat}</span>
                           <span className="text-violet-500">{hrs}h · {FMT(Number(hrs) * form.hourlyRate)}</span>
                         </button>
@@ -407,7 +407,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                   <div>
                     <label className="block text-xs font-semibold text-slate-500 mb-1">Título</label>
                     <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-                      className="w-full border border-violet-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                      className="w-full min-h-11 border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-violet-400" />
                   </div>
                   {([
                     { key: "hourlyRate", label: "R$/hora", icon: Clock },
@@ -425,21 +425,21 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                         <Icon size={11} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input type="number" min={0} value={form[key] ?? ""}
                           onChange={e => setForm(f => ({ ...f, [key]: key === "area" ? (e.target.value ? Number(e.target.value) : undefined) : Number(e.target.value) || 0 }))}
-                          className="w-full border border-violet-200 rounded-xl pl-7 pr-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                          className="w-full min-h-11 border border-violet-200 rounded-xl pl-7 pr-3 py-2 text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-violet-400" />
                       </div>
                     </div>
                   ))}
                   <div>
                     <label className="block text-xs font-semibold text-slate-500 mb-1">Condições gerais</label>
                     <textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} rows={4}
-                      className="w-full border border-violet-200 rounded-xl px-3 py-2 text-xs resize-none focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                      className="w-full border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-xs resize-none focus:outline-none focus:ring-2 focus:ring-violet-400" />
                   </div>
                 </div>
               )}
             </div>
 
             {/* Main items area */}
-            <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-1 min-h-[45dvh] md:min-h-0 flex flex-col overflow-hidden">
               {error && (
                 <div className="flex items-center gap-2 bg-red-50 border-b border-red-200 text-red-600 text-sm px-5 py-3">
                   <AlertCircle size={14} />{error}
@@ -447,7 +447,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
               )}
 
               {/* Table header */}
-              <div className="grid grid-cols-12 gap-2 px-5 py-3 bg-violet-50 border-b border-violet-100 text-xs font-semibold text-slate-500 uppercase tracking-wider flex-shrink-0">
+              <div className="hidden sm:grid grid-cols-12 gap-2 px-5 py-3 bg-violet-50 border-b border-violet-100 text-xs font-semibold text-slate-500 uppercase tracking-wider flex-shrink-0">
                 <div className="col-span-3">Categoria</div>
                 <div className="col-span-4">Descrição</div>
                 <div className="col-span-1 text-center">Qtd</div>
@@ -457,7 +457,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
               </div>
 
               {/* Items */}
-              <div className="flex-1 overflow-y-auto divide-y divide-violet-50">
+              <div className="flex-1 overflow-y-auto divide-y divide-violet-50 overscroll-contain">
                 {form.items.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-16 text-center">
                     <FileText size={32} className="text-violet-200 mb-3" />
@@ -466,41 +466,46 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                   </div>
                 ) : (
                   form.items.map((item, idx) => (
-                    <div key={idx} className="grid grid-cols-12 gap-2 px-5 py-2.5 items-center hover:bg-violet-50/50 group">
-                      <div className="col-span-3">
+                    <div key={idx} className="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-2 px-4 sm:px-5 py-4 sm:py-2.5 items-end sm:items-center hover:bg-violet-50/50 group">
+                      <div className="col-span-2 sm:col-span-3">
+                        <label className="sm:hidden block text-xs font-semibold text-slate-500 mb-1">Categoria</label>
                         <div className="relative">
                           <select value={item.category} onChange={e => setItem(idx, "category", e.target.value)}
-                            className="w-full appearance-none border border-violet-100 rounded-lg px-2 py-1.5 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-violet-400">
+                            className="w-full min-h-11 appearance-none border border-violet-100 rounded-lg px-3 sm:px-2 py-1.5 text-base sm:text-xs bg-white focus:outline-none focus:ring-1 focus:ring-violet-400">
                             {CATS.map(c => <option key={c}>{c}</option>)}
                           </select>
                         </div>
                       </div>
-                      <div className="col-span-4">
+                      <div className="col-span-2 sm:col-span-4">
+                        <label className="sm:hidden block text-xs font-semibold text-slate-500 mb-1">Descrição</label>
                         <input value={item.description} onChange={e => setItem(idx, "description", e.target.value)}
                           placeholder="Descrição..."
-                          className="w-full border border-violet-100 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-violet-400" />
+                          className="w-full min-h-11 border border-violet-100 rounded-lg px-3 sm:px-2 py-1.5 text-base sm:text-xs focus:outline-none focus:ring-1 focus:ring-violet-400" />
                       </div>
-                      <div className="col-span-1">
+                      <div className="sm:col-span-1">
+                        <label className="sm:hidden block text-xs font-semibold text-slate-500 mb-1">Quantidade</label>
                         <input type="number" value={item.qty} min={0} step={0.5}
                           onChange={e => setItem(idx, "qty", e.target.value)}
-                          className="w-full border border-violet-100 rounded-lg px-1.5 py-1.5 text-xs text-center focus:outline-none focus:ring-1 focus:ring-violet-400" />
+                          className="w-full min-h-11 border border-violet-100 rounded-lg px-2 py-1.5 text-base sm:text-xs text-left sm:text-center focus:outline-none focus:ring-1 focus:ring-violet-400" />
                       </div>
-                      <div className="col-span-1">
+                      <div className="sm:col-span-1">
+                        <label className="sm:hidden block text-xs font-semibold text-slate-500 mb-1">Unidade</label>
                         <select value={item.unit} onChange={e => setItem(idx, "unit", e.target.value)}
-                          className="w-full border border-violet-100 rounded-lg px-1 py-1.5 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-violet-400">
+                          className="w-full min-h-11 border border-violet-100 rounded-lg px-2 py-1.5 text-base sm:text-xs bg-white focus:outline-none focus:ring-1 focus:ring-violet-400">
                           {UNITS.map(u => <option key={u}>{u}</option>)}
                         </select>
                       </div>
-                      <div className="col-span-2">
+                      <div className="sm:col-span-2">
+                        <label className="sm:hidden block text-xs font-semibold text-slate-500 mb-1">Valor unitário</label>
                         <input type="number" value={item.unitPrice} min={0}
                           onChange={e => setItem(idx, "unitPrice", e.target.value)}
-                          className="w-full border border-violet-100 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-1 focus:ring-violet-400" />
+                          className="w-full min-h-11 border border-violet-100 rounded-lg px-2 py-1.5 text-base sm:text-xs text-left sm:text-right focus:outline-none focus:ring-1 focus:ring-violet-400" />
                       </div>
-                      <div className="col-span-1 flex items-center justify-end gap-1">
-                        <span className="text-xs font-bold text-violet-700">{FMT(item.qty * item.unitPrice)}</span>
-                        <button onClick={() => removeItem(idx)}
-                          className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-red-500 transition-all ml-0.5">
-                          <Trash2 size={12} />
+                      <div className="sm:col-span-1 min-h-11 flex items-center justify-end gap-2">
+                        <span className="text-sm sm:text-xs font-bold text-violet-700 break-words">{FMT(item.qty * item.unitPrice)}</span>
+                        <button aria-label="Remover item" onClick={() => removeItem(idx)}
+                          className="w-11 h-11 sm:w-auto sm:h-auto flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all sm:ml-0.5">
+                          <Trash2 size={15} />
                         </button>
                       </div>
                     </div>
@@ -509,18 +514,18 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
               </div>
 
               {/* Add item button */}
-              <div className="px-5 py-3 border-t border-violet-100 flex-shrink-0">
+              <div className="px-4 sm:px-5 py-3 border-t border-violet-100 flex-shrink-0">
                 <button onClick={addItem}
-                  className="flex items-center gap-2 text-xs font-semibold text-violet-600 hover:text-violet-800">
+                  className="min-h-11 flex items-center gap-2 text-xs font-semibold text-violet-600 hover:text-violet-800">
                   <Plus size={13} /> Adicionar item manualmente
                 </button>
               </div>
 
               {/* Totals bar */}
               {form.items.length > 0 && (
-                <div className="border-t-2 border-violet-100 bg-white px-5 py-4 flex-shrink-0">
-                  <div className="flex items-start justify-between gap-8">
-                    <div className="flex gap-5 text-xs text-slate-500">
+                <div className="border-t-2 border-violet-100 bg-white px-4 sm:px-5 py-4 flex-shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-8">
+                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500">
                       {totalHours > 0 && <span>Total de horas: <strong className="text-violet-700">{FMT_N(totalHours)}h</strong></span>}
                       {form.area && <span>R$/m²: <strong className="text-violet-700">{FMT(total / form.area)}</strong></span>}
                       {form.estimatedCost > 0 && (
@@ -529,7 +534,7 @@ export default function BudgetDialog({ onClose, initialProjectId, canUseAI, onUp
                         </span>
                       )}
                     </div>
-                    <div className="text-right space-y-1 flex-shrink-0">
+                    <div className="text-left sm:text-right space-y-1 flex-shrink-0">
                       {(form.discount > 0 || form.indirectCostPct > 0 || form.taxPct > 0 || form.riskReservePct > 0) ? (
                         <>
                           <div className="text-xs text-slate-500">Subtotal: {FMT(sub)}</div>

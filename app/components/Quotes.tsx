@@ -25,18 +25,18 @@ function DeliveryModal({ quote, projectId, onClose, onSaved }: {
     try {
       const updated = await api.quotes.markDelivered(projectId, quote.id, date);
       onSaved(updated);
-    } catch (err: any) { setError(err.message); }
+    } catch (err: unknown) { setError(err instanceof Error ? err.message : "Não foi possível confirmar a entrega."); }
     finally { setSaving(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-sm shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-violet-100">
           <h2 className="font-bold text-violet-900">Confirmar Entrega</h2>
-          <button onClick={onClose}><X size={18} className="text-slate-400"/></button>
+          <button type="button" aria-label="Fechar" onClick={onClose} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl hover:bg-violet-50"><X size={18} className="text-slate-400"/></button>
         </div>
-        <form onSubmit={submit} className="p-6 space-y-4">
+        <form onSubmit={submit} className="p-4 sm:p-6 space-y-4">
           {error && <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2.5 rounded-xl"><AlertCircle size={14}/>{error}</div>}
           {quote.promisedDeliveryDate && (
             <p className="text-xs text-slate-400">
@@ -46,14 +46,14 @@ function DeliveryModal({ quote, projectId, onClose, onSaved }: {
           <div>
             <label className="block text-xs font-semibold text-slate-500 mb-1.5">Data real de entrega *</label>
             <input type="date" value={date} onChange={e=>setDate(e.target.value)} required
-              className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+              className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
           </div>
           <p className="text-xs text-slate-400">
             Essa informação alimenta automaticamente o cálculo de pontualidade e o rating do fornecedor.
           </p>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
-            <button type="submit" disabled={saving} className="flex-1 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
+            <button type="button" onClick={onClose} className="flex-1 min-h-12 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
+            <button type="submit" disabled={saving} className="flex-1 min-h-12 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
               {saving ? <Loader2 size={14} className="animate-spin"/> : <Truck size={14}/>}Confirmar
             </button>
           </div>
@@ -67,23 +67,23 @@ function NewSupplierModal({ onClose, onCreated }: { onClose: () => void; onCreat
   const [form, setForm] = useState({ name:"", category:"Mobiliário", contact:"", email:"", phone:"", notes:"" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
+  const set = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); setError(""); setLoading(true);
     try { onCreated(await api.suppliers.create(form)); }
-    catch (err: any) { setError(err.message); }
+    catch (err: unknown) { setError(err instanceof Error ? err.message : "Não foi possível criar o fornecedor."); }
     finally { setLoading(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-md shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-violet-100 flex-shrink-0">
           <h2 className="font-bold text-violet-900">Novo Fornecedor</h2>
-          <button onClick={onClose}><X size={18} className="text-slate-400"/></button>
+          <button type="button" aria-label="Fechar" onClick={onClose} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl hover:bg-violet-50"><X size={18} className="text-slate-400"/></button>
         </div>
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
           {error && <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2.5 rounded-xl"><AlertCircle size={14}/>{error}</div>}
           {[
             { key:"name", label:"Nome *", placeholder:"Ex: Móveis Bertolucci", required:true },
@@ -93,23 +93,23 @@ function NewSupplierModal({ onClose, onCreated }: { onClose: () => void; onCreat
           ].map(f => (
             <div key={f.key}>
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">{f.label}</label>
-              <input value={(form as any)[f.key]} onChange={e=>set(f.key,e.target.value)} required={f.required} placeholder={f.placeholder}
-                className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
+              <input value={form[f.key as keyof typeof form]} onChange={e=>set(f.key as keyof typeof form,e.target.value)} required={f.required} placeholder={f.placeholder}
+                className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400"/>
             </div>
           ))}
           <div>
             <label className="block text-xs font-semibold text-slate-500 mb-1.5">Categoria *</label>
             <div className="relative">
               <select value={form.category} onChange={e=>set("category",e.target.value)}
-                className="w-full appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
+                className="w-full min-h-12 appearance-none border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
                 {["Mobiliário","Iluminação","Revestimento","Piso","Marcenaria","Vidraçaria","Metais","Têxtil","Outros"].map(c=><option key={c}>{c}</option>)}
               </select>
               <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"/>
             </div>
           </div>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
-            <button type="submit" disabled={loading} className="flex-1 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
+            <button type="button" onClick={onClose} className="flex-1 min-h-12 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
+            <button type="submit" disabled={loading} className="flex-1 min-h-12 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400 flex items-center justify-center gap-2">
               {loading ? <><Loader2 size={14} className="animate-spin"/>Salvando...</> : "Criar Fornecedor"}
             </button>
           </div>
@@ -147,18 +147,21 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
 
   useEffect(() => {
     if (mode !== "suppliers" || tab !== "ranking" || Object.keys(byCategory).length > 0) return;
-    setLoadingRanking(true);
-    api.suppliersRanking.get()
-      .then(data => setByCategory(data.byCategory))
-      .finally(() => setLoadingRanking(false));
-  }, [tab, byCategory]);
+    const frame = requestAnimationFrame(() => {
+      setLoadingRanking(true);
+      api.suppliersRanking.get()
+        .then(data => setByCategory(data.byCategory))
+        .finally(() => setLoadingRanking(false));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [mode, tab, byCategory]);
 
   const updateQuoteStatus = async (projectId: string, quoteId: string, status: Quote["status"]) => {
     try {
       const updated = await api.quotes.updateStatus(projectId, quoteId, status);
       setQuotes(prev => prev.map(q => q.id === quoteId ? updated : q));
-    } catch (err: any) {
-      alert(err.message); // regra de approvalThreshold pode bloquear aqui
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Não foi possível atualizar a cotação."); // regra de approvalThreshold pode bloquear aqui
     }
   };
 
@@ -175,23 +178,23 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
   if (loading) return <div className="flex items-center justify-center h-96"><Loader2 size={28} className="animate-spin text-violet-400"/></div>;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto">
       {showSupplierModal && <NewSupplierModal onClose={()=>setShowSupplierModal(false)} onCreated={s=>{setSuppliers(p=>[s,...p]);setShowSupplierModal(false);}}/>}
       {deliveryQuote && (
         <DeliveryModal quote={deliveryQuote} projectId={deliveryQuote.projectId}
           onClose={() => setDeliveryQuote(null)} onSaved={handleDeliverySaved}/>
       )}
 
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-violet-900">{mode === "suppliers" ? "Fornecedores" : "Cotações"}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-violet-900">{mode === "suppliers" ? "Fornecedores" : "Cotações"}</h1>
           <p className="text-slate-400 text-sm mt-0.5">{mode === "suppliers" ? "Cadastre parceiros e acompanhe o ranking de desempenho" : "Gerencie solicitações e propostas por projeto"}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           {tab === "solicitacoes" && projects.length > 1 && (
             <div className="relative">
               <select value={selectedProject?.id ?? ""} onChange={e => setSelectedProject(projects.find(p => p.id === e.target.value) ?? null)}
-                className="appearance-none border border-violet-200 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 pr-8">
+                className="w-full sm:w-auto min-h-11 appearance-none border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 pr-8">
                 {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
               <ChevronDown size={13} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"/>
@@ -199,14 +202,14 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
           )}
           {tab === "fornecedores" && (
             <button onClick={() => setShowSupplierModal(true)}
-              className="flex items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm">
+              className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-2 bg-violet-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm">
               <Plus size={15}/> Novo Fornecedor
             </button>
           )}
         </div>
       </div>
 
-      <div className="flex items-center gap-1 mb-6 bg-violet-50 p-1 rounded-xl w-fit">
+      <div className="flex items-center gap-1 mb-6 bg-violet-50 p-1 rounded-xl w-full sm:w-fit overflow-x-auto scrollbar-hide">
         {(mode === "quotes" ? [
           { id: "solicitacoes", label: "Solicitar Cotação" },
           { id: "cotacoes", label: `Cotações (${quotes.length})` },
@@ -214,8 +217,8 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
           { id: "fornecedores", label: `Fornecedores (${suppliers.length})` },
           { id: "ranking", label: "Ranking", icon: Trophy },
         ] as const).map(t => (
-          <button key={t.id} onClick={() => setTab(t.id as any)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${tab===t.id?"bg-white text-violet-700 shadow-sm":"text-slate-500 hover:text-slate-700"}`}>
+          <button key={t.id} onClick={() => setTab(t.id as typeof tab)}
+            className={`min-h-11 px-4 py-2 rounded-lg text-sm whitespace-nowrap font-medium transition-all flex items-center gap-1.5 ${tab===t.id?"bg-white text-violet-700 shadow-sm":"text-slate-500 hover:text-slate-700"}`}>
             {"icon" in t && t.icon && <t.icon size={13}/>}
             {t.label}
           </button>
@@ -251,7 +254,7 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="grid grid-cols-4 gap-3 mb-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
               {Object.entries(quoteStatusMap).map(([status, info]) => {
                 const count = quotes.filter(q => q.status === status).length;
                 const total = quotes.filter(q => q.status === status).reduce((s,q) => s+q.total, 0);
@@ -268,10 +271,10 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
             {quotes.map(quote => {
               const project = projects.find(p => p.id === quote.projectId);
               return (
-                <div key={quote.id} className="bg-white rounded-2xl border border-violet-100 p-5">
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
+                <div key={quote.id} className="bg-white rounded-2xl border border-violet-100 p-4 sm:p-5">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 mb-1 min-w-0">
                         <span className="font-semibold text-violet-900">{quote.supplier?.name}</span>
                         <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${quoteStatusMap[quote.status]?.color}`}>
                           {quoteStatusMap[quote.status]?.label}
@@ -291,15 +294,15 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
                         </p>
                       )}
                     </div>
-                    <div className="text-right">
-                      <p className="text-2xl font-bold text-violet-900">R$ {quote.total.toLocaleString("pt-BR")}</p>
+                    <div className="text-left sm:text-right">
+                      <p className="text-xl sm:text-2xl font-bold text-violet-900">R$ {quote.total.toLocaleString("pt-BR")}</p>
                       <p className="text-xs text-slate-400">{quote.items?.length ?? 0} itens</p>
                     </div>
                   </div>
 
                   {(quote.items ?? []).length > 0 && (
-                    <div className="bg-violet-50 rounded-xl overflow-hidden mb-4">
-                      <table className="w-full text-sm">
+                    <div className="bg-violet-50 rounded-xl overflow-x-auto mb-4">
+                      <table className="w-full min-w-[520px] text-sm">
                         <thead><tr className="border-b border-violet-100">
                           <th className="text-left p-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Item</th>
                           <th className="text-center p-3 text-xs font-semibold text-slate-500">Qtd</th>
@@ -351,7 +354,7 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
           <div className="relative mb-4 max-w-sm">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"/>
             <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar fornecedor..."
-              className="w-full pl-9 pr-4 py-2.5 border border-violet-100 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-300 text-slate-700 placeholder-slate-400"/>
+              className="w-full min-h-12 pl-9 pr-4 py-2.5 border border-violet-100 rounded-xl text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-300 text-slate-700 placeholder-slate-400"/>
           </div>
 
           {filteredSuppliers.length === 0 ? (
@@ -363,7 +366,7 @@ export default function Quotes({ mode = "quotes" }: { mode?: QuotesMode }) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredSuppliers.map(supplier => (
                 <div key={supplier.id} className="bg-white rounded-2xl border border-violet-100 p-5 hover:border-violet-300 transition-all group">
                   <div className="flex items-start justify-between mb-3">

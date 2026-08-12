@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
-import { requireAuth, isAuthError } from "@/app/lib/auth-helpers";
+import { requireAuth, isAuthError, requireProjectAccess } from "@/app/lib/auth-helpers";
+import { getProjectAccessPolicy } from "@/app/lib/billing";
 import { calculateBudgetMargin } from "@/app/lib/profitability";
 import { z } from "zod";
 
@@ -39,11 +40,29 @@ export async function GET(req: NextRequest) {
   const projectId = searchParams.get("projectId");
   const proposalGroupId = searchParams.get("proposalGroupId");
 
+  if (projectId) {
+    const access = await requireProjectAccess(projectId, ctx.studioId);
+    if (access instanceof NextResponse) return access;
+  }
+
+  const projectAccess = await getProjectAccessPolicy(ctx.studioId);
+  const accessibleProjectFilter = projectAccess.paymentPaused && !projectId
+    ? {
+        project: {
+          OR: [
+            { isPriority: true },
+            { status: { in: ["ENTREGUE" as const, "CANCELADO" as const] } },
+          ],
+        },
+      }
+    : {};
+
   const proposals = await prisma.budgetProposal.findMany({
     where: {
       studioId: ctx.studioId,
       ...(projectId ? { projectId } : {}),
       ...(proposalGroupId ? { proposalGroupId } : {}),
+      ...accessibleProjectFilter,
     },
     include: {
       items: true,
@@ -66,6 +85,9 @@ export async function POST(req: NextRequest) {
   }
 
   const { items, discount, indirectCostPct, taxPct, riskReservePct, estimatedCost, ...data } = parsed.data;
+
+  const access = await requireProjectAccess(data.projectId, ctx.studioId);
+  if (access instanceof NextResponse) return access;
 
   // Verify project belongs to studio
   const project = await prisma.project.findFirst({

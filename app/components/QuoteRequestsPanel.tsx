@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   X, Plus, Trash2, Loader2, AlertCircle, ChevronDown, Search,
   Star, Send, CheckCircle2, Package, Trophy, Clock, DollarSign,
@@ -11,6 +11,16 @@ const FMT = (v: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
 interface RequestItem { name: string; qty: number; unit: string; }
+interface SupplierRoundStatus {
+  quoteId: string;
+  supplierId: string;
+  supplierName: string;
+  supplierEmail?: string | null;
+  status: string;
+  viewedAt?: string | null;
+  total: number;
+  portalUrl?: string | null;
+}
 
 // ── Criar solicitação ─────────────────────────────────────────────────────────
 
@@ -45,7 +55,7 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
 
   const addItem = () => setItems(p => [...p, { name: "", qty: 1, unit: "un" }]);
   const removeItem = (i: number) => setItems(p => p.filter((_, j) => j !== i));
-  const setItem = (i: number, k: keyof RequestItem, v: any) =>
+  const setItem = <K extends keyof RequestItem>(i: number, k: K, v: RequestItem[K]) =>
     setItems(p => p.map((it, j) => j === i ? { ...it, [k]: v } : it));
 
   const submit = async () => {
@@ -63,22 +73,22 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
         supplierIds: selectedIds,
       });
       onCreated(qr);
-    } catch (e: any) { setError(e.message); }
+    } catch (e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível criar a solicitação."); }
     finally { setSaving(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100 flex-shrink-0">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-2xl h-[94dvh] sm:h-auto sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-violet-100 flex-shrink-0">
           <div>
             <h2 className="font-bold text-violet-900">Solicitar Cotação</h2>
             <p className="text-xs text-slate-400">{project.name}</p>
           </div>
-          <button onClick={onClose}><X size={18} className="text-slate-400" /></button>
+          <button aria-label="Fechar" onClick={onClose} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl hover:bg-violet-50"><X size={18} className="text-slate-400" /></button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 overscroll-contain">
           {error && (
             <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2.5 rounded-xl">
               <AlertCircle size={14} />{error}
@@ -86,17 +96,17 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
           )}
 
           {/* Título + prazo */}
-          <div className="grid grid-cols-3 gap-3">
-            <div className="col-span-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">Título *</label>
               <input value={title} onChange={e => setTitle(e.target.value)}
                 placeholder="Ex: Marcenaria — Cozinha e Closets"
-                className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">Prazo limite</label>
               <input type="date" value={deadline} onChange={e => setDeadline(e.target.value)}
-                className="w-full border border-violet-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                className="w-full min-h-12 border border-violet-200 rounded-xl px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
             </div>
           </div>
 
@@ -110,18 +120,18 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
             </div>
             <div className="space-y-2">
               {items.map((item, i) => (
-                <div key={i} className="flex gap-2">
+                <div key={i} className="grid grid-cols-12 gap-2">
                   <input value={item.name} onChange={e => setItem(i, "name", e.target.value)}
-                    placeholder="Descrição do item" className="flex-1 border border-violet-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                    placeholder="Descrição do item" className="col-span-12 sm:col-span-7 min-h-11 border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
                   <input type="number" min={0.01} step={0.5} value={item.qty}
                     onChange={e => setItem(i, "qty", Number(e.target.value))}
-                    className="w-20 border border-violet-200 rounded-xl px-2 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-violet-400" />
+                    className="col-span-5 sm:col-span-2 w-full min-h-11 border border-violet-200 rounded-xl px-2 py-2 text-base sm:text-sm text-center focus:outline-none focus:ring-2 focus:ring-violet-400" />
                   <select value={item.unit} onChange={e => setItem(i, "unit", e.target.value)}
-                    className="w-20 border border-violet-200 rounded-xl px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
+                    className="col-span-5 sm:col-span-2 w-full min-h-11 border border-violet-200 rounded-xl px-2 py-2 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-violet-400">
                     {["un","m²","m","vb","conj","h"].map(u => <option key={u}>{u}</option>)}
                   </select>
                   <button onClick={() => removeItem(i)} disabled={items.length === 1}
-                    className="px-2 text-slate-300 hover:text-red-500 disabled:opacity-30">
+                    aria-label="Remover item" className="col-span-2 sm:col-span-1 min-h-11 flex items-center justify-center rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 disabled:opacity-30">
                     <Trash2 size={15} />
                   </button>
                 </div>
@@ -138,15 +148,15 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
               </label>
             </div>
 
-            <div className="flex gap-2 mb-3">
+            <div className="flex flex-col sm:flex-row gap-2 mb-3">
               <div className="relative flex-1">
                 <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Buscar..."
-                  className="w-full pl-8 pr-3 py-2 border border-violet-100 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-violet-300" />
+                  className="w-full min-h-11 pl-8 pr-3 py-2 border border-violet-100 rounded-xl text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-violet-300" />
               </div>
               <div className="relative">
                 <select value={catFilter} onChange={e => setCatFilter(e.target.value)}
-                  className="appearance-none border border-violet-100 rounded-xl px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-violet-300 pr-7">
+                  className="w-full sm:w-auto min-h-11 appearance-none border border-violet-100 rounded-xl px-3 py-2 text-base sm:text-xs bg-white focus:outline-none focus:ring-2 focus:ring-violet-300 pr-7">
                   <option value="">Todas</option>
                   {categories.map(c => <option key={c}>{c}</option>)}
                 </select>
@@ -196,10 +206,10 @@ function CreateDialog({ project, suppliers, onClose, onCreated }: {
           </div>
         </div>
 
-        <div className="flex gap-3 px-6 pb-6 flex-shrink-0">
-          <button onClick={onClose} className="flex-1 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
+        <div className="flex gap-3 px-4 sm:px-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 flex-shrink-0">
+          <button onClick={onClose} className="flex-1 min-h-12 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
           <button onClick={submit} disabled={saving}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400">
+            className="flex-1 min-h-12 flex items-center justify-center gap-2 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400">
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
             Enviar para {selectedIds.length} fornecedor{selectedIds.length !== 1 ? "es" : ""}
           </button>
@@ -235,26 +245,26 @@ function AnswerDialog({ projectId, requestId, quoteId, supplierName, existingIte
       });
       const updated = await api.quoteRequests.get(projectId, requestId);
       onSaved(updated);
-    } catch (e: any) { setError(e.message); }
+    } catch (e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível salvar a resposta."); }
     finally { setSaving(false); }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100 flex-shrink-0">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-lg h-[94dvh] sm:h-auto sm:max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-violet-100 flex-shrink-0">
           <div>
             <h2 className="font-bold text-violet-900">Preencher Resposta</h2>
             <p className="text-xs text-slate-400">{supplierName}</p>
           </div>
-          <button onClick={onClose}><X size={18} className="text-slate-400" /></button>
+          <button aria-label="Fechar" onClick={onClose} className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl hover:bg-violet-50"><X size={18} className="text-slate-400" /></button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 overscroll-contain">
           {error && <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-3 py-2.5 rounded-xl"><AlertCircle size={14} />{error}</div>}
 
           <div>
-            <div className="grid grid-cols-12 gap-2 mb-2 px-1">
+            <div className="hidden sm:grid grid-cols-12 gap-2 mb-2 px-1">
               <p className="col-span-5 text-xs font-semibold text-slate-400">Item</p>
               <p className="col-span-2 text-xs font-semibold text-slate-400 text-center">Qtd</p>
               <p className="col-span-1 text-xs font-semibold text-slate-400 text-center">Un</p>
@@ -262,21 +272,23 @@ function AnswerDialog({ projectId, requestId, quoteId, supplierName, existingIte
             </div>
             <div className="space-y-2">
               {items.map((item, i) => (
-                <div key={item.id} className="grid grid-cols-12 gap-2 items-center">
-                  <div className="col-span-5 text-sm text-slate-700 font-medium">{item.name}</div>
-                  <div className="col-span-2">
+                <div key={item.id} className="grid grid-cols-2 sm:grid-cols-12 gap-2 items-end border border-violet-100 sm:border-0 rounded-xl sm:rounded-none p-3 sm:p-0">
+                  <div className="col-span-2 sm:col-span-5 text-sm text-slate-700 font-medium">{item.name}</div>
+                  <div className="sm:col-span-2">
+                    <label className="sm:hidden block text-xs text-slate-400 mb-1">Quantidade</label>
                     <input type="number" min={0.01} step={0.5} value={item.qty}
                       onChange={e => setItems(p => p.map((it, j) => j === i ? { ...it, qty: Number(e.target.value) } : it))}
-                      className="w-full border border-violet-200 rounded-lg px-2 py-1.5 text-xs text-center focus:outline-none focus:ring-1 focus:ring-violet-400" />
+                      className="w-full min-h-11 border border-violet-200 rounded-lg px-2 py-1.5 text-base sm:text-xs text-center focus:outline-none focus:ring-1 focus:ring-violet-400" />
                   </div>
-                  <div className="col-span-1 text-xs text-slate-400 text-center">{item.unit}</div>
-                  <div className="col-span-4">
+                  <div className="sm:col-span-1 min-h-11 flex items-center text-xs text-slate-400 sm:justify-center"><span className="sm:hidden mr-1">Unidade:</span>{item.unit}</div>
+                  <div className="col-span-2 sm:col-span-4">
+                    <label className="sm:hidden block text-xs text-slate-400 mb-1">Valor unitário</label>
                     <div className="relative">
                       <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-400">R$</span>
                       <input type="number" min={0} step={0.01} value={item.unitPrice || ""}
                         placeholder="0,00"
                         onChange={e => setItems(p => p.map((it, j) => j === i ? { ...it, unitPrice: Number(e.target.value) } : it))}
-                        className="w-full border border-violet-200 rounded-lg pl-7 pr-2 py-1.5 text-xs text-right focus:outline-none focus:ring-1 focus:ring-violet-400" />
+                        className="w-full min-h-11 border border-violet-200 rounded-lg pl-7 pr-2 py-1.5 text-base sm:text-xs text-right focus:outline-none focus:ring-1 focus:ring-violet-400" />
                     </div>
                   </div>
                 </div>
@@ -284,13 +296,13 @@ function AnswerDialog({ projectId, requestId, quoteId, supplierName, existingIte
             </div>
           </div>
 
-          <div className="flex items-end justify-between gap-4 bg-violet-50 rounded-xl p-3">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 bg-violet-50 rounded-xl p-3">
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1.5">Prazo prometido de entrega</label>
               <input type="date" value={deliveryDate} onChange={e => setDeliveryDate(e.target.value)}
-                className="border border-violet-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white" />
+                className="w-full min-h-11 border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 bg-white" />
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <p className="text-xs text-slate-400 mb-0.5">Total da proposta</p>
               <p className="text-2xl font-black text-violet-700">{FMT(total)}</p>
             </div>
@@ -304,10 +316,10 @@ function AnswerDialog({ projectId, requestId, quoteId, supplierName, existingIte
           </div>
         </div>
 
-        <div className="flex gap-3 px-6 pb-6 flex-shrink-0">
-          <button onClick={onClose} className="flex-1 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
+        <div className="flex gap-3 px-4 sm:px-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6 flex-shrink-0">
+          <button onClick={onClose} className="flex-1 min-h-12 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-slate-500">Cancelar</button>
           <button onClick={submit} disabled={saving}
-            className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400">
+            className="flex-1 min-h-12 flex items-center justify-center gap-2 py-2.5 bg-violet-600 text-white rounded-xl text-sm font-semibold hover:bg-violet-700 disabled:bg-violet-400">
             {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
             Salvar resposta
           </button>
@@ -329,23 +341,26 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [sendResults, setSendResults] = useState<{ supplierName: string; sent: boolean; reason?: string; email?: string | null; portalUrl?: string | null }[] | null>(null);
-  const [supplierStatuses, setSupplierStatuses] = useState<any[]>([]);
+  const [supplierStatuses, setSupplierStatuses] = useState<SupplierRoundStatus[]>([]);
   const [activeTab, setActiveTab] = useState<"comparacao" | "envio">("envio");
 
-  const load = () => {
+  const load = useCallback(() => {
     setLoading(true);
     Promise.all([
       api.quoteRequests.get(projectId, requestId),
       fetch(`/api/projects/${projectId}/quote-requests/${requestId}/send`).then(r => r.ok ? r.json() : { statuses: [] }),
     ]).then(([qr, statusData]) => {
       setData(qr);
-      setSupplierStatuses(statusData.statuses ?? []);
+      setSupplierStatuses((statusData as { statuses?: SupplierRoundStatus[] }).statuses ?? []);
       // Se já tem respostas, ir direto para a comparação
-      if (qr.quotes.some((q: any) => q.total > 0)) setActiveTab("comparacao");
+      if (qr.quotes.some(q => q.total > 0)) setActiveTab("comparacao");
     }).finally(() => setLoading(false));
-  };
+  }, [projectId, requestId]);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(load);
+    return () => cancelAnimationFrame(frame);
+  }, [load]);
 
   const approve = async (quoteId: string) => {
     if (!confirm("Aprovar esta proposta vai rejeitar as demais automaticamente. Confirma?")) return;
@@ -353,7 +368,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
     try {
       const updated = await api.quoteRequests.approve(projectId, requestId, quoteId);
       setData(updated); onUpdated?.();
-    } catch (e: any) { setError(e.message); }
+    } catch (e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível aprovar a proposta."); }
     finally { setApproving(null); }
   };
 
@@ -371,7 +386,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
       // Atualiza status dos fornecedores
       const statusRes = await fetch(`/api/projects/${projectId}/quote-requests/${requestId}/send`);
       if (statusRes.ok) setSupplierStatuses((await statusRes.json()).statuses ?? []);
-    } catch (e: any) { setError(e.message); }
+    } catch (e: unknown) { setError(e instanceof Error ? e.message : "Não foi possível enviar as solicitações."); }
     finally { setSending(false); }
   };
 
@@ -382,15 +397,15 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
   const comp = data?.comparison;
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-3xl sm:rounded-2xl w-full max-w-4xl h-[95dvh] sm:h-auto sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-violet-100 flex-shrink-0">
-          <div className="flex items-center gap-2">
-            <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100">
+        <div className="flex items-center justify-between gap-3 px-3 sm:px-6 py-3 sm:py-4 border-b border-violet-100 flex-shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <button aria-label="Fechar comparação" onClick={onClose} className="w-11 h-11 flex-shrink-0 flex items-center justify-center text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100">
               <ChevronLeft size={18} />
             </button>
-            <div>
+            <div className="min-w-0">
               <h2 className="font-bold text-violet-900">{data?.title ?? "Cotação"}</h2>
               {comp && (
                 <p className="text-xs text-slate-400">
@@ -399,7 +414,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2">
             {data?.status === "CLOSED" && (
               <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-green-100 text-green-700">Encerrada</span>
             )}
@@ -410,13 +425,13 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-1 px-6 pt-4 flex-shrink-0">
+        <div className="flex items-center gap-1 px-3 sm:px-6 pt-3 sm:pt-4 flex-shrink-0 overflow-x-auto scrollbar-hide">
           <button onClick={() => setActiveTab("envio")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${activeTab === "envio" ? "bg-violet-600 text-white" : "text-slate-500 hover:bg-violet-50"}`}>
+            className={`min-h-11 px-4 py-2 rounded-xl whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-1.5 ${activeTab === "envio" ? "bg-violet-600 text-white" : "text-slate-500 hover:bg-violet-50"}`}>
             <Send size={13} /> Enviar para fornecedores
           </button>
           <button onClick={() => setActiveTab("comparacao")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${activeTab === "comparacao" ? "bg-violet-600 text-white" : "text-slate-500 hover:bg-violet-50"}`}>
+            className={`min-h-11 px-4 py-2 rounded-xl whitespace-nowrap text-sm font-semibold transition-all flex items-center gap-1.5 ${activeTab === "comparacao" ? "bg-violet-600 text-white" : "text-slate-500 hover:bg-violet-50"}`}>
             <Trophy size={13} /> Comparar respostas
             {comp && comp.answeredCount > 0 && (
               <span className="bg-violet-100 text-violet-600 text-xs px-1.5 py-0.5 rounded-full">{comp.answeredCount}</span>
@@ -424,7 +439,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 overscroll-contain">
           {loading ? (
             <div className="flex items-center justify-center py-20"><Loader2 size={24} className="animate-spin text-violet-400" /></div>
           ) : !data ? (
@@ -455,7 +470,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                       <CheckCircle2 size={15} /> Resultado do envio
                     </p>
                     {sendResults.map((r, i) => (
-                      <div key={i} className="flex items-center justify-between text-sm">
+                      <div key={i} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-sm">
                         <span className="text-slate-700">{r.supplierName}</span>
                         {r.sent
                           ? <span className="text-green-600 font-medium flex items-center gap-1"><CheckCircle2 size={12} /> Email enviado para {r.email}</span>
@@ -468,18 +483,18 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
 
                 {/* Status por fornecedor */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <p className="text-sm font-bold text-violet-900">Fornecedores nesta rodada</p>
                     {data.status === "OPEN" && (
                       <button onClick={() => sendEmails()} disabled={sending}
-                        className="flex items-center gap-1.5 text-xs font-semibold text-white bg-violet-600 px-3 py-2 rounded-xl hover:bg-violet-700 disabled:opacity-50">
+                        className="min-h-11 flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-violet-600 px-3 py-2 rounded-xl hover:bg-violet-700 disabled:opacity-50">
                         {sending ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
                         {sending ? "Enviando..." : "Enviar para todos que aguardam"}
                       </button>
                     )}
                   </div>
 
-                  {supplierStatuses.map((s: any) => {
+                  {supplierStatuses.map(s => {
                     const statusBadge =
                       s.status === "APROVADA" ? { label: "Aprovada", color: "bg-green-100 text-green-700" } :
                       s.status === "REJEITADA" ? { label: "Rejeitada", color: "bg-slate-100 text-slate-500" } :
@@ -488,7 +503,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
 
                     return (
                       <div key={s.quoteId} className="bg-white border border-violet-100 rounded-xl p-4">
-                        <div className="flex items-start justify-between gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
                               <p className="font-semibold text-slate-800">{s.supplierName}</p>
@@ -518,7 +533,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
 
                           {/* Ações por fornecedor */}
                           {data.status === "OPEN" && s.status === "AGUARDANDO" && (
-                            <div className="flex items-center gap-2 flex-shrink-0">
+                            <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
                               {s.supplierEmail && (
                                 <button onClick={() => sendEmails([s.supplierId])} disabled={sending}
                                   className="flex items-center gap-1 text-xs font-semibold text-violet-600 border border-violet-200 px-2.5 py-1.5 rounded-xl hover:bg-violet-50 disabled:opacity-50 whitespace-nowrap">
@@ -535,7 +550,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                             <div className="flex-1 bg-violet-50 border border-violet-100 rounded-lg px-3 py-1.5 overflow-hidden">
                               <p className="text-xs text-violet-700 truncate font-mono">{s.portalUrl}</p>
                             </div>
-                            <button onClick={() => copyLink(s.portalUrl)}
+                            <button onClick={() => copyLink(s.portalUrl ?? "")}
                               className="flex items-center gap-1 text-xs font-semibold text-slate-500 border border-slate-200 px-2.5 py-1.5 rounded-lg hover:bg-slate-50 whitespace-nowrap">
                               Copiar link
                             </button>
@@ -560,7 +575,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                   <div className="text-center py-10 bg-violet-50 rounded-xl border border-violet-100">
                     <Package size={32} className="text-violet-200 mx-auto mb-3" />
                     <p className="text-slate-500 text-sm font-medium">Nenhum fornecedor respondeu ainda</p>
-                    <p className="text-xs text-slate-400 mt-1">Envie os links na aba "Enviar para fornecedores"</p>
+                    <p className="text-xs text-slate-400 mt-1">Envie os links na aba &quot;Enviar para fornecedores&quot;</p>
                     <button onClick={() => setActiveTab("envio")} className="mt-3 text-xs font-semibold text-violet-600 hover:text-violet-800">
                       → Ir para envio
                     </button>
@@ -598,7 +613,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                     return (
                       <div key={quote.id}
                         className={`rounded-2xl border-2 p-5 transition-all ${isApproved ? "border-green-300 bg-green-50" : isRejected ? "border-slate-200 bg-slate-50 opacity-60" : isBestValue ? "border-amber-300 bg-amber-50" : "border-violet-100 bg-white"}`}>
-                        <div className="flex items-start justify-between mb-3">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
                               <p className="font-bold text-slate-800">{quote.supplier?.name}</p>
@@ -654,7 +669,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                         </div>
 
                         {hasAnswered && (quote.items ?? []).length > 0 && (
-                          <div className="mt-3 pt-3 border-t border-violet-100/50 grid grid-cols-2 gap-1.5">
+                          <div className="mt-3 pt-3 border-t border-violet-100/50 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {quote.items!.map(item => (
                               <div key={item.id} className="flex justify-between text-xs">
                                 <span className="text-slate-500">{item.name}</span>
@@ -665,7 +680,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
                         )}
 
                         {quote.notes && (
-                          <p className="text-xs text-slate-400 mt-2 italic border-t border-violet-100/50 pt-2">"{quote.notes}"</p>
+                          <p className="text-xs text-slate-400 mt-2 italic border-t border-violet-100/50 pt-2">&quot;{quote.notes}&quot;</p>
                         )}
                       </div>
                     );
@@ -682,7 +697,7 @@ function ComparisonDialog({ projectId, requestId, onClose, onUpdated }: {
           projectId={projectId} requestId={requestId}
           quoteId={answering.quoteId} supplierName={answering.supplierName}
           existingItems={(data.quotes.find(q => q.id === answering.quoteId)?.items ?? []).map(i => ({
-            id: i.id, name: i.name, qty: i.qty, unit: i.unit, unitPrice: (i as any).unitPrice ?? 0,
+            id: i.id, name: i.name, qty: i.qty, unit: i.unit, unitPrice: i.unitPrice ?? 0,
           }))}
           onClose={() => setAnswering(null)}
           onSaved={updated => { setData(updated); setAnswering(null); onUpdated?.(); }}
@@ -702,12 +717,15 @@ export default function QuoteRequestsPanel({ project, suppliers, onChanged }: {
   const [showCreate, setShowCreate] = useState(false);
   const [openComparison, setOpenComparison] = useState<string | null>(null);
 
-  const load = () => {
+  const load = useCallback(() => {
     setLoading(true);
     api.quoteRequests.list(project.id).then(setRequests).finally(() => setLoading(false));
-  };
+  }, [project.id]);
 
-  useEffect(() => { load(); }, [project.id]);
+  useEffect(() => {
+    const frame = requestAnimationFrame(load);
+    return () => cancelAnimationFrame(frame);
+  }, [load]);
 
   return (
     <div>
@@ -722,7 +740,7 @@ export default function QuoteRequestsPanel({ project, suppliers, onChanged }: {
           onUpdated={() => { load(); onChanged?.(); }} />
       )}
 
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <h3 className="font-bold text-violet-900 text-sm flex items-center gap-2">
           <FileText size={15} className="text-violet-500" /> Solicitações de Cotação
           {requests.length > 0 && (
@@ -730,7 +748,7 @@ export default function QuoteRequestsPanel({ project, suppliers, onChanged }: {
           )}
         </h3>
         <button onClick={() => setShowCreate(true)}
-          className="flex items-center gap-1.5 text-xs font-semibold text-white bg-violet-600 px-3 py-2 rounded-xl hover:bg-violet-700">
+          className="min-h-11 flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-violet-600 px-3 py-2 rounded-xl hover:bg-violet-700">
           <Plus size={13} /> Solicitar cotação
         </button>
       </div>

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { canManageBilling, requireAuth, isAuthError } from "@/app/lib/auth-helpers";
-import { getSubscription, checkPlanLimit } from "@/app/lib/billing";
+import { getSubscription, checkPlanLimit, getProjectAccessPolicy } from "@/app/lib/billing";
 import { PLANS, type PlanKey } from "@/app/lib/stripe";
 
 export async function GET() {
@@ -11,10 +11,11 @@ export async function GET() {
   const planKey = subscription.plan as PlanKey;
   const plan = PLANS[planKey] ?? PLANS.free;
 
-  const [projectsLimit, membersLimit, userCanManageBilling] = await Promise.all([
+  const [projectsLimit, membersLimit, userCanManageBilling, projectAccess] = await Promise.all([
     checkPlanLimit(ctx.studioId, "projects"),
     checkPlanLimit(ctx.studioId, "members"),
     canManageBilling(ctx),
+    getProjectAccessPolicy(ctx.studioId),
   ]);
 
   return NextResponse.json({
@@ -28,5 +29,15 @@ export async function GET() {
       members: membersLimit,
     },
     canManageBilling: userCanManageBilling,
+    billingState: {
+      paymentPaused: projectAccess.paymentPaused,
+      subscriptionStatus: projectAccess.subscriptionStatus,
+      priorityLimit: projectAccess.priorityLimit,
+      activeProjectCount: projectAccess.activeProjectCount,
+      selectedPriorityCount: projectAccess.selectedPriorityCount,
+      selectionRequired: projectAccess.paymentPaused
+        && projectAccess.activeProjectCount > 0
+        && projectAccess.selectedPriorityCount === 0,
+    },
   });
 }

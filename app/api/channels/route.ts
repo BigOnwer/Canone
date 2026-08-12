@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
-import { requireAuth, isAuthError } from "@/app/lib/auth-helpers";
+import { requireAuth, isAuthError, requireProjectAccess } from "@/app/lib/auth-helpers";
+import { getProjectAccessPolicy } from "@/app/lib/billing";
 import { z } from "zod";
 
 const createSchema = z.object({
@@ -16,10 +17,27 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const projectId = searchParams.get("projectId");
 
+  if (projectId) {
+    const access = await requireProjectAccess(projectId, ctx.studioId);
+    if (access instanceof NextResponse) return access;
+  }
+
+  const projectAccess = await getProjectAccessPolicy(ctx.studioId);
+  const accessibleChannelFilter = projectAccess.paymentPaused && !projectId
+    ? {
+        OR: [
+          { projectId: null },
+          { project: { isPriority: true } },
+          { project: { status: { in: ["ENTREGUE" as const, "CANCELADO" as const] } } },
+        ],
+      }
+    : {};
+
   const channels = await prisma.channel.findMany({
     where: {
       studioId: ctx.studioId,
       ...(projectId ? { projectId } : {}),
+      ...accessibleChannelFilter,
     },
     include: {
       members: {
@@ -37,7 +55,7 @@ export async function GET(req: NextRequest) {
 
   // Add unread count per channel for current user
   const withUnread = await Promise.all(
-    channels.map(async (ch: any) => {
+    channels.map(async (ch) => {
       const membership = await prisma.channelMember.findUnique({
         where: { channelId_userId: { channelId: ch.id, userId: ctx.userId } },
         select: { lastRead: true },
@@ -65,6 +83,11 @@ export async function POST(req: NextRequest) {
   }
 
   const { name, type, projectId } = parsed.data;
+
+  if (projectId) {
+    const access = await requireProjectAccess(projectId, ctx.studioId);
+    if (access instanceof NextResponse) return access;
+  }
 
   // Validate project belongs to studio
   if (projectId) {

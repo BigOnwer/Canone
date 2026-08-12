@@ -75,7 +75,7 @@ export default function Capacity() {
   };
 
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div><p className="font-mono-tech text-[10px] tracking-[.18em] text-[#FF4D00]">TEAM LOAD / PLANNING</p><h1 className="font-display text-3xl font-bold text-[#0f0f0f] mt-1">Capacidade da equipe</h1><p className="text-sm text-slate-500 mt-1">Antecipe a carga por etapa antes que ela se transforme em gargalo.</p></div>
         <div className="flex flex-wrap gap-2 items-center"><div className="flex bg-white border border-black/10 p-1">{[1, 4].map((value) => <button key={value} onClick={() => setWeeks(value)} className={`px-3 py-2 text-xs font-semibold ${weeks === value ? "bg-[#0f0f0f] text-white" : "text-slate-500 hover:bg-[#f5f3ef]"}`}>{value} {value === 1 ? "semana" : "semanas"}</button>)}</div><button onClick={openPlanner} disabled={!data?.members.length || !data.projects.some((project) => project.stages.length)} className="inline-flex items-center gap-2 bg-[#FF4D00] text-white px-3 py-2.5 text-xs font-bold disabled:opacity-50"><CalendarPlus size={15} />Planejar carga</button><button onClick={() => void load()} title="Atualizar" className="p-2.5 border border-black/10 bg-white hover:bg-[#f5f3ef]"><RefreshCw size={15} className={loading ? "animate-spin" : ""} /></button></div>

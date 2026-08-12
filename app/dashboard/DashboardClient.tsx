@@ -22,6 +22,7 @@ import SettingsClient from "./configuracoes/SettingsClient";
 import TutorialSystem from "@/app/components/TutorialSystem";
 import AIAssistant from "@/app/components/AIAssistant";
 import { planIncludesFeature, type PlanFeature, type PlanKey } from "@/app/lib/plans";
+import { CreditCard, ShieldAlert, Star } from "lucide-react";
 
 type Page = "dashboard" | "assistente" | "relatorios" | "projetos" | "projeto-detalhe" | "briefing" | "cotacoes" | "horas" | "capacidade" | "fornecedores" | "portal" | "comunicacao" | "orcamento" | "billing" | "configuracoes";
 
@@ -39,11 +40,22 @@ interface Props {
   session: Session;
 }
 
+type BillingState = {
+  paymentPaused: boolean;
+  subscriptionStatus: string;
+  priorityLimit: number;
+  activeProjectCount: number;
+  selectedPriorityCount: number;
+  selectionRequired: boolean;
+};
+
 export default function DashboardClient({ session }: Props) {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [accessPlan, setAccessPlan] = useState<PlanKey>("free");
+  const [billingState, setBillingState] = useState<BillingState | null>(null);
+  const [canManageBilling, setCanManageBilling] = useState(false);
   const [profileName, setProfileName] = useState(session.user?.name ?? null);
   const [profileImage, setProfileImage] = useState(session.user?.image ?? null);
 
@@ -52,7 +64,10 @@ export default function DashboardClient({ session }: Props) {
     fetch("/api/billing/subscription")
       .then((response) => response.json())
       .then((data) => {
-        if (active && data.accessPlan) setAccessPlan(data.accessPlan as PlanKey);
+        if (!active) return;
+        if (data.accessPlan) setAccessPlan(data.accessPlan as PlanKey);
+        if (data.billingState) setBillingState(data.billingState as BillingState);
+        setCanManageBilling(data.canManageBilling === true);
       })
       .catch(() => {});
     return () => { active = false; };
@@ -79,6 +94,45 @@ export default function DashboardClient({ session }: Props) {
         accessPlan={accessPlan}
       />
       <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 pt-16 blueprint-grid-fine lg:pb-0 lg:pt-0">
+        {billingState?.paymentPaused && currentPage !== "projetos" && currentPage !== "billing" && (
+          <div className="mx-auto mt-4 max-w-7xl px-4 sm:mt-6 sm:px-6">
+            <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 items-start gap-3">
+                  <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-amber-200 bg-white text-amber-700">
+                    <ShieldAlert size={19} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-semibold">Plano pausado: pagamento pendente</p>
+                    <p className="mt-0.5 text-sm leading-5 text-amber-800">
+                      Recursos pagos foram suspensos. Escolha os projetos que continuarão ativos no limite do plano gratuito.
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-amber-800">
+                      <Star size={12} className="fill-amber-400 text-amber-500" />
+                      {billingState.selectedPriorityCount}/{billingState.priorityLimit} prioridades selecionadas
+                    </p>
+                  </div>
+                </div>
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage("projetos")}
+                    className="min-h-11 rounded-xl border border-amber-300 bg-white px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Escolher prioridades
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage("billing")}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-amber-900 px-4 text-sm font-semibold text-white hover:bg-amber-950"
+                  >
+                    <CreditCard size={15} /> {canManageBilling ? "Regularizar pagamento" : "Ver assinatura"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         {currentPage === "dashboard" && (
           <Dashboard
             onNavigate={(page, id) => navigate(page as Page, id)}
@@ -90,7 +144,21 @@ export default function DashboardClient({ session }: Props) {
         )}
         {currentPage === "relatorios" && <ExecutiveReport />}
         {currentPage === "projetos" && (
-          <Projects onSelectProject={(id) => navigate("projeto-detalhe", id)} />
+          <Projects
+            onSelectProject={(id) => navigate("projeto-detalhe", id)}
+            billingState={billingState}
+            canManageBilling={canManageBilling}
+            onNavigateBilling={() => setCurrentPage("billing")}
+            onPrioritiesUpdated={(selectedPriorityCount) => {
+              setBillingState((current) => current
+                ? {
+                    ...current,
+                    selectedPriorityCount,
+                    selectionRequired: current.activeProjectCount > 0 && selectedPriorityCount === 0,
+                  }
+                : current);
+            }}
+          />
         )}
         {currentPage === "projeto-detalhe" && selectedProjectId && (
           <ProjectDetail projectId={selectedProjectId} accessPlan={accessPlan} onBack={() => setCurrentPage("projetos")} />

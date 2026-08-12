@@ -222,6 +222,7 @@ export const ProjectScalarFieldEnum = {
   endDate: 'endDate',
   description: 'description',
   tags: 'tags',
+  isPriority: 'isPriority',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

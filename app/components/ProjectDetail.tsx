@@ -120,7 +120,7 @@ function FileUploadArea({ projectId, stageId, deliverables, files, onUploaded }:
       </div>
 
       {/* Options */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-xs font-semibold text-slate-500 mb-1">Descrição (opcional)</label>
           <input value={description} onChange={e => setDescription(e.target.value)}
@@ -430,7 +430,7 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
   const budgetPct = project.budget > 0 ? Math.round((project.spent / project.budget) * 100) : 0;
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto">
       {/* Back */}
       <button onClick={onBack} className="flex items-center gap-2 text-sm text-violet-500 hover:text-violet-700 mb-5 font-medium">
         <ArrowLeft size={15} /> Projetos
@@ -438,13 +438,13 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
 
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <div className="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center font-bold text-violet-700">
             {project.clientName.slice(0, 2).toUpperCase()}
           </div>
-          <div>
-            <h1 className="text-2xl font-bold text-violet-900">{project.name}</h1>
-            <div className="flex items-center gap-3 text-sm text-slate-400 mt-0.5">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold text-violet-900 break-words">{project.name}</h1>
+            <div className="flex items-center gap-x-3 gap-y-1 text-sm text-slate-400 mt-1 flex-wrap">
               <span className="flex items-center gap-1"><Users size={12} />{project.clientName}</span>
               {project.address && <span className="flex items-center gap-1"><MapPin size={12} />{project.address}</span>}
               {project.area && <span className="flex items-center gap-1"><FileText size={12} />{project.area}m²</span>}
@@ -454,7 +454,7 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
         <div className="bg-white rounded-2xl border border-violet-100 p-4">
           <p className="text-xs text-slate-400 mb-1">Orçamento</p>
           <p className="text-xl font-bold text-violet-900">R$ {(project.budget / 1000).toFixed(0)}k</p>
@@ -483,10 +483,10 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 mb-5 bg-violet-50 p-1 rounded-xl w-fit">
+      <div className="flex items-center gap-1 mb-5 bg-violet-50 p-1 rounded-xl w-full sm:w-fit overflow-x-auto scrollbar-hide">
         {(["etapas", "operacao", "saude", "cronograma", "horas", "financeiro", "mudancas", "portal"] as const).map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
-            className={`px-5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-violet-700 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>
+            className={`min-h-11 px-4 sm:px-5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${activeTab === tab ? "bg-white text-violet-700 shadow-sm" : "text-slate-500 hover:text-slate-700"}`}>
             {tab === "portal" && <Globe size={13} />}
             {tab === "etapas" ? "Etapas" : tab === "operacao" ? "Operação" : tab === "saude" ? "Saúde" : tab === "cronograma" ? "Cronograma" : tab === "horas" ? "Horas" : tab === "financeiro" ? "Financeiro" : tab === "mudancas" ? "Alterações" : "Portal"}
           </button>
@@ -495,9 +495,9 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
 
       {/* ── ETAPAS ── */}
       {activeTab === "etapas" && (
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
           {/* Timeline */}
-          <div className="col-span-1 bg-white rounded-2xl border border-violet-100 p-4">
+          <div className="lg:col-span-1 bg-white rounded-2xl border border-violet-100 p-4">
             <h3 className="font-semibold text-violet-900 text-sm mb-4">Linha do Tempo</h3>
             <div className="space-y-1">
               {project.stages?.map((s, i) => {
@@ -531,48 +531,48 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
 
           {/* Stage detail */}
           {activeStage && (
-            <div className="col-span-2 space-y-4">
+            <div className="lg:col-span-2 space-y-4">
               {/* Stage header card */}
               {(() => {
                 const cfg = STAGE_STATUS[activeStage.status as StageStatusKey] ?? STAGE_STATUS.PENDENTE;
                 const Icon = cfg.icon;
                 return (
-                  <div className={`bg-white rounded-2xl border-2 p-5 ${cfg.border}`}>
-                    <div className="flex items-start justify-between mb-4">
+                  <div className={`bg-white rounded-2xl border-2 p-4 sm:p-5 ${cfg.border}`}>
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                       <div>
                         <h2 className="font-bold text-violet-900 text-lg">{activeStage.name}</h2>
                         <div className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-semibold mt-1 ${cfg.bg} ${cfg.color}`}>
                           <Icon size={11} />{cfg.label}
                         </div>
                       </div>
-                      <div className="flex gap-2 flex-wrap justify-end">
+                      <div className="flex gap-2 flex-wrap sm:justify-end">
                         {activeStage.status === "PENDENTE" && (
                           <button onClick={() => updateStageStatus(activeStage.id, "EM_ANDAMENTO")} disabled={updatingStage}
-                            className="flex items-center gap-1.5 bg-blue-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-blue-700 disabled:opacity-50">
+                            className="min-h-11 flex items-center gap-1.5 bg-blue-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-blue-700 disabled:opacity-50">
                             {updatingStage ? <Loader2 size={12} className="animate-spin" /> : <Zap size={12} />} Iniciar
                           </button>
                         )}
                         {activeStage.status === "EM_ANDAMENTO" && (
                           <button onClick={() => updateStageStatus(activeStage.id, "APROVACAO")} disabled={updatingStage}
-                            className="flex items-center gap-1.5 bg-amber-500 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-amber-600 disabled:opacity-50">
+                            className="min-h-11 flex items-center gap-1.5 bg-amber-500 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-amber-600 disabled:opacity-50">
                             {updatingStage ? <Loader2 size={12} className="animate-spin" /> : <ThumbsUp size={12} />} Enviar p/ aprovação
                           </button>
                         )}
                         {activeStage.status === "APROVACAO" && (
                           <>
                             <button onClick={() => updateStageStatus(activeStage.id, "APROVADO")} disabled={updatingStage}
-                              className="flex items-center gap-1.5 bg-green-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-green-700 disabled:opacity-50">
+                              className="min-h-11 flex items-center gap-1.5 bg-green-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-green-700 disabled:opacity-50">
                               <ThumbsUp size={12} /> Aprovar
                             </button>
                             <button onClick={() => updateStageStatus(activeStage.id, "REPROVADO")} disabled={updatingStage}
-                              className="flex items-center gap-1.5 border border-red-200 text-red-500 text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-50 disabled:opacity-50">
+                              className="min-h-11 flex items-center gap-1.5 border border-red-200 text-red-500 text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-50 disabled:opacity-50">
                               <ThumbsDown size={12} /> Reprovar
                             </button>
                           </>
                         )}
                         {(activeStage.status === "REPROVADO" || activeStage.status === "APROVADO") && (
                           <button onClick={() => updateStageStatus(activeStage.id, "EM_ANDAMENTO")} disabled={updatingStage}
-                            className="flex items-center gap-1.5 border border-violet-200 text-violet-600 text-xs font-semibold px-3 py-2 rounded-xl hover:bg-violet-50 disabled:opacity-50">
+                            className="min-h-11 flex items-center gap-1.5 border border-violet-200 text-violet-600 text-xs font-semibold px-3 py-2 rounded-xl hover:bg-violet-50 disabled:opacity-50">
                             <Zap size={12} /> Reabrir
                           </button>
                         )}
@@ -651,9 +651,9 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
                         <input value={newDeliverable} onChange={e => setNewDeliverable(e.target.value)}
                           onKeyDown={e => e.key === "Enter" && addDeliverable()}
                           placeholder="Adicionar entregável..."
-                          className="flex-1 border border-violet-200 rounded-xl px-3 py-2 text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-300" />
+                          className="flex-1 min-w-0 min-h-12 border border-violet-200 rounded-xl px-3 py-2 text-base sm:text-sm placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-300" />
                         <button onClick={addDeliverable} disabled={!newDeliverable.trim() || addingDeliverable}
-                          className="w-9 h-9 bg-violet-600 text-white rounded-xl hover:bg-violet-700 disabled:bg-violet-300 flex items-center justify-center">
+                          className="w-12 h-12 bg-violet-600 text-white rounded-xl hover:bg-violet-700 disabled:bg-violet-300 flex items-center justify-center flex-shrink-0">
                           {addingDeliverable ? <Loader2 size={13} className="animate-spin" /> : <Plus size={14} />}
                         </button>
                       </div>
@@ -663,15 +663,15 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
               })()}
 
               {/* Files section */}
-              <div className="bg-white rounded-2xl border border-violet-100 p-5">
-                <div className="flex items-center justify-between mb-4">
+              <div className="bg-white rounded-2xl border border-violet-100 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-2">
                     <Upload size={15} className="text-violet-500" />
                     <h3 className="font-bold text-violet-900 text-sm">Arquivos da etapa</h3>
                     <span className="text-xs bg-violet-100 text-violet-600 px-2 py-0.5 rounded-full font-semibold">{files.length}</span>
                   </div>
                   <button onClick={() => setShowUpload(!showUpload)}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-xl transition-all">
+                    className="min-h-11 flex flex-shrink-0 items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-800 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-xl transition-all">
                     <Plus size={13} /> Enviar arquivo
                     {showUpload ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                   </button>
@@ -830,7 +830,7 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
                 <h3 className="font-bold text-violet-900 mb-4 flex items-center gap-2">
                   <DollarSign size={16} className="text-violet-500" /> Rentabilidade do Projeto
                 </h3>
-                <div className="grid grid-cols-4 gap-3 mb-4">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                   {[
                     { label: "Orçamento", value: profitability.budget, text: "text-violet-700", bg: "bg-violet-50" },
                     { label: "Custo de mão de obra", value: profitability.laborCost, text: "text-slate-700", bg: "bg-slate-50" },
@@ -843,7 +843,7 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
                     </div>
                   ))}
                 </div>
-                <div className={`flex items-center justify-between p-4 rounded-xl ${profitability.profit >= 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
+                <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-4 rounded-xl ${profitability.profit >= 0 ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
                   <div>
                     <p className={`text-sm font-semibold ${profitability.profit >= 0 ? "text-green-700" : "text-red-700"}`}>
                       Margem prevista: {profitability.marginPct.toFixed(1)}%
@@ -891,7 +891,7 @@ export default function ProjectDetail({ projectId, onBack, accessPlan }: Props) 
             </>
           ) : null}
 
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="bg-white rounded-2xl border border-violet-100 p-5">
               <h3 className="font-bold text-violet-900 mb-4 flex items-center gap-2"><DollarSign size={16} className="text-violet-500" />Orçamento</h3>
               <div className="space-y-3">

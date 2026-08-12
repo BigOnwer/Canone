@@ -403,10 +403,6 @@ export type TaskChecklistUncheckedUpdateManyWithoutTaskNestedInput = {
   deleteMany?: Prisma.TaskChecklistScalarWhereInput | Prisma.TaskChecklistScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type TaskChecklistCreateWithoutTaskInput = {
   id?: string
   label: string

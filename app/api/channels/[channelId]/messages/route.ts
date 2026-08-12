@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
-import { requireAuth, isAuthError } from "@/app/lib/auth-helpers";
+import { requireAuth, isAuthError, requireProjectAccess } from "@/app/lib/auth-helpers";
 import { z } from "zod";
 
 const msgSchema = z.object({
@@ -25,6 +25,11 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const channel = await verifyAccess(channelId, ctx.studioId);
   if (!channel) return NextResponse.json({ error: "Canal não encontrado" }, { status: 404 });
+
+  if (channel.projectId) {
+    const access = await requireProjectAccess(channel.projectId, ctx.studioId);
+    if (access instanceof NextResponse) return access;
+  }
 
   const { searchParams } = new URL(req.url);
   const before = searchParams.get("before"); // cursor pagination
@@ -62,6 +67,11 @@ export async function POST(req: NextRequest, { params }: Params) {
 
   const channel = await verifyAccess(channelId, ctx.studioId);
   if (!channel) return NextResponse.json({ error: "Canal não encontrado" }, { status: 404 });
+
+  if (channel.projectId) {
+    const access = await requireProjectAccess(channel.projectId, ctx.studioId);
+    if (access instanceof NextResponse) return access;
+  }
 
   const body = await req.json();
   const parsed = msgSchema.safeParse(body);

@@ -1,17 +1,29 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
 import { requireAuth, isAuthError } from "@/app/lib/auth-helpers";
-import { checkPlanFeature } from "@/app/lib/billing";
+import { checkPlanFeature, getProjectAccessPolicy } from "@/app/lib/billing";
 
 export async function GET() {
   const ctx = await requireAuth();
   if (isAuthError(ctx)) return ctx;
 
-  const timeAccess = await checkPlanFeature(ctx.studioId, "timeTracking");
+  const [timeAccess, projectAccess] = await Promise.all([
+    checkPlanFeature(ctx.studioId, "timeTracking"),
+    getProjectAccessPolicy(ctx.studioId),
+  ]);
+
+  const accessibleProjectFilter = projectAccess.paymentPaused
+    ? {
+        OR: [
+          { status: { in: ["ENTREGUE" as const, "CANCELADO" as const] } },
+          { isPriority: true },
+        ],
+      }
+    : {};
 
   const [projects, timeEntries, pendingApprovals] = await Promise.all([
     prisma.project.findMany({
-      where: { studioId: ctx.studioId },
+      where: { studioId: ctx.studioId, ...accessibleProjectFilter },
       select: {
         id: true, name: true, clientName: true, status: true,
         progress: true, budget: true, spent: true,
@@ -21,14 +33,17 @@ export async function GET() {
     timeAccess.allowed
       ? prisma.timeEntry.findMany({
           where: {
-            project: { studioId: ctx.studioId },
+            project: { studioId: ctx.studioId, ...accessibleProjectFilter },
             date: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) },
           },
           select: { hours: true, billable: true },
         })
       : Promise.resolve([]),
     prisma.stage.count({
-      where: { status: "APROVACAO", project: { studioId: ctx.studioId } },
+      where: {
+        status: "APROVACAO",
+        project: { studioId: ctx.studioId, ...accessibleProjectFilter },
+      },
     }),
   ]);
 

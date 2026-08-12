@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { prisma } from "./prisma";
 import { NextResponse } from "next/server";
+import { getProjectAccessPolicy, isProjectLockedByBilling } from "./billing";
 
 export type AuthContext = {
   userId: string;
@@ -90,7 +91,7 @@ export async function requireBillingAccess(ctx: AuthContext): Promise<NextRespon
 export async function requireProjectAccess(projectId: string, studioId: string) {
   const project = await prisma.project.findFirst({
     where: { id: projectId, studioId },
-    select: { id: true, studioId: true },
+    select: { id: true, studioId: true, status: true, isPriority: true },
   });
   if (!project) {
     return NextResponse.json(
@@ -101,6 +102,19 @@ export async function requireProjectAccess(projectId: string, studioId: string) 
   // Projetos sem membros explícitos continuam usando o acesso legado do
   // escritório. Assim que alguém é atribuído, apenas membros do projeto (ou
   // administradores do estúdio) podem acessar as rotas protegidas.
+  const billingPolicy = await getProjectAccessPolicy(studioId);
+  if (isProjectLockedByBilling(project, billingPolicy)) {
+    return NextResponse.json(
+      {
+        error: "Este projeto foi bloqueado porque o pagamento da assinatura está pendente. Marque-o como prioridade ou regularize o pagamento para continuar.",
+        code: "PROJECT_LOCKED_PAYMENT_REQUIRED",
+        paymentPaused: true,
+        priorityLimit: billingPolicy.priorityLimit,
+      },
+      { status: 403 },
+    );
+  }
+
   const session = await auth();
   const userId = session?.user?.id;
   const assignedCount = await prisma.projectMember.count({ where: { projectId } });

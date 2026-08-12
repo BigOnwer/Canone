@@ -27,6 +27,8 @@ export interface Project {
   address?: string;
   description?: string;
   tags: string[];
+  isPriority: boolean;
+  billingLocked?: boolean;
   startDate?: string;
   endDate?: string;
   dependsOnIds?: string[];
@@ -297,6 +299,11 @@ export const api = {
       apiFetch<Project>(`/api/projects/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
     delete: (id: string) =>
       apiFetch<{ message: string }>(`/api/projects/${id}`, { method: "DELETE" }),
+    setPriorities: (projectIds: string[]) =>
+      apiFetch<{ projectIds: string[]; selectedPriorityCount: number; priorityLimit: number }>(
+        "/api/projects/priorities",
+        { method: "PATCH", body: JSON.stringify({ projectIds }) },
+      ),
   },
 
   // Stages
