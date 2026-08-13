@@ -12,7 +12,12 @@ function formatDuration(milliseconds: number) {
   return `${hours}:${minutes}:${seconds}`;
 }
 
-export default function TimeTracker({ hidden = false }: { hidden?: boolean }) {
+interface TimeTrackerProps {
+  hidden?: boolean;
+  paused?: boolean;
+}
+
+export default function TimeTracker({ hidden = false, paused = false }: TimeTrackerProps) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [stages, setStages] = useState<Stage[]>([]);
   const [projectId, setProjectId] = useState("");
@@ -21,6 +26,8 @@ export default function TimeTracker({ hidden = false }: { hidden?: boolean }) {
   const [billable, setBillable] = useState(true);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState(0);
+  const [pauseStartedAt, setPauseStartedAt] = useState<number | null>(null);
+  const [pausedDuration, setPausedDuration] = useState(0);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -44,31 +51,66 @@ export default function TimeTracker({ hidden = false }: { hidden?: boolean }) {
   }, [projectId]);
 
   useEffect(() => {
-    if (!startedAt) return;
+    if (!startedAt || paused) return;
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
-  }, [startedAt]);
+  }, [paused, startedAt]);
+
+  useEffect(() => {
+    if (!startedAt) return;
+
+    const synchronization = window.setTimeout(() => {
+      if (paused && pauseStartedAt === null) {
+        const pausedAt = Date.now();
+        setNow(pausedAt);
+        setPauseStartedAt(pausedAt);
+        return;
+      }
+
+      if (!paused && pauseStartedAt !== null) {
+        const resumedAt = Date.now();
+        setPausedDuration((duration) => duration + resumedAt - pauseStartedAt);
+        setPauseStartedAt(null);
+        setNow(resumedAt);
+      }
+    }, 0);
+
+    return () => window.clearTimeout(synchronization);
+  }, [pauseStartedAt, paused, startedAt]);
 
   const start = () => {
     if (!projectId) { setError("Selecione um projeto antes de iniciar."); return; }
-    setError(""); setNow(Date.now()); setStartedAt(Date.now());
+    const timestamp = Date.now();
+    setError("");
+    setPausedDuration(0);
+    setPauseStartedAt(null);
+    setNow(timestamp);
+    setStartedAt(timestamp);
   };
 
   const stop = async () => {
     if (!startedAt || !projectId) return;
-    const hours = Number(Math.max((Date.now() - startedAt) / 3_600_000, 0.01).toFixed(2));
+    const timestamp = Date.now();
+    const currentPause = pauseStartedAt ? timestamp - pauseStartedAt : 0;
+    const trackedMilliseconds = timestamp - startedAt - pausedDuration - currentPause;
+    const hours = Number(Math.max(trackedMilliseconds / 3_600_000, 0.01).toFixed(2));
     setSaving(true); setError("");
     try {
       await api.timeEntries.create({
         projectId, stageId: stageId || null, date: new Date().toISOString(), hours,
         description: description.trim() || "Atividade registrada pelo cronômetro", billable, category: "Cronômetro",
       });
-      setStartedAt(null); setDescription("");
+      setStartedAt(null);
+      setPauseStartedAt(null);
+      setPausedDuration(0);
+      setDescription("");
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Não foi possível lançar as horas."); }
     finally { setSaving(false); }
   };
 
-  const elapsed = startedAt ? now - startedAt : 0;
+  const elapsed = startedAt
+    ? (pauseStartedAt ?? now) - startedAt - pausedDuration
+    : 0;
   if (hidden) return null;
 
   return <>

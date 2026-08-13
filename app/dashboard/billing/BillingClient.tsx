@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   CheckCircle2, Zap, Building2, ArrowRight, AlertCircle,
   Loader2, CreditCard, Users, FolderOpen,
-  Shield, RefreshCw, XCircle, ArrowLeft
+  Shield, RefreshCw, XCircle, ArrowLeft, X, CalendarClock, Undo2
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { PLAN_ORDER, PLANS, type PlanKey } from "@/app/lib/plans";
@@ -43,6 +43,19 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
   INCOMPLETE: { label: "Incompleto",        color: "bg-slate-100 text-slate-600", icon: AlertCircle },
 };
 
+function formatBillingDate(value: string | null | undefined) {
+  if (!value) return "o fim do período atual";
+  return new Date(value).toLocaleDateString("pt-BR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function formatPlanLimit(value: number) {
+  return value === Infinity ? "Ilimitados" : String(value);
+}
+
 interface BillingClientProps {
   onBack?: () => void;
 }
@@ -58,6 +71,8 @@ export default function BillingClient({ onBack }: BillingClientProps) {
   const [loading, setLoading] = useState(true);
   const [upgrading, setUpgrading] = useState<PlanKey | null>(null);
   const [openingPortal, setOpeningPortal] = useState(false);
+  const [pendingPlan, setPendingPlan] = useState<PlanKey | null>(null);
+  const [changingCancellation, setChangingCancellation] = useState<"schedule" | "resume" | null>(null);
   const [toast, setToast] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const showToast = useCallback((type: "success" | "error", message: string) => {
@@ -146,7 +161,24 @@ export default function BillingClient({ onBack }: BillingClientProps) {
     return () => { active = false; };
   }, [load, router, searchParams, showToast]);
 
-  const handleUpgrade = async (plan: PlanKey) => {
+  useEffect(() => {
+    if (!pendingPlan) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !upgrading && !changingCancellation) {
+        setPendingPlan(null);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [changingCancellation, pendingPlan, upgrading]);
+
+  const handlePaidPlanChange = async (plan: PlanKey) => {
     if (plan === "free") return;
     setUpgrading(plan);
     try {
@@ -163,6 +195,48 @@ export default function BillingClient({ onBack }: BillingClientProps) {
       showToast("error", error instanceof Error ? error.message : "Erro ao iniciar pagamento");
       setUpgrading(null);
     }
+  };
+
+  const handleCancellation = async (action: "schedule" | "resume") => {
+    setChangingCancellation(action);
+    try {
+      const response = await fetch("/api/billing/cancellation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error ?? "Não foi possível atualizar sua assinatura.");
+      }
+
+      await load();
+      if (action === "schedule") {
+        setPendingPlan(null);
+        showToast(
+          "success",
+          `Cancelamento agendado. Seu acesso continua até ${formatBillingDate(data.currentPeriodEnd ?? subscription?.currentPeriodEnd)}.`,
+        );
+      } else {
+        showToast("success", "Cancelamento desfeito. Sua assinatura continuará ativa.");
+      }
+    } catch (error: unknown) {
+      showToast(
+        "error",
+        error instanceof Error ? error.message : "Não foi possível atualizar sua assinatura.",
+      );
+    } finally {
+      setChangingCancellation(null);
+    }
+  };
+
+  const confirmPlanChange = () => {
+    if (!pendingPlan) return;
+    if (pendingPlan === "free") {
+      void handleCancellation("schedule");
+      return;
+    }
+    void handlePaidPlanChange(pendingPlan);
   };
 
   const handlePortal = async () => {
@@ -186,8 +260,11 @@ export default function BillingClient({ onBack }: BillingClientProps) {
   );
 
   const currentPlan = subscription?.plan ?? accessPlan;
-  const statusInfo = statusConfig[subscription?.status ?? "ACTIVE"];
+  const statusInfo = statusConfig[subscription?.status ?? "ACTIVE"] ?? statusConfig.ACTIVE;
   const StatusIcon = statusInfo.icon;
+  const pendingPlanIsDowngrade = pendingPlan
+    ? PLAN_ORDER.indexOf(pendingPlan) < PLAN_ORDER.indexOf(currentPlan)
+    : false;
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
@@ -210,8 +287,8 @@ export default function BillingClient({ onBack }: BillingClientProps) {
       </div>
 
       {/* Current plan card */}
-      <div className="bg-white rounded-2xl border border-violet-200 p-6 mb-8">
-        <div className="flex items-start justify-between">
+      <div className="mb-8 rounded-2xl border border-violet-200 bg-white p-5 sm:p-6">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 bg-violet-100 rounded-xl flex items-center justify-center">
@@ -232,20 +309,20 @@ export default function BillingClient({ onBack }: BillingClientProps) {
             {subscription?.trialEnd && subscription.status === "TRIALING" && (
               <div className="flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-700 text-xs px-3 py-2 rounded-xl mb-3">
                 <Zap size={12} />
-                Trial gratuito até {new Date(subscription.trialEnd).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}
+                Trial gratuito até {formatBillingDate(subscription.trialEnd)}
               </div>
             )}
 
             {subscription?.currentPeriodEnd && subscription.status === "ACTIVE" && (
               <p className="text-sm text-slate-500">
-                Próxima cobrança: <strong className="text-slate-700">{new Date(subscription.currentPeriodEnd).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })}</strong>
+                Próxima cobrança: <strong className="text-slate-700">{formatBillingDate(subscription.currentPeriodEnd)}</strong>
               </p>
             )}
 
             {subscription?.cancelAtPeriodEnd && (
               <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-sm px-3 py-2 rounded-xl mt-2">
                 <AlertCircle size={14} />
-                Cancela em {new Date(subscription.currentPeriodEnd!).toLocaleDateString("pt-BR")}. Você tem acesso até essa data.
+                Cancelamento agendado para {formatBillingDate(subscription.currentPeriodEnd)}. Você mantém o acesso até essa data.
               </div>
             )}
 
@@ -260,15 +337,15 @@ export default function BillingClient({ onBack }: BillingClientProps) {
             )}
           </div>
 
-          <div className="flex flex-col gap-2 items-end">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:items-end">
             {subscription?.stripeCustomerId && canManageBilling && (
               <button onClick={handlePortal} disabled={openingPortal}
-                className="flex items-center gap-2 px-4 py-2.5 border border-violet-200 rounded-xl text-sm font-semibold text-violet-600 hover:bg-violet-50 disabled:opacity-50 transition-all">
+                className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-violet-200 px-4 text-sm font-semibold text-violet-600 transition-all hover:bg-violet-50 disabled:opacity-50">
                 {openingPortal ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
                 Gerenciar pagamento
               </button>
             )}
-            <button onClick={load} className="flex items-center gap-2 px-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-500 hover:bg-slate-50 transition-all">
+            <button onClick={load} className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 text-sm text-slate-500 transition-all hover:bg-slate-50">
               <RefreshCw size={13} />
               Atualizar
             </button>
@@ -277,7 +354,7 @@ export default function BillingClient({ onBack }: BillingClientProps) {
 
         {/* Usage meters */}
         {usage && (
-          <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-violet-50">
+          <div className="mt-6 grid grid-cols-1 gap-4 border-t border-violet-50 pt-6 sm:grid-cols-2">
             {[
               { label: "Projetos ativos", icon: FolderOpen, data: usage.projects },
               { label: "Membros da equipe", icon: Users, data: usage.members },
@@ -334,6 +411,11 @@ export default function BillingClient({ onBack }: BillingClientProps) {
             const isCurrent = planKey === currentPlan;
             const isUpgrade = PLAN_ORDER.indexOf(planKey) > PLAN_ORDER.indexOf(currentPlan);
             const isFeatured = planKey === "pro_ai";
+            const hasPendingCancellation = subscription?.cancelAtPeriodEnd === true;
+            const planChangeDisabled = !canManageBilling
+              || upgrading !== null
+              || changingCancellation !== null
+              || hasPendingCancellation;
 
             return (
               <div key={planKey} className={`relative rounded-2xl border p-6 flex flex-col transition-all ${
@@ -380,29 +462,36 @@ export default function BillingClient({ onBack }: BillingClientProps) {
                   <div className="w-full text-center py-2.5 rounded-xl text-sm font-semibold text-violet-600 bg-violet-100">
                     Plano atual
                   </div>
-                ) : isUpgrade ? (
+                ) : (
                   <button
-                    onClick={() => handleUpgrade(planKey)}
-                    disabled={!canManageBilling || upgrading === planKey}
-                    title={!canManageBilling ? "Somente administradores podem alterar o plano" : undefined}
-                    className="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:bg-violet-400 shadow-sm shadow-violet-200"
+                    onClick={() => setPendingPlan(planKey)}
+                    disabled={planChangeDisabled}
+                    title={
+                      !canManageBilling
+                        ? "Somente administradores podem alterar o plano"
+                        : hasPendingCancellation
+                          ? "Desfaça o cancelamento agendado antes de trocar de plano"
+                          : undefined
+                    }
+                    className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-55 ${
+                      isUpgrade
+                        ? "bg-violet-600 text-white shadow-sm shadow-violet-200 hover:bg-violet-700"
+                        : "border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50"
+                    }`}
                   >
                     {!canManageBilling ? (
                       <><Shield size={14} />Somente administrador</>
+                    ) : hasPendingCancellation ? (
+                      <><CalendarClock size={14} />Cancelamento agendado</>
                     ) : upgrading === planKey ? (
                       <><Loader2 size={14} className="animate-spin" />Aguarde...</>
-                    ) : (
+                    ) : isUpgrade ? (
                       <><ArrowRight size={14} />Fazer upgrade</>
+                    ) : planKey === "free" ? (
+                      <><CalendarClock size={14} />Migrar para o Free</>
+                    ) : (
+                      <>Fazer downgrade</>
                     )}
-                  </button>
-                ) : (
-                  <button
-                    onClick={handlePortal}
-                    disabled={!canManageBilling || openingPortal}
-                    title={!canManageBilling ? "Somente administradores podem alterar o plano" : undefined}
-                    className="w-full py-2.5 border border-slate-200 text-slate-500 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-all"
-                  >
-                    {canManageBilling ? "Fazer downgrade" : "Somente administrador"}
                   </button>
                 )}
               </div>
@@ -410,6 +499,56 @@ export default function BillingClient({ onBack }: BillingClientProps) {
           })}
         </div>
       </div>
+
+      {currentPlan !== "free" && (
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="cancellation-title">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2">
+                <CalendarClock size={18} className={subscription?.cancelAtPeriodEnd ? "text-amber-600" : "text-slate-500"} />
+                <h2 id="cancellation-title" className="font-bold text-slate-900">
+                  {subscription?.cancelAtPeriodEnd ? "Cancelamento agendado" : "Cancelamento da assinatura"}
+                </h2>
+              </div>
+              {subscription?.cancelAtPeriodEnd ? (
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Seu plano continua ativo até <strong>{formatBillingDate(subscription.currentPeriodEnd)}</strong>.
+                  Depois disso, o estúdio será migrado para o Free. Você pode desfazer o cancelamento até essa data.
+                </p>
+              ) : (
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  O cancelamento acontece somente no fim do período já pago. Projetos e dados não são apagados,
+                  mas os recursos pagos e os itens acima dos limites do Free ficam indisponíveis após essa data.
+                </p>
+              )}
+            </div>
+
+            {subscription?.cancelAtPeriodEnd ? (
+              <button
+                type="button"
+                onClick={() => void handleCancellation("resume")}
+                disabled={!canManageBilling || changingCancellation !== null}
+                className="flex min-h-11 w-full flex-none items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-black disabled:opacity-50 sm:w-auto"
+              >
+                {changingCancellation === "resume" ? (
+                  <><Loader2 size={15} className="animate-spin" />Reativando...</>
+                ) : (
+                  <><Undo2 size={15} />Desfazer cancelamento</>
+                )}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPendingPlan("free")}
+                disabled={!canManageBilling || changingCancellation !== null}
+                className="min-h-11 w-full flex-none rounded-xl border border-red-200 bg-white px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50 sm:w-auto"
+              >
+                {canManageBilling ? "Cancelar assinatura" : "Somente administrador"}
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Security note */}
       <div className="flex items-center gap-3 mt-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
@@ -419,6 +558,119 @@ export default function BillingClient({ onBack }: BillingClientProps) {
           Cancele quando quiser — sem multa ou fidelidade.
         </p>
       </div>
+
+      {pendingPlan && (
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !upgrading && !changingCancellation) {
+              setPendingPlan(null);
+            }
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="plan-change-title"
+            className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:max-w-xl sm:rounded-3xl"
+          >
+            <div className="flex items-start justify-between border-b border-slate-100 p-5 sm:p-6">
+              <div className="flex items-start gap-3">
+                <div className={`flex h-11 w-11 flex-none items-center justify-center rounded-2xl ${pendingPlanIsDowngrade ? "bg-amber-100 text-amber-700" : "bg-violet-100 text-violet-700"}`}>
+                  {pendingPlanIsDowngrade ? <CalendarClock size={20} /> : <Zap size={20} />}
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">
+                    {pendingPlan === "free" ? "Cancelamento" : pendingPlanIsDowngrade ? "Downgrade" : "Upgrade"}
+                  </p>
+                  <h2 id="plan-change-title" className="mt-1 text-xl font-bold text-slate-950">
+                    {pendingPlan === "free"
+                      ? "Migrar para o plano Free?"
+                      : `Trocar para o plano ${PLANS[pendingPlan].name}?`}
+                  </h2>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingPlan(null)}
+                disabled={upgrading !== null || changingCancellation !== null}
+                aria-label="Fechar confirmação"
+                className="flex h-10 w-10 flex-none items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-40"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="space-y-5 p-5 sm:p-6">
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-2xl bg-slate-50 p-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Atual</p>
+                  <p className="mt-1 font-bold text-slate-800">{PLANS[currentPlan].name}</p>
+                  <p className="text-xs text-slate-500">R$ {PLANS[currentPlan].price}/mês</p>
+                </div>
+                <ArrowRight size={17} className="text-slate-300" />
+                <div className="text-right">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Novo</p>
+                  <p className="mt-1 font-bold text-slate-800">{PLANS[pendingPlan].name}</p>
+                  <p className="text-xs text-slate-500">R$ {PLANS[pendingPlan].price}/mês</p>
+                </div>
+              </div>
+
+              {pendingPlan === "free" ? (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+                  <p className="font-semibold">Nada muda imediatamente</p>
+                  <p className="mt-1 text-sm leading-6 text-amber-900/80">
+                    Você mantém todos os recursos até <strong>{formatBillingDate(subscription?.currentPeriodEnd)}</strong>.
+                    Depois, ficam disponíveis até 2 projetos ativos e 1 membro. Seus dados permanecem salvos.
+                  </p>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-slate-200 p-4">
+                  <p className="text-sm font-semibold text-slate-800">Limites do novo plano</p>
+                  <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                    <div className="rounded-xl bg-slate-50 p-3">
+                      <p className="text-xs text-slate-400">Projetos</p>
+                      <p className="mt-1 font-bold text-slate-800">{formatPlanLimit(PLANS[pendingPlan].limits.projects)}</p>
+                    </div>
+                    <div className="rounded-xl bg-slate-50 p-3">
+                      <p className="text-xs text-slate-400">Membros</p>
+                      <p className="mt-1 font-bold text-slate-800">{formatPlanLimit(PLANS[pendingPlan].limits.members)}</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                    O Stripe exibirá o valor proporcional e a data efetiva antes da confirmação final.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 p-5 sm:flex-row sm:justify-end sm:p-6">
+              <button
+                type="button"
+                onClick={() => setPendingPlan(null)}
+                disabled={upgrading !== null || changingCancellation !== null}
+                className="min-h-11 rounded-xl border border-slate-200 px-5 text-sm font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+              >
+                Voltar
+              </button>
+              <button
+                type="button"
+                onClick={confirmPlanChange}
+                disabled={upgrading !== null || changingCancellation !== null}
+                className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold text-white disabled:opacity-50 ${pendingPlan === "free" ? "bg-red-600 hover:bg-red-700" : "bg-violet-600 hover:bg-violet-700"}`}
+              >
+                {upgrading !== null || changingCancellation === "schedule" ? (
+                  <><Loader2 size={15} className="animate-spin" />Processando...</>
+                ) : pendingPlan === "free" ? (
+                  "Agendar cancelamento"
+                ) : (
+                  "Continuar no Stripe"
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

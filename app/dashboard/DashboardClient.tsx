@@ -187,7 +187,10 @@ export default function DashboardClient({ session }: Props) {
         )}
       </main>
       {planIncludesFeature(accessPlan, "timeTracking") && (
-        <TimeTracker hidden={currentPage === "assistente"} />
+        <TimeTracker
+          hidden={currentPage === "assistente" || currentPage === "billing"}
+          paused={currentPage === "billing"}
+        />
       )}
       <TutorialSystem
         open={tutorialOpen}
