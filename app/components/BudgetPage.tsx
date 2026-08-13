@@ -1,7 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Plus, FileText, Sparkles, Loader2, Trash2 } from "lucide-react";
-import BudgetDialog from "./BudgetDialog";
+import { Copy, Eye, FileText, Loader2, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import BudgetDialog, {
+  type BudgetDialogMode,
+  type EditableBudgetProposal,
+} from "./BudgetDialog";
 
 const FMT = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
@@ -12,19 +15,17 @@ const STATUS_CFG: Record<string, { label: string; color: string }> = {
   rejected: { label: "Recusada",  color: "bg-red-100 text-red-600" },
 };
 
-interface Proposal {
-  id: string;
-  title: string;
+interface Proposal extends EditableBudgetProposal {
   status: string;
   total: number;
   totalHours: number;
-  area?: number | null;
-  discount: number;
-  estimatedCost: number;
-  aiGenerated: boolean;
-  createdAt: string;
   project?: { name?: string; clientName?: string } | null;
 }
+
+type DialogState = {
+  mode: BudgetDialogMode;
+  proposal?: Proposal;
+};
 
 export default function BudgetPage({
   canUseAI,
@@ -35,7 +36,7 @@ export default function BudgetPage({
 }) {
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showDialog, setShowDialog] = useState(false);
+  const [dialog, setDialog] = useState<DialogState | null>(null);
 
   const load = () => {
     fetch("/api/budget")
@@ -61,12 +62,15 @@ export default function BudgetPage({
 
   return (
     <div className="p-4 sm:p-6 max-w-5xl mx-auto">
-      {showDialog && (
+      {dialog && (
         <BudgetDialog
-          onClose={() => { setShowDialog(false); load(); }}
+          onClose={() => { setDialog(null); load(); }}
           initialProjectId={undefined}
           canUseAI={canUseAI}
           onUpgrade={onNavigateToBilling}
+          mode={dialog.mode}
+          proposal={dialog.proposal}
+          onSaved={load}
         />
       )}
 
@@ -76,7 +80,7 @@ export default function BudgetPage({
           <h1 className="text-xl sm:text-2xl font-bold text-violet-900">Orçamentos & Propostas</h1>
           <p className="text-slate-400 text-sm mt-0.5">Crie e gerencie propostas comerciais profissionais</p>
         </div>
-        <button onClick={() => setShowDialog(true)}
+        <button onClick={() => setDialog({ mode: "create" })}
           className="min-h-11 flex flex-shrink-0 items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-xl hover:bg-violet-700 shadow-sm">
           <Plus size={15} /> <span className="hidden sm:inline">Nova </span>proposta
         </button>
@@ -105,7 +109,7 @@ export default function BudgetPage({
           <FileText size={48} className="text-violet-200 mx-auto mb-4" />
           <h3 className="font-bold text-slate-700 mb-2">Nenhuma proposta ainda</h3>
           <p className="text-slate-400 text-sm mb-6">Crie sua primeira proposta de honorários com nossa calculadora</p>
-          <button onClick={() => setShowDialog(true)}
+          <button onClick={() => setDialog({ mode: "create" })}
             className="inline-flex items-center gap-2 bg-violet-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-violet-700">
             <Plus size={14} /> Criar primeira proposta
           </button>
@@ -160,9 +164,19 @@ export default function BudgetPage({
                   <div className="hidden sm:block flex-1" />
                   <div className="flex gap-2 sm:contents">
                   <button
-                    onClick={() => setShowDialog(true)}
+                    onClick={() => setDialog({ mode: "view", proposal: prop })}
+                    className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 font-semibold px-3 py-1.5 border border-slate-200 rounded-xl hover:bg-slate-50">
+                    <Eye size={13} /> Ver PDF
+                  </button>
+                  <button
+                    onClick={() => setDialog({ mode: "edit", proposal: prop })}
                     className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-xs text-violet-500 hover:text-violet-700 font-semibold px-3 py-1.5 border border-violet-200 rounded-xl hover:bg-violet-50">
-                    <Plus size={12} /> Duplicar
+                    <Pencil size={12} /> Editar
+                  </button>
+                  <button
+                    onClick={() => setDialog({ mode: "duplicate", proposal: prop })}
+                    className="min-h-11 flex flex-1 sm:flex-none items-center justify-center gap-1.5 text-xs text-violet-500 hover:text-violet-700 font-semibold px-3 py-1.5 border border-violet-200 rounded-xl hover:bg-violet-50">
+                    <Copy size={12} /> Duplicar
                   </button>
                   <button onClick={() => deleteProposal(prop.id)} aria-label="Excluir proposta"
                     className="min-h-11 min-w-11 flex items-center justify-center text-xs text-red-400 hover:text-red-600 px-3 py-1.5 border border-red-100 rounded-xl hover:bg-red-50">

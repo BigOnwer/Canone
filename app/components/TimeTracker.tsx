@@ -12,7 +12,7 @@ function formatDuration(milliseconds: number) {
   return `${hours}:${minutes}:${seconds}`;
 }
 
-export default function TimeTracker() {
+export default function TimeTracker({ hidden = false }: { hidden?: boolean }) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [stages, setStages] = useState<Stage[]>([]);
   const [projectId, setProjectId] = useState("");
@@ -69,6 +69,8 @@ export default function TimeTracker() {
   };
 
   const elapsed = startedAt ? now - startedAt : 0;
+  if (hidden) return null;
+
   return <>
     <button
       onClick={() => setMobileOpen((current) => !current)}
