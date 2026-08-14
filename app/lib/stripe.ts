@@ -1,11 +1,14 @@
 // ⚠️  SERVER-ONLY — nunca importe este arquivo em componentes cliente.
 import Stripe from "stripe";
+import { FREE_TEST_MODE } from "./plans";
 
-if (!process.env.STRIPE_SECRET_KEY) {
+if (!process.env.STRIPE_SECRET_KEY && !FREE_TEST_MODE) {
   throw new Error("STRIPE_SECRET_KEY is not set");
 }
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+// A chave inerte evita que o modo gratuito dependa da configuração da Stripe.
+// As rotas de cobrança recusam chamadas antes que este cliente seja utilizado.
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "sk_test_free_test_mode", {
   apiVersion: "2026-05-27.dahlia",
   typescript: true,
 });

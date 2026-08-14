@@ -1,0 +1,1109 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/mudu76",
+    "id": "mudu76",
+    "slide": 14,
+    "layoutId": "a951490e-d5b0-4e73-b2cc-a2e5bfb8cf93",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "0e6665b4-beb3-49d7-b4a1-13cd834fee83",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#0F0F0F",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Aptos",
+      "Aptos Display",
+      "Aptos Mono"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "a951490e-d5b0-4e73-b2cc-a2e5bfb8cf93",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "0e6665b4-beb3-49d7-b4a1-13cd834fee83",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "0e6665b4-beb3-49d7-b4a1-13cd834fee83",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ipob6hsn",
+      "id": "1",
+      "bbox": [
+        0,
+        0,
+        1280,
+        13
+      ],
+      "geometry": "rect",
+      "fillColor": "#FF4D00",
+      "lineColor": "#FF4D00",
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5sfahcby",
+      "id": "2",
+      "bbox": [
+        62,
+        50,
+        430,
+        24
+      ],
+      "geometry": "rect",
+      "text": "CANONÊ / DECISÃO DOS SÓCIOS",
+      "textPreview": "CANONÊ / DECISÃO DOS SÓCIOS",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 13,
+        "typeface": "Aptos Mono",
+        "color": "#FF4D00",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.92,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "CANONÊ / DECISÃO DOS SÓCIOS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "CANONÊ / DECISÃO DOS SÓCIOS",
+          "resolvedTextStyle": {
+            "fontSize": 13,
+            "typeface": "Aptos Mono",
+            "color": "#FF4D00",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "CANONÊ / DECISÃO DOS SÓCIOS",
+              "fontSize": 13,
+              "typeface": "Aptos Mono",
+              "color": "#FF4D00",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4r6t87ad",
+      "id": "3",
+      "bbox": [
+        62,
+        103,
+        950,
+        78
+      ],
+      "geometry": "rect",
+      "text": "Validar antes de escalar",
+      "textPreview": "Validar antes de escalar",
+      "resolvedFontSize": 57,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 58,
+        "typeface": "Aptos Display",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.98,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Validar antes de escalar"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Validar antes de escalar",
+          "resolvedTextStyle": {
+            "fontSize": 58,
+            "typeface": "Aptos Display",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Validar antes de escalar",
+              "fontSize": 58,
+              "typeface": "Aptos Display",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v2dsb2tw",
+      "id": "4",
+      "bbox": [
+        62,
+        225,
+        300,
+        35
+      ],
+      "geometry": "rect",
+      "text": "Aprovar agora",
+      "textPreview": "Aprovar agora",
+      "resolvedFontSize": 21.17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 27,
+        "typeface": "Aptos Display",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.78,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Aprovar agora"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Aprovar agora",
+          "resolvedTextStyle": {
+            "fontSize": 27,
+            "typeface": "Aptos Display",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Aprovar agora",
+              "fontSize": 27,
+              "typeface": "Aptos Display",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u14b2xsb",
+      "id": "5",
+      "bbox": [
+        62,
+        282,
+        300,
+        146
+      ],
+      "geometry": "rect",
+      "text": "R$1.540 para 90 dias\nregistro do domínio\nStripe em produção\nmetas e rito semanal",
+      "textPreview": "R$1.540 para 90 dias | registro do domínio | Stripe em produção | metas e rito semanal",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "color": "#D1CBC3",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 1,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "R$1.540 para 90 dias"
+          },
+          {
+            "index": 2,
+            "text": "registro do domínio"
+          },
+          {
+            "index": 3,
+            "text": "Stripe em produção"
+          },
+          {
+            "index": 4,
+            "text": "metas e rito semanal"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "R$1.540 para 90 dias",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "R$1.540 para 90 dias",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "registro do domínio",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "registro do domínio",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Stripe em produção",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Stripe em produção",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "metas e rito semanal",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "metas e rito semanal",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hovadcb2",
+      "id": "6",
+      "bbox": [
+        400,
+        222,
+        0,
+        260
+      ],
+      "geometry": "line",
+      "lineColor": "#3A3631",
+      "lineWidth": 1
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w3mt47ah",
+      "id": "7",
+      "bbox": [
+        445,
+        225,
+        330,
+        35
+      ],
+      "geometry": "rect",
+      "text": "Definir responsáveis",
+      "textPreview": "Definir responsáveis",
+      "resolvedFontSize": 21.17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 27,
+        "typeface": "Aptos Display",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.78,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Definir responsáveis"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Definir responsáveis",
+          "resolvedTextStyle": {
+            "fontSize": 27,
+            "typeface": "Aptos Display",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Definir responsáveis",
+              "fontSize": 27,
+              "typeface": "Aptos Display",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fyhsn690",
+      "id": "8",
+      "bbox": [
+        445,
+        282,
+        330,
+        146
+      ],
+      "geometry": "rect",
+      "text": "Produto & onboarding\nGrowth & entrevistas\nFinanceiro, legal & pagamentos\nMétricas & reunião semanal",
+      "textPreview": "Produto & onboarding | Growth & entrevistas | Financeiro, legal & pagamentos | Métricas & reunião semanal",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "color": "#D1CBC3",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 1,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Produto & onboarding"
+          },
+          {
+            "index": 2,
+            "text": "Growth & entrevistas"
+          },
+          {
+            "index": 3,
+            "text": "Financeiro, legal & pagamentos"
+          },
+          {
+            "index": 4,
+            "text": "Métricas & reunião semanal"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Produto & onboarding",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Produto & onboarding",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Growth & entrevistas",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Growth & entrevistas",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Financeiro, legal & pagamentos",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Financeiro, legal & pagamentos",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "Métricas & reunião semanal",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Métricas & reunião semanal",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ex8be1sv",
+      "id": "9",
+      "bbox": [
+        815,
+        222,
+        0,
+        260
+      ],
+      "geometry": "line",
+      "lineColor": "#3A3631",
+      "lineWidth": 1
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/svylwjyp",
+      "id": "10",
+      "bbox": [
+        860,
+        225,
+        340,
+        35
+      ],
+      "geometry": "rect",
+      "text": "Próximos 7 dias",
+      "textPreview": "Próximos 7 dias",
+      "resolvedFontSize": 21.17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 27,
+        "typeface": "Aptos Display",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.78,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Próximos 7 dias"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Próximos 7 dias",
+          "resolvedTextStyle": {
+            "fontSize": 27,
+            "typeface": "Aptos Display",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Próximos 7 dias",
+              "fontSize": 27,
+              "typeface": "Aptos Display",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dw7mpofa",
+      "id": "11",
+      "bbox": [
+        860,
+        282,
+        340,
+        146
+      ],
+      "geometry": "rect",
+      "text": "1. Recrutar 5 design partners\n2. Instrumentar eventos do funil\n3. Fechar checklist Stripe/LGPD\n4. Publicar calendário de conteúdo",
+      "textPreview": "1. Recrutar 5 design partners | 2. Instrumentar eventos do funil | 3. Fechar checklist Stripe/LGPD | 4. Publicar calendário de conteúdo",
+      "resolvedFontSize": 19,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 19,
+        "typeface": "Aptos",
+        "color": "#D1CBC3",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 1,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1. Recrutar 5 design partners"
+          },
+          {
+            "index": 2,
+            "text": "2. Instrumentar eventos do funil"
+          },
+          {
+            "index": 3,
+            "text": "3. Fechar checklist Stripe/LGPD"
+          },
+          {
+            "index": 4,
+            "text": "4. Publicar calendário de conteúdo"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1. Recrutar 5 design partners",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1. Recrutar 5 design partners",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "2. Instrumentar eventos do funil",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2. Instrumentar eventos do funil",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "3. Fechar checklist Stripe/LGPD",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "3. Fechar checklist Stripe/LGPD",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "4. Publicar calendário de conteúdo",
+          "resolvedTextStyle": {
+            "fontSize": 19,
+            "typeface": "Aptos",
+            "color": "#D1CBC3",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "4. Publicar calendário de conteúdo",
+              "fontSize": 19,
+              "typeface": "Aptos",
+              "color": "#D1CBC3",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qtg3utgj",
+      "id": "12",
+      "bbox": [
+        62,
+        535,
+        1138,
+        103
+      ],
+      "geometry": "rect",
+      "fillColor": "#FF4D00",
+      "lineColor": "#FF4D00",
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rup4nex4",
+      "id": "13",
+      "bbox": [
+        88,
+        557,
+        180,
+        21
+      ],
+      "geometry": "rect",
+      "text": "REGRA DE ESCALA",
+      "textPreview": "REGRA DE ESCALA",
+      "resolvedFontSize": 9.5,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 12,
+        "typeface": "Aptos Mono",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.79,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "REGRA DE ESCALA"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "REGRA DE ESCALA",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "typeface": "Aptos Mono",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "REGRA DE ESCALA",
+              "fontSize": 12,
+              "typeface": "Aptos Mono",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4rylsjyt",
+      "id": "14",
+      "bbox": [
+        285,
+        552,
+        885,
+        62
+      ],
+      "geometry": "rect",
+      "text": "Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.",
+      "textPreview": "Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.",
+      "resolvedFontSize": 20,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 20,
+        "typeface": "Aptos Display",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 1,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário,"
+          },
+          {
+            "index": 2,
+            "text": "corrigir posicionamento e onboarding."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.",
+          "resolvedTextStyle": {
+            "fontSize": 20,
+            "typeface": "Aptos Display",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.",
+              "fontSize": 20,
+              "typeface": "Aptos Display",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5s7mlofe",
+      "id": "15",
+      "bbox": [
+        1150,
+        680,
+        50,
+        18
+      ],
+      "geometry": "rect",
+      "text": "14",
+      "textPreview": "14",
+      "resolvedFontSize": 7,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 11,
+        "typeface": "Aptos Mono",
+        "color": "#8A847C",
+        "alignment": "right",
+        "verticalAlignment": "top",
+        "autoFit": "shrinkText",
+        "autoFitScale": 0.64,
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "14"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "14",
+          "resolvedTextStyle": {
+            "fontSize": 11,
+            "typeface": "Aptos Mono",
+            "color": "#8A847C",
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "14",
+              "fontSize": 11,
+              "typeface": "Aptos Mono",
+              "color": "#8A847C",
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

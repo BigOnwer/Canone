@@ -91,9 +91,9 @@ GUIA DE USO DO CANONÊ:
 - Orçamento: propostas comerciais manuais ou geradas com IA, itens, impostos, riscos, descontos e margem.
 - Relatórios: visão executiva da carteira e indicadores financeiros e operacionais.
 - Assistente IA: conversa contextual, análise de projeto, planejamento de etapas, resposta a feedback e orçamento inteligente.
-- Plano & Billing: assinatura, limites e upgrade. Recursos de IA estão disponíveis nos planos Pro IA e Enterprise.
+- Acesso de teste: todas as funções estão liberadas gratuitamente, sem plano, checkout ou cobrança.
 - Ajuda: o botão Ajuda abre o tutorial guiado e também oferece acesso direto à ajuda por IA.
-Ao responder dúvidas sobre como usar o Canonê, dê um passo a passo curto, cite o nome exato do módulo no menu e avise qual plano mínimo é necessário. Para recursos de IA, o plano mínimo é o Pro IA.`;
+Ao responder dúvidas sobre como usar o Canonê, dê um passo a passo curto e cite o nome exato do módulo no menu. Não sugira upgrade ou plano pago durante o período de testes.`;
 
 type ProjectContext = Awaited<ReturnType<typeof loadProjectContext>>;
 

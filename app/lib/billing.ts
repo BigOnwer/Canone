@@ -1,7 +1,16 @@
 import { prisma } from "./prisma";
-import { stripe, PLANS, getPlan, getPlanFromPriceId, type PlanKey } from "./stripe";
 import { NextResponse } from "next/server";
-import { PLAN_FEATURE_LABELS, PLAN_FEATURE_MINIMUM, planIncludesFeature, type PlanFeature } from "./plans";
+import {
+  FREE_TEST_MODE,
+  PLAN_FEATURE_LABELS,
+  PLAN_FEATURE_MINIMUM,
+  PLANS,
+  TEST_ACCESS_PLAN,
+  getPlan,
+  planIncludesFeature,
+  type PlanFeature,
+  type PlanKey,
+} from "./plans";
 import type Stripe from "stripe";
 import type { SubscriptionStatus } from "@/app/generated/prisma/enums";
 
@@ -29,6 +38,8 @@ const STRIPE_SUBSCRIPTION_STATUS: Record<Stripe.Subscription.Status, Subscriptio
 };
 
 function getEntitledPlan(plan: string, status: string): PlanKey {
+  if (FREE_TEST_MODE) return TEST_ACCESS_PLAN;
+
   const normalizedPlan: PlanKey = Object.prototype.hasOwnProperty.call(PLANS, plan)
     ? (plan as PlanKey)
     : "free";
@@ -38,6 +49,7 @@ function getEntitledPlan(plan: string, status: string): PlanKey {
 }
 
 export function isPaymentPausedSubscription(plan: string, status: string) {
+  if (FREE_TEST_MODE) return false;
   return plan !== "free" && PAYMENT_PAUSED_SUBSCRIPTION_STATUSES.has(status);
 }
 
@@ -60,7 +72,7 @@ export function isProjectLockedByBilling(
 export async function getProjectAccessPolicy(studioId: string): Promise<ProjectAccessPolicy> {
   const subscription = await getSubscription(studioId);
   const paymentPaused = isPaymentPausedSubscription(subscription.plan, subscription.status);
-  const priorityLimit = PLANS.free.limits.projects;
+  const priorityLimit = FREE_TEST_MODE ? -1 : PLANS.free.limits.projects;
 
   if (!paymentPaused) {
     return {
@@ -124,6 +136,7 @@ export async function getSubscription(studioId: string) {
  * Gets or creates a Stripe customer for a studio.
  */
 export async function getOrCreateStripeCustomer(studioId: string, email: string, name: string) {
+  const { stripe } = await import("./stripe");
   const existing = await prisma.subscription.findUnique({
     where: { studioId },
     select: { stripeCustomerId: true },
@@ -174,6 +187,7 @@ export async function createCheckoutSession({
   cancelUrl: string;
   trialPeriodDays?: number;
 }) {
+  const { stripe } = await import("./stripe");
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
     mode: "subscription",
@@ -197,6 +211,7 @@ export async function createCheckoutSession({
  * Creates a Stripe Customer Portal session for managing billing.
  */
 export async function createPortalSession(customerId: string, returnUrl: string) {
+  const { stripe } = await import("./stripe");
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
     return_url: returnUrl,
@@ -210,6 +225,7 @@ export async function createPortalSession(customerId: string, returnUrl: string)
  * Existing products and prices are preserved.
  */
 async function ensurePlanChangePortalConfiguration(priceIds: string[]) {
+  const { stripe } = await import("./stripe");
   const configurations = await stripe.billingPortal.configurations.list({
     active: true,
     is_default: true,
@@ -271,6 +287,7 @@ export async function createPlanChangePortalSession({
   returnUrl: string;
   completionUrl: string;
 }) {
+  const { stripe } = await import("./stripe");
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
   const item = subscription.items.data[0];
   if (!item) throw new Error("A assinatura atual não possui um item de plano.");
@@ -309,6 +326,7 @@ export async function createPlanChangePortalSession({
  * depend on Stripe being able to reach localhost.
  */
 export async function syncStripeSubscription(subscription: Stripe.Subscription, studioId: string) {
+  const { getPlanFromPriceId } = await import("./stripe");
   const item = subscription.items.data[0];
   if (!item) throw new Error("A assinatura do Stripe não possui um item de plano.");
 

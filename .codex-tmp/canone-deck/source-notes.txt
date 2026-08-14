@@ -1,0 +1,26 @@
+Deck: Canonê — apresentação aos sócios (agosto de 2026)
+
+Fontes internas principais:
+- app/lib/plans.ts
+- app/lib/stripe.ts
+- app/api/billing/*
+- prisma/schema.prisma
+- app/components/architecture/*
+- app/components/Dashboard.tsx
+- app/components/ExecutiveReport.tsx
+
+Fontes externas principais:
+- https://caubr.gov.br/fiscalizacao/
+- https://caubr.gov.br/igeo-reune-dados-geograficos-sobre-arquitetos-empresas-e-fiscalizacao/
+- https://stripe.com/br/pricing
+- https://stripe.com/br/billing/pricing
+- https://stripe.com/br/resources/more/payment-gateways-101
+- https://registro.br/dominio/processo-de-liberacao/ofertas/
+- https://arquio.com.br/
+- https://monograph.com/
+- https://info.bqe.com/core-architects
+- https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- https://www.facebook.com/business/ads/pricing
+
+Os números do funil e os cenários de crescimento são hipóteses operacionais para teste,
+não previsões. As tarifas devem ser reconfirmadas antes do lançamento.

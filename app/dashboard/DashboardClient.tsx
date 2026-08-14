@@ -21,7 +21,13 @@ import ExecutiveReport from "@/app/components/ExecutiveReport";
 import SettingsClient from "./configuracoes/SettingsClient";
 import TutorialSystem from "@/app/components/TutorialSystem";
 import AIAssistant from "@/app/components/AIAssistant";
-import { planIncludesFeature, type PlanFeature, type PlanKey } from "@/app/lib/plans";
+import {
+  FREE_TEST_MODE,
+  TEST_ACCESS_PLAN,
+  planIncludesFeature,
+  type PlanFeature,
+  type PlanKey,
+} from "@/app/lib/plans";
 import { CreditCard, ShieldAlert, Star } from "lucide-react";
 
 type Page = "dashboard" | "assistente" | "relatorios" | "projetos" | "projeto-detalhe" | "briefing" | "cotacoes" | "horas" | "capacidade" | "fornecedores" | "portal" | "comunicacao" | "orcamento" | "billing" | "configuracoes";
@@ -53,7 +59,7 @@ export default function DashboardClient({ session }: Props) {
   const [currentPage, setCurrentPage] = useState<Page>("dashboard");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [tutorialOpen, setTutorialOpen] = useState(false);
-  const [accessPlan, setAccessPlan] = useState<PlanKey>("free");
+  const [accessPlan, setAccessPlan] = useState<PlanKey>(FREE_TEST_MODE ? TEST_ACCESS_PLAN : "free");
   const [billingState, setBillingState] = useState<BillingState | null>(null);
   const [canManageBilling, setCanManageBilling] = useState(false);
   const [profileName, setProfileName] = useState(session.user?.name ?? null);
@@ -74,6 +80,10 @@ export default function DashboardClient({ session }: Props) {
   }, []);
 
   const navigate = (page: Page, id?: string) => {
+    if (FREE_TEST_MODE && page === "billing") {
+      setCurrentPage("dashboard");
+      return;
+    }
     const feature = PAGE_FEATURES[page];
     if (feature && !planIncludesFeature(accessPlan, feature)) {
       setCurrentPage("billing");
@@ -94,7 +104,7 @@ export default function DashboardClient({ session }: Props) {
         accessPlan={accessPlan}
       />
       <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 pt-16 blueprint-grid-fine lg:pb-0 lg:pt-0">
-        {billingState?.paymentPaused && currentPage !== "projetos" && currentPage !== "billing" && (
+        {!FREE_TEST_MODE && billingState?.paymentPaused && currentPage !== "projetos" && currentPage !== "billing" && (
           <div className="mx-auto mt-4 max-w-7xl px-4 sm:mt-6 sm:px-6">
             <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 shadow-sm">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -176,7 +186,7 @@ export default function DashboardClient({ session }: Props) {
             onNavigateToBilling={() => setCurrentPage("billing")}
           />
         )}
-        {currentPage === "billing" && <BillingClient onBack={() => setCurrentPage("dashboard")} />}
+        {!FREE_TEST_MODE && currentPage === "billing" && <BillingClient onBack={() => setCurrentPage("dashboard")} />}
         {currentPage === "configuracoes" && (
           <SettingsClient
             onBack={() => setCurrentPage("dashboard")}

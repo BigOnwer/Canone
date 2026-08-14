@@ -1,0 +1,475 @@
+{"kind":"deck","id":"pr/1n468c","name":"Deck"}
+{"kind":"layout","layoutId":"0e6665b4-beb3-49d7-b4a1-13cd834fee83","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"a951490e-d5b0-4e73-b2cc-a2e5bfb8cf93","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/xsva5j","slide":1,"title":"PLANO DE LANÇAMENTO • AGOSTO 2026","textShapes":7}
+{"kind":"shape","id":"sh/n6xkje1s","slide":1,"bbox":[0,0,1280,13]}
+{"kind":"textbox","id":"sh/o7q1cjid","slide":1,"text":"PLANO DE LANÇAMENTO • AGOSTO 2026","textPreview":"PLANO DE LANÇAMENTO • AGOSTO 2026","textChars":33,"textLines":1,"bbox":[72,65,520,30]}
+{"kind":"shape","id":"sh/98z2lojy","slide":1,"bbox":[72,132,9,390]}
+{"kind":"textbox","id":"sh/ehoj6p0b","slide":1,"text":"Canonê","textPreview":"Canonê","textChars":6,"textLines":1,"bbox":[112,142,600,110]}
+{"kind":"textbox","id":"sh/z2xkfu1g","slide":1,"text":"O sistema operacional para\nescritórios de arquitetura","textPreview":"O sistema operacional para | escritórios de arquitetura","textChars":53,"textLines":2,"bbox":[116,270,610,120]}
+{"kind":"textbox","id":"sh/03618zi1","slide":1,"text":"Produto, mercado, pagamentos e plano de crescimento de 90 dias","textPreview":"Produto, mercado, pagamentos e plano de crescimento de 90 dias","textChars":62,"textLines":1,"bbox":[118,426,590,60]}
+{"kind":"shape","id":"sh/14f2h4jm","slide":1,"bbox":[806,124,350,350]}
+{"kind":"textbox","id":"sh/red0bu1k","slide":1,"text":"DECISÃO PROPOSTA","textPreview":"DECISÃO PROPOSTA","textChars":16,"textLines":1,"bbox":[806,505,350,22]}
+{"kind":"textbox","id":"sh/7qt4bupw","slide":1,"text":"Aprovar um teste de mercado de 90 dias com R$ 1.540","textPreview":"Aprovar um teste de mercado de 90 dias com R$ 1.540","textChars":51,"textLines":1,"bbox":[805,536,352,70]}
+{"kind":"textbox","id":"sh/mpk3ipob","slide":1,"text":"APRESENTAÇÃO AOS SÓCIOS","textPreview":"APRESENTAÇÃO AOS SÓCIOS","textChars":23,"textLines":1,"bbox":[72,667,350,18]}
+{"kind":"image","id":"im/zudwjy1o","slide":1,"name":"","alt":"Símbolo laranja do Canonê","bbox":[835,152,292,292]}
+{"kind":"notes","id":"nt/xsva5j","slide":1,"text":"[Sources]\n- Identidade visual e proposta de valor: D:\\Projetcs\\arqui-saas\\app\\components\\architecture\\Hero.tsx\n- Logotipo: D:\\Projetcs\\arqui-saas\\public\\canone-logo.png\n[/Sources]"}
+{"kind":"slide","id":"sl/8twokn","slide":2,"title":"CANONÊ","textShapes":20}
+{"kind":"textbox","id":"sh/zu5gj2xw","slide":2,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/0vehcnyh","slide":2,"text":"TESE DO PRODUTO","textPreview":"TESE DO PRODUTO","textChars":15,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/lwnylsf2","slide":2,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/mxwzexgn","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/nypgn2xs","slide":2,"text":"O escritório perde margem entre a ideia e a entrega","textPreview":"O escritório perde margem entre a ideia e a entrega","textChars":51,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/8zyhg7yd","slide":2,"text":"O trabalho fica\nfragmentado","textPreview":"O trabalho fica | fragmentado","textChars":27,"textLines":2,"bbox":[58,205,420,132]}
+{"kind":"textbox","id":"sh/907ypcfy","slide":2,"text":"Quando informação, decisão e cobrança vivem em lugares diferentes, o sócio gerencia ruído — não o projeto.","textPreview":"Quando informação, decisão e cobrança vivem em lugares diferentes, o sócio gerencia ruído — não o projeto.","textChars":106,"textLines":1,"bbox":[60,360,390,105]}
+{"kind":"shape","id":"sh/a1gzihgj","slide":2,"bbox":[56,503,400,94]}
+{"kind":"textbox","id":"sh/v2pgrmx4","slide":2,"text":"A oportunidade","textPreview":"A oportunidade","textChars":14,"textLines":1,"bbox":[78,521,345,25]}
+{"kind":"textbox","id":"sh/bi9wzut4","slide":2,"text":"Unir operação, cliente e resultado financeiro em um único histórico.","textPreview":"Unir operação, cliente e resultado financeiro em um único histórico.","textChars":68,"textLines":1,"bbox":[78,552,345,35]}
+{"kind":"textbox","id":"sh/ahgfqpcj","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[530,194,48,26]}
+{"kind":"textbox","id":"sh/xkre14ba","slide":2,"text":"Briefings espalhados","textPreview":"Briefings espalhados","textChars":20,"textLines":1,"bbox":[595,190,540,31]}
+{"kind":"textbox","id":"sh/wjixszup","slide":2,"text":"Formulários, mensagens e decisões sem uma fonte única.","textPreview":"Formulários, mensagens e decisões sem uma fonte única.","textChars":54,"textLines":1,"bbox":[595,227,570,43]}
+{"kind":"shape","id":"sh/nepwvat8","slide":2,"bbox":[530,278,655,0]}
+{"kind":"textbox","id":"sh/mdgfmpcn","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[530,299,48,26]}
+{"kind":"textbox","id":"sh/9g7exkbe","slide":2,"text":"Revisões sem histórico","textPreview":"Revisões sem histórico","textChars":22,"textLines":1,"bbox":[595,295,540,31]}
+{"kind":"textbox","id":"sh/ofyxofut","slide":2,"text":"Aprovações e pedidos de mudança se perdem no WhatsApp.","textPreview":"Aprovações e pedidos de mudança se perdem no WhatsApp.","textChars":54,"textLines":1,"bbox":[595,332,570,43]}
+{"kind":"shape","id":"sh/7atg7etc","slide":2,"bbox":[530,383,655,0]}
+{"kind":"textbox","id":"sh/690fy9cr","slide":2,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[530,404,48,26]}
+{"kind":"textbox","id":"sh/254zqdwz","slide":2,"text":"Horas sem rentabilidade","textPreview":"Horas sem rentabilidade","textChars":23,"textLines":1,"bbox":[595,400,540,31]}
+{"kind":"textbox","id":"sh/36d0zidk","slide":2,"text":"O custo real aparece tarde, quando a margem já foi consumida.","textPreview":"O custo real aparece tarde, quando a margem já foi consumida.","textChars":61,"textLines":1,"bbox":[595,437,570,43]}
+{"kind":"shape","id":"sh/47mhsne5","slide":2,"bbox":[530,488,655,0]}
+{"kind":"textbox","id":"sh/p8vi1svq","slide":2,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[530,509,48,26]}
+{"kind":"textbox","id":"sh/q9ozudwb","slide":2,"text":"Cobrança manual","textPreview":"Cobrança manual","textChars":15,"textLines":1,"bbox":[595,505,540,31]}
+{"kind":"textbox","id":"sh/rax03idw","slide":2,"text":"Parcelas, lembretes e status financeiro exigem acompanhamento paralelo.","textPreview":"Parcelas, lembretes e status financeiro exigem acompanhamento paralelo.","textChars":71,"textLines":1,"bbox":[595,542,570,43]}
+{"kind":"notes","id":"nt/8twokn","slide":2,"text":"[Sources]\n- Hipótese de problema e funcionalidades relacionadas: D:\\Projetcs\\arqui-saas\\prisma\\schema.prisma\n- Módulos do produto: D:\\Projetcs\\arqui-saas\\app\\components\n[/Sources]\n\nAs dores devem ser confirmadas nas entrevistas com escritórios; não são apresentadas como pesquisa quantitativa concluída."}
+{"kind":"slide","id":"sl/72dsgw","slide":3,"title":"CANONÊ","textShapes":27}
+{"kind":"textbox","id":"sh/47apkzyt","slide":3,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/361oruh8","slide":3,"text":"PRODUTO","textPreview":"PRODUTO","textChars":7,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/25s7ip0n","slide":3,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/dc36x4za","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/cbupozyp","slide":3,"text":"Canonê já cobre o ciclo completo do projeto","textPreview":"Canonê já cobre o ciclo completo do projeto","textChars":43,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/ralovuh4","slide":3,"text":"A base está implementada; o próximo risco é adoção, não ausência de módulos.","textPreview":"A base está implementada; o próximo risco é adoção, não ausência de módulos.","textChars":76,"textLines":1,"bbox":[56,143,1120,34]}
+{"kind":"shape","id":"sh/q9c7m9gj","slide":3,"bbox":[55,240,168,154]}
+{"kind":"textbox","id":"sh/tgz6lkz6","slide":3,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[71,255,30,24]}
+{"kind":"textbox","id":"sh/sfq5cfil","slide":3,"text":"Briefar","textPreview":"Briefar","textChars":7,"textLines":1,"bbox":[71,291,136,33]}
+{"kind":"textbox","id":"sh/q1w3qtwr","slide":3,"text":"link público\n+ dados do cliente","textPreview":"link público | + dados do cliente","textChars":31,"textLines":2,"bbox":[71,335,136,49]}
+{"kind":"shape","id":"sh/r25kjyxc","slide":3,"bbox":[256,240,168,154]}
+{"kind":"textbox","id":"sh/s3els3ex","slide":3,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[272,255,30,24]}
+{"kind":"textbox","id":"sh/d472l8fi","slide":3,"text":"Planejar","textPreview":"Planejar","textChars":8,"textLines":1,"bbox":[272,291,136,33]}
+{"kind":"textbox","id":"sh/e5g3utw3","slide":3,"text":"etapas, tarefas\n+ capacidade","textPreview":"etapas, tarefas | + capacidade","textChars":28,"textLines":2,"bbox":[272,335,136,49]}
+{"kind":"shape","id":"sh/f6pknyxo","slide":3,"bbox":[457,240,168,154]}
+{"kind":"textbox","id":"sh/0rylw3e9","slide":3,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[473,255,30,24]}
+{"kind":"textbox","id":"sh/1s72p8fe","slide":3,"text":"Executar","textPreview":"Executar","textChars":8,"textLines":1,"bbox":[473,291,136,33]}
+{"kind":"textbox","id":"sh/mtg3ydwz","slide":3,"text":"horas, arquivos\n+ fornecedores","textPreview":"horas, arquivos | + fornecedores","textChars":30,"textLines":2,"bbox":[473,335,136,49]}
+{"kind":"shape","id":"sh/nupkrixk","slide":3,"bbox":[658,240,168,154]}
+{"kind":"textbox","id":"sh/jy9kfids","slide":3,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[674,255,30,24]}
+{"kind":"textbox","id":"sh/yx0jmdc7","slide":3,"text":"Aprovar","textPreview":"Aprovar","textChars":7,"textLines":1,"bbox":[674,291,136,33]}
+{"kind":"textbox","id":"sh/l0r2hsby","slide":3,"text":"portal, versões\n+ mudanças","textPreview":"portal, versões | + mudanças","textChars":26,"textLines":2,"bbox":[674,335,136,49]}
+{"kind":"shape","id":"sh/kzi1onud","slide":3,"bbox":[859,240,168,154]}
+{"kind":"textbox","id":"sh/bupkbydg","slide":3,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[875,255,30,24]}
+{"kind":"textbox","id":"sh/atgjidcb","slide":3,"text":"Cobrar","textPreview":"Cobrar","textChars":6,"textLines":1,"bbox":[875,291,136,33]}
+{"kind":"textbox","id":"sh/xwr2d8vm","slide":3,"text":"parcelas\n+ lembretes","textPreview":"parcelas | + lembretes","textChars":20,"textLines":2,"bbox":[875,335,136,49]}
+{"kind":"shape","id":"sh/wvi1k3u1","slide":3,"bbox":[1060,240,168,154]}
+{"kind":"textbox","id":"sh/n6p07ydk","slide":3,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[1076,255,30,24]}
+{"kind":"textbox","id":"sh/25gjetcz","slide":3,"text":"Aprender","textPreview":"Aprender","textChars":8,"textLines":1,"bbox":[1076,291,136,33]}
+{"kind":"textbox","id":"sh/sbuh8zax","slide":3,"text":"saúde, margem\n+ relatório executivo","textPreview":"saúde, margem | + relatório executivo","textChars":35,"textLines":2,"bbox":[1076,335,136,49]}
+{"kind":"shape","id":"sh/dcnyh4bi","slide":3,"bbox":[223,317,33,0]}
+{"kind":"shape","id":"sh/q9cz6psr","slide":3,"bbox":[424,317,33,0]}
+{"kind":"shape","id":"sh/ralgfutc","slide":3,"bbox":[625,317,33,0]}
+{"kind":"shape","id":"sh/0zehczat","slide":3,"bbox":[826,317,33,0]}
+{"kind":"shape","id":"sh/10nyl4be","slide":3,"bbox":[1027,317,33,0]}
+{"kind":"shape","id":"sh/edwza9s3","slide":3,"bbox":[55,445,1170,0]}
+{"kind":"textbox","id":"sh/fe5gjet8","slide":3,"text":"DIFERENCIAL OPERACIONAL","textPreview":"DIFERENCIAL OPERACIONAL","textChars":23,"textLines":1,"bbox":[55,474,260,25]}
+{"kind":"textbox","id":"sh/gjax0fap","slide":3,"text":"O mesmo projeto conecta cliente, equipe, fornecedores e finanças sem duplicar cadastro.","textPreview":"O mesmo projeto conecta cliente, equipe, fornecedores e finanças sem duplicar cadastro.","textChars":87,"textLines":1,"bbox":[55,510,770,60]}
+{"kind":"shape","id":"sh/h43y9kba","slide":3,"bbox":[900,475,325,104]}
+{"kind":"textbox","id":"sh/90fq9kbe","slide":3,"text":"Próxima prova necessária","textPreview":"Próxima prova necessária","textChars":24,"textLines":1,"bbox":[922,494,280,25]}
+{"kind":"textbox","id":"sh/ozm9gfat","slide":3,"text":"5 escritórios usando o fluxo real por 30 dias","textPreview":"5 escritórios usando o fluxo real por 30 dias","textChars":45,"textLines":1,"bbox":[922,527,280,41]}
+{"kind":"notes","id":"nt/72dsgw","slide":3,"text":"[Sources]\n- Entidades e fluxos: D:\\Projetcs\\arqui-saas\\prisma\\schema.prisma\n- Portal do cliente: D:\\Projetcs\\arqui-saas\\app\\portal\\[token]\\page.tsx\n- Relatório executivo: D:\\Projetcs\\arqui-saas\\app\\components\\ExecutiveReport.tsx\n- Rentabilidade: D:\\Projetcs\\arqui-saas\\app\\lib\\profitability.ts\n[/Sources]"}
+{"kind":"slide","id":"sl/e8cm5f","slide":4,"title":"CANONÊ","textShapes":20}
+{"kind":"textbox","id":"sh/c7ex0765","slide":4,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/bm5gr250","slide":4,"text":"MERCADO","textPreview":"MERCADO","textChars":7,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/qlcfyhof","slide":4,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/pk3ypcnu","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/4juxw769","slide":4,"text":"O nicho brasileiro já compra software especializado","textPreview":"O nicho brasileiro já compra software especializado","textChars":51,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/3ilwn25o","slide":4,"text":"250 mil","textPreview":"250 mil","textChars":7,"textLines":1,"bbox":[58,208,355,76]}
+{"kind":"textbox","id":"sh/2hcfuxo3","slide":4,"text":"profissionais ativos","textPreview":"profissionais ativos","textChars":20,"textLines":1,"bbox":[58,285,355,30]}
+{"kind":"textbox","id":"sh/9g7y1wny","slide":4,"text":"CAU/BR, panorama nacional de 2026","textPreview":"CAU/BR, panorama nacional de 2026","textChars":33,"textLines":1,"bbox":[58,319,355,45]}
+{"kind":"textbox","id":"sh/8fyx8rmd","slide":4,"text":"50 mil","textPreview":"50 mil","textChars":6,"textLines":1,"bbox":[446,208,355,76]}
+{"kind":"textbox","id":"sh/uxsve58n","slide":4,"text":"empresas ativas","textPreview":"empresas ativas","textChars":15,"textLines":1,"bbox":[446,285,355,30]}
+{"kind":"textbox","id":"sh/fy1wnq9s","slide":4,"text":"CAU/BR, panorama nacional de 2026","textPreview":"CAU/BR, panorama nacional de 2026","textChars":33,"textLines":1,"bbox":[446,319,355,45]}
+{"kind":"shape","id":"sh/gjaxgvqd","slide":4,"bbox":[57,397,750,0]}
+{"kind":"textbox","id":"sh/hkjep0ry","slide":4,"text":"7–9% a.a.","textPreview":"7–9% a.a.","textChars":9,"textLines":1,"bbox":[58,429,290,65]}
+{"kind":"textbox","id":"sh/6t8val8b","slide":4,"text":"faixa de crescimento indicada por estudos recentes para software de arquitetura e gestão de projetos de construção","textPreview":"faixa de crescimento indicada por estudos recentes para software de arquitetura e gestão de projetos de construção","textChars":114,"textLines":1,"bbox":[58,500,700,70]}
+{"kind":"shape","id":"sh/7uhwjq9w","slide":4,"bbox":[850,196,375,389]}
+{"kind":"textbox","id":"sh/svadcvqh","slide":4,"text":"PROVA DE DEMANDA","textPreview":"PROVA DE DEMANDA","textChars":16,"textLines":1,"bbox":[878,220,320,25]}
+{"kind":"textbox","id":"sh/twjel0r2","slide":4,"text":"Concorrentes já monetizam o mesmo trabalho","textPreview":"Concorrentes já monetizam o mesmo trabalho","textChars":42,"textLines":1,"bbox":[878,257,310,76]}
+{"kind":"shape","id":"sh/qpcfmp8f","slide":4,"bbox":[878,352,310,0]}
+{"kind":"textbox","id":"sh/rqlwva90","slide":4,"text":"Arquio","textPreview":"Arquio","textChars":6,"textLines":1,"bbox":[878,379,145,28]}
+{"kind":"textbox","id":"sh/nuds7mps","slide":4,"text":"R$49–149/mês\nmercado brasileiro","textPreview":"R$49–149/mês | mercado brasileiro","textChars":31,"textLines":2,"bbox":[1030,379,155,55]}
+{"kind":"shape","id":"sh/m94beho7","slide":4,"bbox":[878,449,310,0]}
+{"kind":"textbox","id":"sh/9wfu9c7i","slide":4,"text":"Monograph","textPreview":"Monograph","textChars":9,"textLines":1,"bbox":[878,477,145,28]}
+{"kind":"textbox","id":"sh/8vmtg76x","slide":4,"text":"16 mil profissionais\n2 mil firmas globais","textPreview":"16 mil profissionais | 2 mil firmas globais","textChars":41,"textLines":2,"bbox":[1010,477,175,55]}
+{"kind":"textbox","id":"sh/vyxcbmpo","slide":4,"text":"Conclusão: o mercado existe; a disputa será por aderência, onboarding e confiança.","textPreview":"Conclusão: o mercado existe; a disputa será por aderência, onboarding e confiança.","textChars":82,"textLines":1,"bbox":[850,609,375,40]}
+{"kind":"textbox","id":"sh/axobiho3","slide":4,"text":"Fontes: CAU/BR, Arquio, Monograph e estudos de mercado; links nas notas.","textPreview":"Fontes: CAU/BR, Arquio, Monograph e estudos de mercado; links nas notas.","textChars":72,"textLines":1,"bbox":[56,647,1070,20]}
+{"kind":"notes","id":"nt/e8cm5f","slide":4,"text":"[Sources]\n- https://caubr.gov.br/fiscalizacao/\n- https://caubr.gov.br/igeo-reune-dados-geograficos-sobre-arquitetos-empresas-e-fiscalizacao/\n- https://arquio.com.br/\n- https://monograph.com/\n- https://www.wiseguyreports.com/reports/project-management-software-for-architect-market\n- https://www.reportsanddata.com/report-detail/architecture-software-market\n- https://www.360iresearch.com/library/intelligence/construction-project-management-software\n[/Sources]\n\nA faixa de 7–9% a.a. resume estimativas de categorias adjacentes; não é uma previsão específica para o Canonê."}
+{"kind":"slide","id":"sl/4g8bj9","slide":5,"title":"CANONÊ","textShapes":37}
+{"kind":"textbox","id":"sh/kb2dwbm9","slide":5,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/jatwn6lo","slide":5,"text":"POSICIONAMENTO","textPreview":"POSICIONAMENTO","textChars":14,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/y90vu14j","slide":5,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/t0bet036","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/8z2d0v2l","slide":5,"text":"A vantagem precisa ser o fluxo brasileiro","textPreview":"A vantagem precisa ser o fluxo brasileiro","textChars":41,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"shape","id":"sh/7ytwrql0","slide":5,"bbox":[55,190,250,50]}
+{"kind":"textbox","id":"sh/6dkvyl4f","slide":5,"text":"Critério","textPreview":"Critério","textChars":8,"textLines":1,"bbox":[65,200,230,32]}
+{"kind":"shape","id":"sh/h4vex032","slide":5,"bbox":[305,190,225,50]}
+{"kind":"textbox","id":"sh/g3mx4v2h","slide":5,"text":"Canonê","textPreview":"Canonê","textChars":6,"textLines":1,"bbox":[315,200,205,32]}
+{"kind":"shape","id":"sh/69472tgn","slide":5,"bbox":[530,190,225,50]}
+{"kind":"textbox","id":"sh/7ad8byh8","slide":5,"text":"Arquio","textPreview":"Arquio","textChars":6,"textLines":1,"bbox":[540,200,205,32]}
+{"kind":"shape","id":"sh/8b6p43yt","slide":5,"bbox":[755,190,250,50]}
+{"kind":"textbox","id":"sh/tcfqdoze","slide":5,"text":"Monograph / BQE","textPreview":"Monograph / BQE","textChars":15,"textLines":1,"bbox":[765,200,230,32]}
+{"kind":"shape","id":"sh/udo76tgz","slide":5,"bbox":[1005,190,220,50]}
+{"kind":"textbox","id":"sh/vex8fyhk","slide":5,"text":"PM genérico","textPreview":"PM genérico","textChars":11,"textLines":1,"bbox":[1015,200,200,32]}
+{"kind":"shape","id":"sh/gf6p83y5","slide":5,"bbox":[55,240,250,58]}
+{"kind":"textbox","id":"sh/hgfqh8za","slide":5,"text":"Ajuste ao Brasil","textPreview":"Ajuste ao Brasil","textChars":16,"textLines":1,"bbox":[65,250,230,40]}
+{"kind":"shape","id":"sh/ahk7u9gv","slide":5,"bbox":[305,240,225,58]}
+{"kind":"textbox","id":"sh/bit83eh0","slide":5,"text":"alto","textPreview":"alto","textChars":4,"textLines":1,"bbox":[315,250,205,40]}
+{"kind":"shape","id":"sh/fapwf6tw","slide":5,"bbox":[530,240,225,58]}
+{"kind":"textbox","id":"sh/e9gvm1sb","slide":5,"text":"alto","textPreview":"alto","textChars":4,"textLines":1,"bbox":[540,250,205,40]}
+{"kind":"shape","id":"sh/1c7ehgbm","slide":5,"bbox":[755,240,250,58]}
+{"kind":"textbox","id":"sh/0bydoba1","slide":5,"text":"baixo","textPreview":"baixo","textChars":5,"textLines":1,"bbox":[765,250,230,40]}
+{"kind":"shape","id":"sh/r65wb6tk","slide":5,"bbox":[1005,240,220,58]}
+{"kind":"textbox","id":"sh/6lwvi1sz","slide":5,"text":"médio","textPreview":"médio","textChars":5,"textLines":1,"bbox":[1015,250,200,40]}
+{"kind":"shape","id":"sh/d87edwbq","slide":5,"bbox":[55,298,250,58]}
+{"kind":"textbox","id":"sh/s7edkba5","slide":5,"text":"Operação de projetos","textPreview":"Operação de projetos","textChars":20,"textLines":1,"bbox":[65,308,230,40]}
+{"kind":"shape","id":"sh/b29wnqto","slide":5,"bbox":[305,298,225,58]}
+{"kind":"textbox","id":"sh/ah0fulsj","slide":5,"text":"integrada","textPreview":"integrada","textChars":9,"textLines":1,"bbox":[315,308,205,40]}
+{"kind":"shape","id":"sh/8natonq1","slide":5,"bbox":[530,298,225,58]}
+{"kind":"textbox","id":"sh/9o3ahsr6","slide":5,"text":"integrada","textPreview":"integrada","textChars":9,"textLines":1,"bbox":[540,308,205,40]}
+{"kind":"shape","id":"sh/mlsbmd8v","slide":5,"bbox":[755,298,250,58]}
+{"kind":"textbox","id":"sh/7m1sfi9g","slide":5,"text":"muito profunda","textPreview":"muito profunda","textChars":14,"textLines":1,"bbox":[765,308,230,40]}
+{"kind":"shape","id":"sh/wruts7qx","slide":5,"bbox":[1005,298,220,58]}
+{"kind":"textbox","id":"sh/hc3alcri","slide":5,"text":"configurável","textPreview":"configurável","textChars":12,"textLines":1,"bbox":[1015,308,200,40]}
+{"kind":"shape","id":"sh/upcbqx8r","slide":5,"bbox":[55,356,250,68]}
+{"kind":"textbox","id":"sh/vqlsj29c","slide":5,"text":"Cliente no fluxo","textPreview":"Cliente no fluxo","textChars":16,"textLines":1,"bbox":[65,366,230,50]}
+{"kind":"shape","id":"sh/4futw7qt","slide":5,"bbox":[305,356,225,68]}
+{"kind":"textbox","id":"sh/5gnupcre","slide":5,"text":"portal + aprovações","textPreview":"portal + aprovações","textChars":19,"textLines":1,"bbox":[315,366,205,50]}
+{"kind":"shape","id":"sh/povu5cvu","slide":5,"bbox":[530,356,225,68]}
+{"kind":"textbox","id":"sh/4nmtw7u9","slide":5,"text":"clientes + chat","textPreview":"clientes + chat","textChars":15,"textLines":1,"bbox":[540,366,205,50]}
+{"kind":"shape","id":"sh/3mdc32do","slide":5,"bbox":[755,356,250,68]}
+{"kind":"textbox","id":"sh/2l4buxc3","slide":5,"text":"varia por produto","textPreview":"varia por produto","textChars":17,"textLines":1,"bbox":[765,366,230,50]}
+{"kind":"shape","id":"sh/hkva1svi","slide":5,"bbox":[1005,356,220,68]}
+{"kind":"textbox","id":"sh/gzmtsnux","slide":5,"text":"plugins / links","textPreview":"plugins / links","textChars":15,"textLines":1,"bbox":[1015,366,200,50]}
+{"kind":"shape","id":"sh/fytszids","slide":5,"bbox":[55,424,250,58]}
+{"kind":"textbox","id":"sh/uxkbqdc7","slide":5,"text":"Financeiro e margem","textPreview":"Financeiro e margem","textChars":19,"textLines":1,"bbox":[65,434,230,40]}
+{"kind":"shape","id":"sh/lgfudwv2","slide":5,"bbox":[305,424,225,58]}
+{"kind":"textbox","id":"sh/0f6t4ruh","slide":5,"text":"nativo","textPreview":"nativo","textChars":6,"textLines":1,"bbox":[315,434,205,40]}
+{"kind":"shape","id":"sh/ypgzipon","slide":5,"bbox":[530,424,225,58]}
+{"kind":"textbox","id":"sh/jqp0bup8","slide":5,"text":"nativo","textPreview":"nativo","textChars":6,"textLines":1,"bbox":[540,434,205,40]}
+{"kind":"shape","id":"sh/kryhkz6t","slide":5,"bbox":[755,424,250,58]}
+{"kind":"textbox","id":"sh/ls7id47e","slide":5,"text":"robusto","textPreview":"robusto","textChars":7,"textLines":1,"bbox":[765,434,230,40]}
+{"kind":"shape","id":"sh/alwze5or","slide":5,"bbox":[1005,424,220,58]}
+{"kind":"textbox","id":"sh/bmp07apw","slide":5,"text":"limitado","textPreview":"limitado","textChars":8,"textLines":1,"bbox":[1015,434,200,40]}
+{"kind":"shape","id":"sh/wnyhgf6h","slide":5,"bbox":[55,482,250,58]}
+{"kind":"textbox","id":"sh/xo7i9k72","slide":5,"text":"Entrada","textPreview":"Entrada","textChars":7,"textLines":1,"bbox":[65,492,230,40]}
+{"kind":"shape","id":"sh/uh0zq9ov","slide":5,"bbox":[305,482,225,58]}
+{"kind":"textbox","id":"sh/vi90jepg","slide":5,"text":"Free","textPreview":"Free","textChars":4,"textLines":1,"bbox":[315,492,205,40]}
+{"kind":"shape","id":"sh/r21wb65s","slide":5,"bbox":[530,482,225,58]}
+{"kind":"textbox","id":"sh/q1sfi147","slide":5,"text":"R$49/mês","textPreview":"R$49/mês","textChars":8,"textLines":1,"bbox":[540,492,205,40]}
+{"kind":"shape","id":"sh/d43edgny","slide":5,"bbox":[755,482,250,58]}
+{"kind":"textbox","id":"sh/c3uxkbmd","slide":5,"text":"demo / cotação","textPreview":"demo / cotação","textChars":14,"textLines":1,"bbox":[765,492,230,40]}
+{"kind":"shape","id":"sh/zqlwf65o","slide":5,"bbox":[1005,482,220,58]}
+{"kind":"textbox","id":"sh/epcfml4j","slide":5,"text":"varia","textPreview":"varia","textChars":5,"textLines":1,"bbox":[1015,492,200,40]}
+{"kind":"shape","id":"sh/1s3ehgnu","slide":5,"bbox":[55,572,1170,66]}
+{"kind":"textbox","id":"sh/0ruxobm9","slide":5,"text":"POSICIONAMENTO RECOMENDADO","textPreview":"POSICIONAMENTO RECOMENDADO","textChars":26,"textLines":1,"bbox":[75,589,270,20]}
+{"kind":"textbox","id":"sh/nu5wjq50","slide":5,"text":"Clareza operacional para estúdios brasileiros de 1–10 pessoas, com o cliente dentro do fluxo.","textPreview":"Clareza operacional para estúdios brasileiros de 1–10 pessoas, com o cliente dentro do fluxo.","textChars":93,"textLines":1,"bbox":[365,584,830,35]}
+{"kind":"textbox","id":"sh/mtcfql4f","slide":5,"text":"Comparação baseada em páginas públicas; validar em demos antes de usar em material comercial.","textPreview":"Comparação baseada em páginas públicas; validar em demos antes de usar em material comercial.","textChars":93,"textLines":1,"bbox":[56,647,1070,20]}
+{"kind":"notes","id":"nt/4g8bj9","slide":5,"text":"[Sources]\n- https://arquio.com.br/\n- https://monograph.com/\n- https://info.bqe.com/core-architects\n- https://www.archiofficeonline.com/archiofficehelp/Welcome.htm\n- Recursos do Canonê: D:\\Projetcs\\arqui-saas\\app\\components e D:\\Projetcs\\arqui-saas\\prisma\\schema.prisma\n[/Sources]\n\nA matriz é uma leitura de posicionamento, não uma auditoria completa de funcionalidades dos concorrentes."}
+{"kind":"slide","id":"sl/2ehqx4","slide":6,"title":"CANONÊ","textShapes":25}
+{"kind":"textbox","id":"sh/kvup4r6t","slide":6,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/julob6p8","slide":6,"text":"MODELO DE NEGÓCIO","textPreview":"MODELO DE NEGÓCIO","textChars":17,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/ytc721on","slide":6,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/xs369w7i","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/wrup0r6x","slide":6,"text":"Freemium abre a porta; valor comprovado expande","textPreview":"Freemium abre a porta; valor comprovado expande","textChars":47,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"shape","id":"sh/bq1o7mpc","slide":6,"bbox":[55,195,260,318]}
+{"kind":"shape","id":"sh/aps7yhor","slide":6,"bbox":[55,195,260,8]}
+{"kind":"textbox","id":"sh/honqlg7m","slide":6,"text":"FREE","textPreview":"FREE","textChars":4,"textLines":1,"bbox":[75,226,220,25]}
+{"kind":"textbox","id":"sh/gnepcb61","slide":6,"text":"R$0","textPreview":"R$0","textChars":3,"textLines":1,"bbox":[75,272,220,70]}
+{"kind":"textbox","id":"sh/6h4fe947","slide":6,"text":"/ mês","textPreview":"/ mês","textChars":5,"textLines":1,"bbox":[77,337,100,20]}
+{"kind":"shape","id":"sh/7idgne5s","slide":6,"bbox":[75,377,220,0]}
+{"kind":"textbox","id":"sh/sjmxgzmd","slide":6,"text":"2 projetos\n1 usuário\nbriefing e etapas","textPreview":"2 projetos | 1 usuário | briefing e etapas","textChars":38,"textLines":3,"bbox":[75,397,220,93]}
+{"kind":"shape","id":"sh/tkfyp43y","slide":6,"bbox":[349,195,260,318]}
+{"kind":"shape","id":"sh/it4fap4b","slide":6,"bbox":[349,195,260,8]}
+{"kind":"textbox","id":"sh/judgju5w","slide":6,"text":"PRO","textPreview":"PRO","textChars":3,"textLines":1,"bbox":[369,226,220,25]}
+{"kind":"textbox","id":"sh/kvmxczmh","slide":6,"text":"R$97","textPreview":"R$97","textChars":4,"textLines":1,"bbox":[369,272,220,70]}
+{"kind":"textbox","id":"sh/5wvyl4nm","slide":6,"text":"/ mês","textPreview":"/ mês","textChars":5,"textLines":1,"bbox":[371,337,100,20]}
+{"kind":"shape","id":"sh/2pozmt4f","slide":6,"bbox":[369,377,220,0]}
+{"kind":"textbox","id":"sh/3qxgvyl0","slide":6,"text":"projetos ilimitados\n5 usuários\nportal, horas e cotações","textPreview":"projetos ilimitados | 5 usuários | portal, horas e cotações","textChars":55,"textLines":3,"bbox":[369,397,220,93]}
+{"kind":"shape","id":"sh/zip4rmh0","slide":6,"bbox":[643,195,260,318]}
+{"kind":"shape","id":"sh/ehg3yhgv","slide":6,"bbox":[643,195,260,8]}
+{"kind":"textbox","id":"sh/1k7mtwz6","slide":6,"text":"PRO IA","textPreview":"PRO IA","textChars":6,"textLines":1,"bbox":[663,226,220,25]}
+{"kind":"textbox","id":"sh/0jyl0ryl","slide":6,"text":"R$106","textPreview":"R$106","textChars":5,"textLines":1,"bbox":[663,272,220,70]}
+{"kind":"textbox","id":"sh/nmp4v6hc","slide":6,"text":"/ mês","textPreview":"/ mês","textChars":5,"textLines":1,"bbox":[665,337,100,20]}
+{"kind":"shape","id":"sh/mlg321gr","slide":6,"bbox":[663,377,220,0]}
+{"kind":"textbox","id":"sh/9ormxwfi","slide":6,"text":"tudo do Pro\nassistente contextual\nplanejamento e orçamento IA","textPreview":"tudo do Pro | assistente contextual | planejamento e orçamento IA","textChars":61,"textLines":3,"bbox":[663,397,220,93]}
+{"kind":"shape","id":"sh/oni54byx","slide":6,"bbox":[937,195,260,318]}
+{"kind":"shape","id":"sh/bq94z6x8","slide":6,"bbox":[937,195,260,8]}
+{"kind":"textbox","id":"sh/ap0n61gn","slide":6,"text":"ENTERPRISE","textPreview":"ENTERPRISE","textChars":10,"textLines":1,"bbox":[957,226,220,25]}
+{"kind":"textbox","id":"sh/8f2lwbe1","slide":6,"text":"R$137","textPreview":"R$137","textChars":5,"textLines":1,"bbox":[957,272,220,70]}
+{"kind":"textbox","id":"sh/tgbmpgvm","slide":6,"text":"/ mês","textPreview":"/ mês","textChars":5,"textLines":1,"bbox":[959,337,100,20]}
+{"kind":"shape","id":"sh/6t03u1wv","slide":6,"bbox":[957,377,220,0]}
+{"kind":"textbox","id":"sh/7etkn6dg","slide":6,"text":"usuários ilimitados\nonboarding dedicado\nSLA","textPreview":"usuários ilimitados | onboarding dedicado | SLA","textChars":43,"textLines":3,"bbox":[957,397,220,93]}
+{"kind":"textbox","id":"sh/krilsbe5","slide":6,"text":"ARPA MODELO","textPreview":"ARPA MODELO","textChars":11,"textLines":1,"bbox":[57,545,160,20]}
+{"kind":"textbox","id":"sh/lsr2lgva","slide":6,"text":"R$103,70","textPreview":"R$103,70","textChars":8,"textLines":1,"bbox":[57,573,210,45]}
+{"kind":"textbox","id":"sh/yp03q1wz","slide":6,"text":"mix: 60% Pro · 30% Pro IA · 10% Enterprise","textPreview":"mix: 60% Pro · 30% Pro IA · 10% Enterprise","textChars":42,"textLines":1,"bbox":[245,581,360,25]}
+{"kind":"shape","id":"sh/jq9kj6dk","slide":6,"bbox":[700,541,525,83]}
+{"kind":"textbox","id":"sh/wniloret","slide":6,"text":"Ponto de atenção","textPreview":"Ponto de atenção","textChars":16,"textLines":1,"bbox":[720,557,150,20]}
+{"kind":"textbox","id":"sh/xor2hwve","slide":6,"text":"O Pro IA custa só R$9 a mais: validar custo de inferência e suporte antes de escalar.","textPreview":"O Pro IA custa só R$9 a mais: validar custo de inferência e suporte antes de escalar.","textChars":85,"textLines":1,"bbox":[720,584,480,30]}
+{"kind":"notes","id":"nt/2ehqx4","slide":6,"text":"[Sources]\n- Planos, preços e limites: D:\\Projetcs\\arqui-saas\\app\\lib\\plans.ts\n- Interface pública de planos: D:\\Projetcs\\arqui-saas\\app\\components\\architecture\\SpecificationConsole.tsx\n[/Sources]\n\nARPA é uma hipótese de mix comercial usada apenas no modelo de cenários."}
+{"kind":"slide","id":"sl/47nncj","slide":7,"title":"CANONÊ","textShapes":25}
+{"kind":"textbox","id":"sh/65sryh8z","slide":7,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/t8jqtw7q","slide":7,"text":"GATEWAYS","textPreview":"GATEWAYS","textChars":8,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/s7a90rq5","slide":7,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/j2h8nmpo","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/i187uh83","slide":7,"text":"O gateway transforma compra em receita recorrente","textPreview":"O gateway transforma compra em receita recorrente","textChars":49,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/54zqpw7e","slide":7,"text":"Ele protege dados, solicita autorização e devolve o resultado para o produto.","textPreview":"Ele protege dados, solicita autorização e devolve o resultado para o produto.","textChars":77,"textLines":1,"bbox":[56,143,1120,34]}
+{"kind":"shape","id":"sh/43q9wrqt","slide":7,"bbox":[60,225,235,112]}
+{"kind":"textbox","id":"sh/veh8j2pc","slide":7,"text":"Cliente","textPreview":"Cliente","textChars":7,"textLines":1,"bbox":[78,247,200,30]}
+{"kind":"textbox","id":"sh/ud87qx8r","slide":7,"text":"escolhe o plano","textPreview":"escolhe o plano","textChars":15,"textLines":1,"bbox":[78,286,200,27]}
+{"kind":"shape","id":"sh/k3ydcjeh","slide":7,"bbox":[360,225,235,112]}
+{"kind":"textbox","id":"sh/l4rulof2","slide":7,"text":"Checkout","textPreview":"Checkout","textChars":8,"textLines":1,"bbox":[378,247,200,30]}
+{"kind":"textbox","id":"sh/y1gvatwr","slide":7,"text":"captura dados","textPreview":"captura dados","textChars":13,"textLines":1,"bbox":[378,286,200,27]}
+{"kind":"shape","id":"sh/z2pcjexw","slide":7,"bbox":[660,225,235,112]}
+{"kind":"textbox","id":"sh/czyd8jel","slide":7,"text":"Gateway / PSP","textPreview":"Gateway / PSP","textChars":13,"textLines":1,"bbox":[678,247,200,30]}
+{"kind":"textbox","id":"sh/x07uhof6","slide":7,"text":"criptografa e roteia","textPreview":"criptografa e roteia","textChars":20,"textLines":1,"bbox":[678,286,200,27]}
+{"kind":"shape","id":"sh/adgv69wf","slide":7,"bbox":[960,225,235,112]}
+{"kind":"textbox","id":"sh/bypcfex0","slide":7,"text":"Bandeira + banco","textPreview":"Bandeira + banco","textChars":16,"textLines":1,"bbox":[978,247,200,30]}
+{"kind":"textbox","id":"sh/wv2dk3ep","slide":7,"text":"aprova ou recusa","textPreview":"aprova ou recusa","textChars":16,"textLines":1,"bbox":[978,286,200,27]}
+{"kind":"shape","id":"sh/hwbet8fa","slide":7,"bbox":[295,281,65,0]}
+{"kind":"shape","id":"sh/5s7ud87e","slide":7,"bbox":[595,281,65,0]}
+{"kind":"shape","id":"sh/4ryd436t","slide":7,"bbox":[895,281,65,0]}
+{"kind":"shape","id":"sh/3qpcbyp8","slide":7,"bbox":[355,448,260,100]}
+{"kind":"shape","id":"sh/ipwv2to3","slide":7,"bbox":[685,448,260,100]}
+{"kind":"textbox","id":"sh/honu987i","slide":7,"text":"Canonê","textPreview":"Canonê","textChars":6,"textLines":1,"bbox":[375,467,220,28]}
+{"kind":"textbox","id":"sh/gned036x","slide":7,"text":"recebe o webhook","textPreview":"recebe o webhook","textChars":16,"textLines":1,"bbox":[375,506,220,24]}
+{"kind":"textbox","id":"sh/vm5c7ypc","slide":7,"text":"Plano liberado","textPreview":"Plano liberado","textChars":14,"textLines":1,"bbox":[705,467,220,28]}
+{"kind":"textbox","id":"sh/ulwbytor","slide":7,"text":"fatura, acesso e portal","textPreview":"fatura, acesso e portal","textChars":23,"textLines":1,"bbox":[705,506,220,24]}
+{"kind":"shape","id":"sh/tknu5o76","slide":7,"bbox":[485,337,292.5,111]}
+{"kind":"shape","id":"sh/8jetwj6l","slide":7,"bbox":[615,498,70,0]}
+{"kind":"textbox","id":"sh/ypsr6p4j","slide":7,"text":"SEGURANÇA","textPreview":"SEGURANÇA","textChars":9,"textLines":1,"bbox":[60,594,180,22]}
+{"kind":"textbox","id":"sh/jq1sfu54","slide":7,"text":"tokenização + fraude","textPreview":"tokenização + fraude","textChars":20,"textLines":1,"bbox":[60,620,250,24]}
+{"kind":"textbox","id":"sh/kru98zmp","slide":7,"text":"AUTORIZAÇÃO","textPreview":"AUTORIZAÇÃO","textChars":11,"textLines":1,"bbox":[390,594,180,22]}
+{"kind":"textbox","id":"sh/ls3ah4na","slide":7,"text":"aprovação em segundos","textPreview":"aprovação em segundos","textChars":21,"textLines":1,"bbox":[390,620,250,24]}
+{"kind":"textbox","id":"sh/a1sr254n","slide":7,"text":"RECONCILIAÇÃO","textPreview":"RECONCILIAÇÃO","textChars":13,"textLines":1,"bbox":[720,594,180,22]}
+{"kind":"textbox","id":"sh/b21sba58","slide":7,"text":"status + liquidação","textPreview":"status + liquidação","textChars":19,"textLines":1,"bbox":[720,620,250,24]}
+{"kind":"textbox","id":"sh/w3a94fmd","slide":7,"text":"RECORRÊNCIA","textPreview":"RECORRÊNCIA","textChars":11,"textLines":1,"bbox":[1040,594,180,22]}
+{"kind":"textbox","id":"sh/xojadkny","slide":7,"text":"renovação + dunning","textPreview":"renovação + dunning","textChars":19,"textLines":1,"bbox":[1040,620,185,24]}
+{"kind":"notes","id":"nt/47nncj","slide":7,"text":"[Sources]\n- https://stripe.com/br/resources/more/payment-gateways-101\n- https://stripe.com/br/resources/more/online-payment-processing-101\n[/Sources]"}
+{"kind":"slide","id":"sl/vmjhhk","slide":8,"title":"CANONÊ","textShapes":32}
+{"kind":"textbox","id":"sh/oj6xcvu5","slide":8,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/3ixgjatk","slide":8,"text":"STRIPE","textPreview":"STRIPE","textChars":6,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/2hofa5cz","slide":8,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/1gfyh0bu","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/gf6x8vu9","slide":8,"text":"Stripe é a escolha certa para lançar — com custo monitorado","textPreview":"Stripe é a escolha certa para lançar — com custo monitorado","textChars":59,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/fexgfqto","slide":8,"text":"Por que manter","textPreview":"Por que manter","textChars":14,"textLines":1,"bbox":[58,193,370,40]}
+{"kind":"shape","id":"sh/edof6lc3","slide":8,"bbox":[60,260,7,7]}
+{"kind":"textbox","id":"sh/tsvedgbi","slide":8,"text":"Integração já presente","textPreview":"Integração já presente","textChars":22,"textLines":1,"bbox":[80,252,390,27]}
+{"kind":"textbox","id":"sh/srmxkbux","slide":8,"text":"Checkout, Billing, portal do cliente, webhooks, sincronização e cancelamento.","textPreview":"Checkout, Billing, portal do cliente, webhooks, sincronização e cancelamento.","textChars":77,"textLines":1,"bbox":[80,284,390,48]}
+{"kind":"shape","id":"sh/edoje1o3","slide":8,"bbox":[60,354,7,7]}
+{"kind":"textbox","id":"sh/fexkn658","slide":8,"text":"Menos superfície de risco","textPreview":"Menos superfície de risco","textChars":25,"textLines":1,"bbox":[80,346,390,27]}
+{"kind":"textbox","id":"sh/gf61gb6t","slide":8,"text":"Checkout hospedado e tokenização evitam dados sensíveis no servidor do Canonê.","textPreview":"Checkout hospedado e tokenização evitam dados sensíveis no servidor do Canonê.","textChars":78,"textLines":1,"bbox":[80,378,390,48]}
+{"kind":"shape","id":"sh/1gz2pgne","slide":8,"bbox":[60,448,7,7]}
+{"kind":"textbox","id":"sh/6poja1or","slide":8,"text":"Operação recorrente","textPreview":"Operação recorrente","textChars":19,"textLines":1,"bbox":[80,440,390,27]}
+{"kind":"textbox","id":"sh/7qxkjm5c","slide":8,"text":"Assinaturas, tentativas automáticas, portal e reconciliação no mesmo provedor.","textPreview":"Assinaturas, tentativas automáticas, portal e reconciliação no mesmo provedor.","textChars":78,"textLines":1,"bbox":[80,472,390,48]}
+{"kind":"shape","id":"sh/sb61cr6x","slide":8,"bbox":[520,190,705,360]}
+{"kind":"textbox","id":"sh/tcf2lwni","slide":8,"text":"TARIFAS PADRÃO — BRASIL","textPreview":"TARIFAS PADRÃO — BRASIL","textChars":23,"textLines":1,"bbox":[548,211,640,24]}
+{"kind":"textbox","id":"sh/il4j6hov","slide":8,"text":"Cartão nacional","textPreview":"Cartão nacional","textChars":15,"textLines":1,"bbox":[548,252,220,25]}
+{"kind":"textbox","id":"sh/jmdkfm5g","slide":8,"text":"3,99% + R$0,39","textPreview":"3,99% + R$0,39","textChars":14,"textLines":1,"bbox":[975,247,215,31]}
+{"kind":"textbox","id":"sh/nqtgnil8","slide":8,"text":"Stripe Billing","textPreview":"Stripe Billing","textChars":14,"textLines":1,"bbox":[548,293,220,25]}
+{"kind":"textbox","id":"sh/mp0zed4n","slide":8,"text":"+ 0,7% do volume","textPreview":"+ 0,7% do volume","textChars":16,"textLines":1,"bbox":[960,288,230,31]}
+{"kind":"shape","id":"sh/9sbyps3y","slide":8,"bbox":[548,331,642,0]}
+{"kind":"textbox","id":"sh/8r2hgnmd","slide":8,"text":"Plano","textPreview":"Plano","textChars":5,"textLines":1,"bbox":[548,348,200,22]}
+{"kind":"textbox","id":"sh/vutgr2l4","slide":8,"text":"Preço","textPreview":"Preço","textChars":5,"textLines":1,"bbox":[825,348,150,22]}
+{"kind":"textbox","id":"sh/atkzix4j","slide":8,"text":"Líquido aprox.","textPreview":"Líquido aprox.","textChars":14,"textLines":1,"bbox":[1010,348,180,22]}
+{"kind":"textbox","id":"sh/xwbits3a","slide":8,"text":"Pro","textPreview":"Pro","textChars":3,"textLines":1,"bbox":[548,385,200,25]}
+{"kind":"textbox","id":"sh/wv2hknmp","slide":8,"text":"R$97","textPreview":"R$97","textChars":4,"textLines":1,"bbox":[825,385,150,25]}
+{"kind":"textbox","id":"sh/by9gfyl0","slide":8,"text":"R$92,06","textPreview":"R$92,06","textChars":7,"textLines":1,"bbox":[1010,385,180,25]}
+{"kind":"textbox","id":"sh/qxgz6t4f","slide":8,"text":"Pro IA","textPreview":"Pro IA","textChars":6,"textLines":1,"bbox":[548,430,200,25]}
+{"kind":"textbox","id":"sh/gru50vy1","slide":8,"text":"R$106","textPreview":"R$106","textChars":5,"textLines":1,"bbox":[825,430,150,25]}
+{"kind":"textbox","id":"sh/hs3mt0fm","slide":8,"text":"R$100,64","textPreview":"R$100,64","textChars":8,"textLines":1,"bbox":[1010,430,180,25]}
+{"kind":"textbox","id":"sh/upcny5gv","slide":8,"text":"Enterprise","textPreview":"Enterprise","textChars":10,"textLines":1,"bbox":[548,475,200,25]}
+{"kind":"textbox","id":"sh/fql4raxg","slide":8,"text":"R$137","textPreview":"R$137","textChars":5,"textLines":1,"bbox":[825,475,150,25]}
+{"kind":"textbox","id":"sh/snu5wvyp","slide":8,"text":"R$130,18","textPreview":"R$130,18","textChars":8,"textLines":1,"bbox":[1010,475,180,25]}
+{"kind":"textbox","id":"sh/to3mp0fa","slide":8,"text":"Antes de impostos, chargebacks, infraestrutura e IA","textPreview":"Antes de impostos, chargebacks, infraestrutura e IA","textChars":51,"textLines":1,"bbox":[548,523,640,18]}
+{"kind":"shape","id":"sh/6lsnulgz","slide":8,"bbox":[58,580,1167,62]}
+{"kind":"textbox","id":"sh/7ml4nqx4","slide":8,"text":"CHECKLIST DE GO-LIVE","textPreview":"CHECKLIST DE GO-LIVE","textChars":20,"textLines":1,"bbox":[78,600,220,22]}
+{"kind":"textbox","id":"sh/cje58fy9","slide":8,"text":"webhooks em produção  •  recuperação de falhas  •  termos/LGPD  •  conciliação  •  alternativa Pix se houver demanda","textPreview":"webhooks em produção  •  recuperação de falhas  •  termos/LGPD  •  conciliação  •  alternativa Pix se houver demanda","textChars":116,"textLines":1,"bbox":[320,596,875,30]}
+{"kind":"textbox","id":"sh/dkn61kfu","slide":8,"text":"Tarifas consultadas em agosto de 2026; reconfirmar antes do lançamento.","textPreview":"Tarifas consultadas em agosto de 2026; reconfirmar antes do lançamento.","textChars":71,"textLines":1,"bbox":[56,647,1070,20]}
+{"kind":"notes","id":"nt/vmjhhk","slide":8,"text":"[Sources]\n- https://stripe.com/br/pricing\n- https://stripe.com/br/billing/pricing\n- https://docs.stripe.com/billing?locale=pt-BR\n- Integração local: D:\\Projetcs\\arqui-saas\\app\\lib\\stripe.ts e D:\\Projetcs\\arqui-saas\\app\\api\\billing\n- Alternativa recorrente via Pix: https://docs.asaas.com/docs/pix-automatico\n- Alternativa de checkout: https://www.mercadopago.com.br/developers/pt/docs/getting-started\n[/Sources]\n\nCálculo líquido aproximado = preço menos 3,99% + R$0,39 e menos 0,7% do Billing."}
+{"kind":"slide","id":"sl/6jhv54","slide":9,"title":"CANONÊ","textShapes":21}
+{"kind":"textbox","id":"sh/ruhcvut0","slide":9,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/svqd4za5","slide":9,"text":"PLANO DE LANÇAMENTO","textPreview":"PLANO DE LANÇAMENTO","textChars":19,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/dwzux4bq","slide":9,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/ipovyps3","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/3qxcruto","slide":9,"text":"Lançar pequeno para aprender rápido","textPreview":"Lançar pequeno para aprender rápido","textChars":35,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/4r6d0za9","slide":9,"text":"Três fases, cada uma com um critério de saída mensurável.","textPreview":"Três fases, cada uma com um critério de saída mensurável.","textChars":57,"textLines":1,"bbox":[56,143,1120,34]}
+{"kind":"shape","id":"sh/5sfut4bu","slide":9,"bbox":[55,194,370,360]}
+{"kind":"shape","id":"sh/ul4bu5s7","slide":9,"bbox":[55,194,370,8]}
+{"kind":"textbox","id":"sh/vmxcnats","slide":9,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[79,224,60,25]}
+{"kind":"textbox","id":"sh/z6d4zy5o","slide":9,"text":"Semanas 1–2","textPreview":"Semanas 1–2","textChars":11,"textLines":1,"bbox":[245,224,155,25]}
+{"kind":"textbox","id":"sh/e5436to3","slide":9,"text":"Beta acompanhado","textPreview":"Beta acompanhado","textChars":16,"textLines":1,"bbox":[79,270,320,44]}
+{"kind":"shape","id":"sh/18vm18nu","slide":9,"bbox":[79,330,320,0]}
+{"kind":"textbox","id":"sh/07ml8369","slide":9,"text":"10 entrevistas\n5 estúdios parceiros\neventos do funil instrumentados","textPreview":"10 entrevistas | 5 estúdios parceiros | eventos do funil instrumentados","textChars":67,"textLines":3,"bbox":[79,354,320,112]}
+{"kind":"shape","id":"sh/nad43i5k","slide":9,"bbox":[79,480,320,51]}
+{"kind":"textbox","id":"sh/m943adoz","slide":9,"text":"Saída: 5 fluxos reais concluídos","textPreview":"Saída: 5 fluxos reais concluídos","textChars":32,"textLines":1,"bbox":[92,494,294,26]}
+{"kind":"shape","id":"sh/9cfm58nq","slide":9,"bbox":[458,194,370,360]}
+{"kind":"shape","id":"sh/ob6lc3m5","slide":9,"bbox":[458,194,370,8]}
+{"kind":"textbox","id":"sh/3et4re5g","slide":9,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[482,224,60,25]}
+{"kind":"textbox","id":"sh/2dk3y9ov","slide":9,"text":"Semanas 3–6","textPreview":"Semanas 3–6","textChars":11,"textLines":1,"bbox":[648,224,155,25]}
+{"kind":"textbox","id":"sh/69876hoj","slide":9,"text":"Soft launch","textPreview":"Soft launch","textChars":11,"textLines":1,"bbox":[482,270,320,44]}
+{"kind":"shape","id":"sh/7uhofmp4","slide":9,"bbox":[482,330,320,0]}
+{"kind":"textbox","id":"sh/svap8r6p","slide":9,"text":"landing pública\nprimeiros depoimentos\nMeta + Google controlados","textPreview":"landing pública | primeiros depoimentos | Meta + Google controlados","textChars":63,"textLines":3,"bbox":[482,354,320,112]}
+{"kind":"shape","id":"sh/twj6hw7a","slide":9,"bbox":[482,480,320,51]}
+{"kind":"textbox","id":"sh/y5872h87","slide":9,"text":"Saída: ativação ≥50%","textPreview":"Saída: ativação ≥50%","textChars":20,"textLines":1,"bbox":[495,494,294,26]}
+{"kind":"shape","id":"sh/j6hob2ps","slide":9,"bbox":[861,194,370,360]}
+{"kind":"shape","id":"sh/k7qp47qd","slide":9,"bbox":[861,194,370,8]}
+{"kind":"textbox","id":"sh/58z6dc7y","slide":9,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[885,224,60,25]}
+{"kind":"textbox","id":"sh/a1o7yx8b","slide":9,"text":"Semanas 7–12","textPreview":"Semanas 7–12","textChars":12,"textLines":1,"bbox":[1051,224,155,25]}
+{"kind":"textbox","id":"sh/b2xo72pw","slide":9,"text":"Loop de crescimento","textPreview":"Loop de crescimento","textChars":19,"textLines":1,"bbox":[885,270,320,44]}
+{"kind":"shape","id":"sh/dwnad0re","slide":9,"bbox":[885,330,320,0]}
+{"kind":"textbox","id":"sh/cve94vqt","slide":9,"text":"otimizar onboarding\nreferral + conteúdo\nescalar apenas vencedores","textPreview":"otimizar onboarding | referral + conteúdo | escalar apenas vencedores","textChars":65,"textLines":3,"bbox":[885,354,320,112]}
+{"kind":"shape","id":"sh/ru5sbq98","slide":9,"bbox":[885,480,320,51]}
+{"kind":"textbox","id":"sh/qtcr2l8n","slide":9,"text":"Saída: 6 pagantes no trimestre","textPreview":"Saída: 6 pagantes no trimestre","textChars":30,"textLines":1,"bbox":[898,494,294,26]}
+{"kind":"shape","id":"sh/ps3a90ri","slide":9,"bbox":[55,596,1170,0]}
+{"kind":"shape","id":"sh/4ru90vqx","slide":9,"bbox":[50,591,10,10]}
+{"kind":"shape","id":"sh/3qls7q9c","slide":9,"bbox":[453,591,10,10]}
+{"kind":"shape","id":"sh/2pcrylsr","slide":9,"bbox":[856,591,10,10]}
+{"kind":"shape","id":"sh/ho3a5gr6","slide":9,"bbox":[1220,591,10,10]}
+{"kind":"textbox","id":"sh/gnu9wbal","slide":9,"text":"Princípio: o orçamento compra aprendizado; o produto ganha escala só depois de retenção.","textPreview":"Princípio: o orçamento compra aprendizado; o produto ganha escala só depois de retenção.","textChars":88,"textLines":1,"bbox":[55,618,1170,30]}
+{"kind":"notes","id":"nt/6jhv54","slide":9,"text":"[Sources]\n- Modelo operacional interno elaborado para o lançamento do Canonê.\n[/Sources]\n\nMetas são propostas de governança e devem ser revisadas semanalmente pelos sócios."}
+{"kind":"slide","id":"sl/3jd0cc","slide":10,"title":"CANONÊ","textShapes":22}
+{"kind":"textbox","id":"sh/f6dcjydw","slide":10,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/g76dc3uh","slide":10,"text":"FUNIL DE CONVERSÃO","textPreview":"FUNIL DE CONVERSÃO","textChars":18,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/h8ful8v2","slide":10,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/6h4v6tcf","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/7idcfydk","slide":10,"text":"O funil mede aprendizagem antes de medir escala","textPreview":"O funil mede aprendizagem antes de medir escala","textChars":47,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/sjmd8ju5","slide":10,"text":"Meta acumulada para o primeiro trimestre — paid + orgânico + indicação.","textPreview":"Meta acumulada para o primeiro trimestre — paid + orgânico + indicação.","textChars":71,"textLines":1,"bbox":[56,143,1120,34]}
+{"kind":"shape","id":"sh/tkvuhovq","slide":10,"bbox":[140,196,1000,62]}
+{"kind":"textbox","id":"sh/qdovidcj","slide":10,"text":"600","textPreview":"600","textChars":3,"textLines":1,"bbox":[160,206,105,38]}
+{"kind":"textbox","id":"sh/rehcrid4","slide":10,"text":"VISITAS QUALIFICADAS","textPreview":"VISITAS QUALIFICADAS","textChars":20,"textLines":1,"bbox":[275,211,325,28]}
+{"kind":"textbox","id":"sh/nydovm58","slide":10,"text":"tráfego pago, conteúdo e outbound","textPreview":"tráfego pago, conteúdo e outbound","textChars":33,"textLines":1,"bbox":[760,211,350,28]}
+{"kind":"shape","id":"sh/mx4n2h43","slide":10,"bbox":[210,278,860,62]}
+{"kind":"textbox","id":"sh/9kf6xcne","slide":10,"text":"60","textPreview":"60","textChars":2,"textLines":1,"bbox":[230,288,105,38]}
+{"kind":"textbox","id":"sh/oz6547mt","slide":10,"text":"CADASTROS","textPreview":"CADASTROS","textChars":9,"textLines":1,"bbox":[345,293,325,28]}
+{"kind":"textbox","id":"sh/bmxozm5k","slide":10,"text":"10% das visitas","textPreview":"10% das visitas","textChars":15,"textLines":1,"bbox":[690,293,350,28]}
+{"kind":"shape","id":"sh/alon6h4z","slide":10,"bbox":[280,360,720,62]}
+{"kind":"textbox","id":"sh/xof61wnq","slide":10,"text":"30","textPreview":"30","textChars":2,"textLines":1,"bbox":[300,370,105,38]}
+{"kind":"textbox","id":"sh/wn658rm5","slide":10,"text":"ATIVAÇÕES","textPreview":"ATIVAÇÕES","textChars":9,"textLines":1,"bbox":[415,375,325,28]}
+{"kind":"textbox","id":"sh/jqxo365g","slide":10,"text":"50% criam projeto + 1 fluxo real","textPreview":"50% criam projeto + 1 fluxo real","textChars":32,"textLines":1,"bbox":[620,375,350,28]}
+{"kind":"shape","id":"sh/ypona14v","slide":10,"bbox":[350,442,580,62]}
+{"kind":"textbox","id":"sh/ulsr25o3","slide":10,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[370,452,105,38]}
+{"kind":"textbox","id":"sh/vm18vqpo","slide":10,"text":"PAGANTES","textPreview":"PAGANTES","textChars":8,"textLines":1,"bbox":[485,457,325,28]}
+{"kind":"textbox","id":"sh/gna94v69","slide":10,"text":"20% das ativações","textPreview":"20% das ativações","textChars":17,"textLines":1,"bbox":[550,457,350,28]}
+{"kind":"shape","id":"sh/hojqx07u","slide":10,"bbox":[420,524,440,62]}
+{"kind":"textbox","id":"sh/6h8rylo7","slide":10,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[440,534,105,38]}
+{"kind":"textbox","id":"sh/7i18rqps","slide":10,"text":"RETIDOS D30","textPreview":"RETIDOS D30","textChars":11,"textLines":1,"bbox":[555,539,325,28]}
+{"kind":"textbox","id":"sh/8ja90v6d","slide":10,"text":"≥80% dos pagantes","textPreview":"≥80% dos pagantes","textChars":17,"textLines":1,"bbox":[480,539,350,28]}
+{"kind":"textbox","id":"sh/tkjqt07y","slide":10,"text":"MÉTRICA-NORTE DO TRIMESTRE","textPreview":"MÉTRICA-NORTE DO TRIMESTRE","textChars":26,"textLines":1,"bbox":[55,624,280,22]}
+{"kind":"textbox","id":"sh/qdcrapob","slide":10,"text":"30 estúdios ativados · 6 pagantes · CAC total ≤ R$250","textPreview":"30 estúdios ativados · 6 pagantes · CAC total ≤ R$250","textChars":53,"textLines":1,"bbox":[344,618,820,34]}
+{"kind":"notes","id":"nt/3jd0cc","slide":10,"text":"[Sources]\n- Modelo interno de funil. As taxas são metas de teste, não benchmarks históricos do Canonê.\n[/Sources]\n\nDefinição de ativação: criar um projeto e concluir ao menos um fluxo de valor (briefing, aprovação, horas ou cobrança)."}
+{"kind":"slide","id":"sl/utvzr9","slide":11,"title":"CANONÊ","textShapes":26}
+{"kind":"textbox","id":"sh/6h0jih4n","slide":11,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/tkridc3y","slide":11,"text":"AQUISIÇÃO","textPreview":"AQUISIÇÃO","textChars":9,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/sji147mt","slide":11,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/jup072lw","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/itgjex4b","slide":11,"text":"R$500 por mês exige concentração, não pulverização","textPreview":"R$500 por mês exige concentração, não pulverização","textChars":50,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"textbox","id":"sh/5gri9c32","slide":11,"text":"DIVISÃO MENSAL","textPreview":"DIVISÃO MENSAL","textChars":14,"textLines":1,"bbox":[55,190,250,22]}
+{"kind":"shape","id":"sh/4vy1g7mh","slide":11,"bbox":[55,226,280,56]}
+{"kind":"shape","id":"sh/3qtkjmlg","slide":11,"bbox":[335,226,168,56]}
+{"kind":"shape","id":"sh/2pkja1kv","slide":11,"bbox":[503,226,112,56]}
+{"kind":"textbox","id":"sh/8ny58fat","slide":11,"text":"R$250 Meta","textPreview":"R$250 Meta","textChars":10,"textLines":1,"bbox":[70,241,245,25]}
+{"kind":"textbox","id":"sh/9o7m1kre","slide":11,"text":"R$150 Google","textPreview":"R$150 Google","textChars":12,"textLines":1,"bbox":[352,241,170,25]}
+{"kind":"textbox","id":"sh/mlgn65s3","slide":11,"text":"R$100 reserva","textPreview":"R$100 reserva","textChars":13,"textLines":1,"bbox":[510,241,100,25]}
+{"kind":"textbox","id":"sh/7mp4za9o","slide":11,"text":"Pago","textPreview":"Pago","textChars":4,"textLines":1,"bbox":[55,323,520,40]}
+{"kind":"shape","id":"sh/kje54fax","slide":11,"bbox":[57,386,7,7]}
+{"kind":"textbox","id":"sh/lknmxkri","slide":11,"text":"Meta Ads","textPreview":"Meta Ads","textChars":8,"textLines":1,"bbox":[77,378,520,27]}
+{"kind":"textbox","id":"sh/yxwn25sr","slide":11,"text":"1 campanha de prospecção, 2 criativos de dor/demo; retargeting só com audiência suficiente.","textPreview":"1 campanha de prospecção, 2 criativos de dor/demo; retargeting só com audiência suficiente.","textChars":91,"textLines":1,"bbox":[77,410,520,48]}
+{"kind":"shape","id":"sh/zi54va9c","slide":11,"bbox":[57,478,7,7]}
+{"kind":"textbox","id":"sh/cve50va1","slide":11,"text":"Google Search","textPreview":"Google Search","textChars":13,"textLines":1,"bbox":[77,470,520,27]}
+{"kind":"textbox","id":"sh/dwnmt0r6","slide":11,"text":"Correspondência exata/frase para intenção alta; negativas e landing específica.","textPreview":"Correspondência exata/frase para intenção alta; negativas e landing específica.","textChars":79,"textLines":1,"bbox":[77,502,520,48]}
+{"kind":"shape","id":"sh/dcf2xwja","slide":11,"bbox":[57,570,7,7]}
+{"kind":"textbox","id":"sh/sb6lor2p","slide":11,"text":"Reserva","textPreview":"Reserva","textChars":7,"textLines":1,"bbox":[77,562,520,27]}
+{"kind":"textbox","id":"sh/rqxkvm14","slide":11,"text":"Liberar na semana 3 para o canal vencedor — ou usar em criativo/landing.","textPreview":"Liberar na semana 3 para o canal vencedor — ou usar em criativo/landing.","textChars":72,"textLines":1,"bbox":[77,594,520,48]}
+{"kind":"shape","id":"sh/qp43mhkj","slide":11,"bbox":[650,190,0,430]}
+{"kind":"textbox","id":"sh/5ov2tcjy","slide":11,"text":"Orgânico","textPreview":"Orgânico","textChars":8,"textLines":1,"bbox":[700,190,480,40]}
+{"kind":"textbox","id":"sh/4nmlk72d","slide":11,"text":"O canal que reduz CAC com o tempo","textPreview":"O canal que reduz CAC com o tempo","textChars":33,"textLines":1,"bbox":[700,232,480,26]}
+{"kind":"textbox","id":"sh/3mdkrml8","slide":11,"text":"2×/semana","textPreview":"2×/semana","textChars":9,"textLines":1,"bbox":[700,303,145,25]}
+{"kind":"textbox","id":"sh/il4jyhkn","slide":11,"text":"demonstração curta de uma dor real","textPreview":"demonstração curta de uma dor real","textChars":34,"textLines":1,"bbox":[855,301,325,48]}
+{"kind":"shape","id":"sh/pkz25gji","slide":11,"bbox":[700,358,480,0]}
+{"kind":"textbox","id":"sh/ojqlwb2x","slide":11,"text":"2×/mês","textPreview":"2×/mês","textChars":6,"textLines":1,"bbox":[700,381,145,25]}
+{"kind":"textbox","id":"sh/md0ra9w3","slide":11,"text":"página SEO de intenção comercial","textPreview":"página SEO de intenção comercial","textChars":32,"textLines":1,"bbox":[855,379,325,48]}
+{"kind":"shape","id":"sh/7e983edo","slide":11,"bbox":[700,436,480,0]}
+{"kind":"textbox","id":"sh/8fi9cje9","slide":11,"text":"10/semana","textPreview":"10/semana","textChars":9,"textLines":1,"bbox":[700,459,145,25]}
+{"kind":"textbox","id":"sh/9grq5ovu","slide":11,"text":"contatos personalizados com estúdios","textPreview":"contatos personalizados com estúdios","textChars":36,"textLines":1,"bbox":[855,457,325,48]}
+{"kind":"shape","id":"sh/ypgr69w7","slide":11,"bbox":[700,514,480,0]}
+{"kind":"textbox","id":"sh/zap8fexc","slide":11,"text":"1×/mês","textPreview":"1×/mês","textChars":6,"textLines":1,"bbox":[700,537,145,25]}
+{"kind":"textbox","id":"sh/kby98zex","slide":11,"text":"demo ao vivo, parceria ou comunidade","textPreview":"demo ao vivo, parceria ou comunidade","textChars":36,"textLines":1,"bbox":[855,535,325,48]}
+{"kind":"textbox","id":"sh/lc7qh4vi","slide":11,"text":"Instrumentar: visit → signup → project_created → checkout_started → subscription_active","textPreview":"Instrumentar: visit → signup → project_created → checkout_started → subscription_active","textChars":87,"textLines":1,"bbox":[700,611,480,34]}
+{"kind":"notes","id":"nt/utvzr9","slide":11,"text":"[Sources]\n- https://www.facebook.com/business/ads/pricing\n- https://developers.google.com/search/docs/fundamentals/seo-starter-guide\n- https://developers.google.com/search/docs/essentials\n[/Sources]\n\nA divisão de R$500 segue a solicitação: R$250 Meta, R$150 Google e R$100 de reserva."}
+{"kind":"slide","id":"sl/x8prhv","slide":12,"title":"CANONÊ","textShapes":12}
+{"kind":"textbox","id":"sh/a5k7mdwf","slide":12,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/x8b6h8vq","slide":12,"text":"INVESTIMENTO","textPreview":"INVESTIMENTO","textChars":12,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/w72po3e5","slide":12,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/ni9obyxo","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/mh0nitw3","slide":12,"text":"O teste de 90 dias custa R$1.540 em caixa","textPreview":"O teste de 90 dias custa R$1.540 em caixa","textChars":41,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"shape","id":"sh/ojipk3e9","slide":12,"bbox":[760,190,465,132]}
+{"kind":"textbox","id":"sh/ze9o7yxs","slide":12,"text":"TOTAL 90 DIAS","textPreview":"TOTAL 90 DIAS","textChars":13,"textLines":1,"bbox":[785,214,210,23]}
+{"kind":"textbox","id":"sh/edgnetw7","slide":12,"text":"R$1.540","textPreview":"R$1.540","textChars":7,"textLines":1,"bbox":[785,252,300,56]}
+{"kind":"shape","id":"sh/4vihw7ad","slide":12,"bbox":[760,346,465,92]}
+{"kind":"textbox","id":"sh/5wry5cby","slide":12,"text":"R$40","textPreview":"R$40","textChars":4,"textLines":1,"bbox":[784,367,100,38]}
+{"kind":"textbox","id":"sh/itgfuxs7","slide":12,"text":"domínio .com.br no mês 1\n(renovação anual)","textPreview":"domínio .com.br no mês 1 | (renovação anual)","textChars":42,"textLines":2,"bbox":[905,361,280,55]}
+{"kind":"shape","id":"sh/ju9g32ts","slide":12,"bbox":[760,462,465,143]}
+{"kind":"textbox","id":"sh/w7yxsnah","slide":12,"text":"NÃO INCLUÍDO","textPreview":"NÃO INCLUÍDO","textChars":12,"textLines":1,"bbox":[784,483,200,22]}
+{"kind":"textbox","id":"sh/h87y1sb2","slide":12,"text":"Horas dos sócios, jurídico/contábil e consumo variável de hospedagem, banco, e-mail e IA.","textPreview":"Horas dos sócios, jurídico/contábil e consumo variável de hospedagem, banco, e-mail e IA.","textChars":89,"textLines":1,"bbox":[784,516,405,72]}
+{"kind":"textbox","id":"sh/u5gfqdsb","slide":12,"text":"Mês 1: R$540  •  Mês 2: R$500  •  Mês 3: R$500","textPreview":"Mês 1: R$540  •  Mês 2: R$500  •  Mês 3: R$500","textChars":46,"textLines":1,"bbox":[55,621,650,25]}
+{"kind":"textbox","id":"sh/v6pgzitw","slide":12,"text":"Domínio .br: valor normal de manutenção de R$40/ano segundo Registro.br.","textPreview":"Domínio .br: valor normal de manutenção de R$40/ano segundo Registro.br.","textChars":72,"textLines":1,"bbox":[56,647,1070,20]}
+{"kind":"chart","id":"ch/dwzml43q","slide":12,"name":"","chartType":"bar","bbox":[55,190,650,415]}
+{"kind":"notes","id":"nt/x8prhv","slide":12,"text":"[Sources]\n- https://registro.br/dominio/processo-de-liberacao/ofertas/\n- Orçamento de mídia informado pelo usuário: R$250 Meta + R$150 Google + R$100 reserva por mês.\n[/Sources]\n\nInfraestrutura não foi estimada porque contratos, créditos, uso e volumes atuais não foram informados."}
+{"kind":"slide","id":"sl/xfmshy","slide":13,"title":"CANONÊ","textShapes":16}
+{"kind":"textbox","id":"sh/h4n21c7a","slide":13,"text":"CANONÊ","textPreview":"CANONÊ","textChars":6,"textLines":1,"bbox":[54,24,160,24]}
+{"kind":"textbox","id":"sh/u1w36x8z","slide":13,"text":"CENÁRIOS DE CRESCIMENTO","textPreview":"CENÁRIOS DE CRESCIMENTO","textChars":23,"textLines":1,"bbox":[920,25,280,22]}
+{"kind":"shape","id":"sh/f25kz2pk","slide":13,"bbox":[54,55,1172,0]}
+{"kind":"textbox","id":"sh/4rylcrq1","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1170,681,55,18]}
+{"kind":"textbox","id":"sh/ps7m5c7m","slide":13,"text":"Escala só começa quando retenção sustenta aquisição","textPreview":"Escala só começa quando retenção sustenta aquisição","textChars":51,"textLines":1,"bbox":[54,78,1172,62]}
+{"kind":"shape","id":"sh/3qp43mpg","slide":13,"bbox":[810,190,415,103]}
+{"kind":"textbox","id":"sh/cvylgrqx","slide":13,"text":"8% líquido/mês","textPreview":"8% líquido/mês","textChars":14,"textLines":1,"bbox":[833,207,180,22]}
+{"kind":"textbox","id":"sh/dw7m9w7i","slide":13,"text":"25 contas","textPreview":"25 contas","textChars":9,"textLines":1,"bbox":[833,238,170,35]}
+{"kind":"textbox","id":"sh/xgzelcju","slide":13,"text":"MRR ≈ R$2,6 mil","textPreview":"MRR ≈ R$2,6 mil","textChars":15,"textLines":1,"bbox":[1003,244,195,28]}
+{"kind":"shape","id":"sh/wv6dc729","slide":13,"bbox":[810,318,415,103]}
+{"kind":"textbox","id":"sh/buxwjm1o","slide":13,"text":"15% líquido/mês","textPreview":"15% líquido/mês","textChars":15,"textLines":1,"bbox":[833,335,180,22]}
+{"kind":"textbox","id":"sh/atovahk3","slide":13,"text":"54 contas","textPreview":"54 contas","textChars":9,"textLines":1,"bbox":[833,366,170,35]}
+{"kind":"textbox","id":"sh/lkzepwjq","slide":13,"text":"MRR ≈ R$5,6 mil","textPreview":"MRR ≈ R$5,6 mil","textChars":15,"textLines":1,"bbox":[1003,372,195,28]}
+{"kind":"shape","id":"sh/kjqxgr25","slide":13,"bbox":[810,446,415,103]}
+{"kind":"textbox","id":"sh/jihwnm1k","slide":13,"text":"25% líquido/mês","textPreview":"25% líquido/mês","textChars":15,"textLines":1,"bbox":[833,463,180,22]}
+{"kind":"textbox","id":"sh/yh8fehkz","slide":13,"text":"146 contas","textPreview":"146 contas","textChars":10,"textLines":1,"bbox":[833,494,170,35]}
+{"kind":"textbox","id":"sh/1ovedsjm","slide":13,"text":"MRR ≈ R$15,1 mil","textPreview":"MRR ≈ R$15,1 mil","textChars":16,"textLines":1,"bbox":[1003,500,195,28]}
+{"kind":"shape","id":"sh/0nmd4n21","slide":13,"bbox":[810,574,415,65]}
+{"kind":"textbox","id":"sh/s7qx07ax","slide":13,"text":"GATES","textPreview":"GATES","textChars":5,"textLines":1,"bbox":[830,589,70,20]}
+{"kind":"textbox","id":"sh/d8zetcri","slide":13,"text":"CAC ≤250  •  payback ≤3m  •  retenção D30 ≥80%","textPreview":"CAC ≤250  •  payback ≤3m  •  retenção D30 ≥80%","textChars":46,"textLines":1,"bbox":[910,585,290,39]}
+{"kind":"textbox","id":"sh/q58vyxsr","slide":13,"text":"Hipóteses: início com 10 contas pagantes · ARPA R$103,70 · crescimento líquido após churn.","textPreview":"Hipóteses: início com 10 contas pagantes · ARPA R$103,70 · crescimento líquido após churn.","textChars":90,"textLines":1,"bbox":[55,615,700,34]}
+{"kind":"chart","id":"ch/2tg3qt83","slide":13,"name":"","chartType":"line","bbox":[55,182,700,410]}
+{"kind":"notes","id":"nt/xfmshy","slide":13,"text":"[Sources]\n- Cenários internos calculados a partir de 10 contas, ARPA de R$103,70 e crescimento líquido mensal de 8%, 15% ou 25%.\n- Contexto de categoria: https://www.wiseguyreports.com/reports/project-management-software-for-architect-market\n- Contexto de categoria: https://www.reportsanddata.com/report-detail/architecture-software-market\n- Contexto de categoria: https://www.360iresearch.com/library/intelligence/construction-project-management-software\n[/Sources]\n\nOs cenários não constituem previsão financeira. Crescimento líquido significa novas contas menos cancelamentos."}
+{"kind":"slide","id":"sl/mudu76","slide":14,"title":"CANONÊ / DECISÃO DOS SÓCIOS","textShapes":11}
+{"kind":"shape","id":"sh/ipob6hsn","slide":14,"bbox":[0,0,1280,13]}
+{"kind":"textbox","id":"sh/5sfahcby","slide":14,"text":"CANONÊ / DECISÃO DOS SÓCIOS","textPreview":"CANONÊ / DECISÃO DOS SÓCIOS","textChars":27,"textLines":1,"bbox":[62,50,430,24]}
+{"kind":"textbox","id":"sh/4r6t87ad","slide":14,"text":"Validar antes de escalar","textPreview":"Validar antes de escalar","textChars":24,"textLines":1,"bbox":[62,103,950,78]}
+{"kind":"textbox","id":"sh/v2dsb2tw","slide":14,"text":"Aprovar agora","textPreview":"Aprovar agora","textChars":13,"textLines":1,"bbox":[62,225,300,35]}
+{"kind":"textbox","id":"sh/u14b2xsb","slide":14,"text":"R$1.540 para 90 dias\nregistro do domínio\nStripe em produção\nmetas e rito semanal","textPreview":"R$1.540 para 90 dias | registro do domínio | Stripe em produção | metas e rito semanal","textChars":80,"textLines":4,"bbox":[62,282,300,146]}
+{"kind":"shape","id":"sh/hovadcb2","slide":14,"bbox":[400,222,0,260]}
+{"kind":"textbox","id":"sh/w3mt47ah","slide":14,"text":"Definir responsáveis","textPreview":"Definir responsáveis","textChars":20,"textLines":1,"bbox":[445,225,330,35]}
+{"kind":"textbox","id":"sh/fyhsn690","slide":14,"text":"Produto & onboarding\nGrowth & entrevistas\nFinanceiro, legal & pagamentos\nMétricas & reunião semanal","textPreview":"Produto & onboarding | Growth & entrevistas | Financeiro, legal & pagamentos | Métricas & reunião semanal","textChars":99,"textLines":4,"bbox":[445,282,330,146]}
+{"kind":"shape","id":"sh/ex8be1sv","slide":14,"bbox":[815,222,0,260]}
+{"kind":"textbox","id":"sh/svylwjyp","slide":14,"text":"Próximos 7 dias","textPreview":"Próximos 7 dias","textChars":15,"textLines":1,"bbox":[860,225,340,35]}
+{"kind":"textbox","id":"sh/dw7mpofa","slide":14,"text":"1. Recrutar 5 design partners\n2. Instrumentar eventos do funil\n3. Fechar checklist Stripe/LGPD\n4. Publicar calendário de conteúdo","textPreview":"1. Recrutar 5 design partners | 2. Instrumentar eventos do funil | 3. Fechar checklist Stripe/LGPD | 4. Publicar calendário de conteúdo","textChars":129,"textLines":4,"bbox":[860,282,340,146]}
+{"kind":"shape","id":"sh/qtg3utgj","slide":14,"bbox":[62,535,1138,103]}
+{"kind":"textbox","id":"sh/rup4nex4","slide":14,"text":"REGRA DE ESCALA","textPreview":"REGRA DE ESCALA","textChars":15,"textLines":1,"bbox":[88,557,180,21]}
+{"kind":"textbox","id":"sh/4rylsjyt","slide":14,"text":"Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.","textPreview":"Se atingirmos 6 pagantes, retenção ≥80% e CAC ≤R$250, subir mídia para R$1.000/mês. Caso contrário, corrigir posicionamento e onboarding.","textChars":137,"textLines":1,"bbox":[285,552,885,62]}
+{"kind":"textbox","id":"sh/5s7mlofe","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1150,680,50,18]}
+{"kind":"notes","id":"nt/mudu76","slide":14,"text":"[Sources]\n- Síntese e recomendação baseadas no plano de 90 dias apresentado neste deck.\n[/Sources]"}

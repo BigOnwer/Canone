@@ -3,12 +3,20 @@ import { z } from "zod";
 import { isAuthError, requireAuth, requireBillingAccess } from "@/app/lib/auth-helpers";
 import { syncStripeSubscription } from "@/app/lib/billing";
 import { stripe } from "@/app/lib/stripe";
+import { FREE_TEST_MODE } from "@/app/lib/plans";
 
 const confirmSchema = z.object({
   sessionId: z.string().startsWith("cs_"),
 });
 
 export async function POST(request: NextRequest) {
+  if (FREE_TEST_MODE) {
+    return NextResponse.json(
+      { error: "A confirmação de checkout está desativada durante os testes gratuitos.", code: "FREE_TEST_MODE" },
+      { status: 403 },
+    );
+  }
+
   const ctx = await requireAuth();
   if (isAuthError(ctx)) return ctx;
 

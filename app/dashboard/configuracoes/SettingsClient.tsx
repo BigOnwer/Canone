@@ -26,7 +26,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { PLANS, type PlanKey } from "@/app/lib/plans";
+import { FREE_TEST_MODE, PLANS, type PlanKey } from "@/app/lib/plans";
 
 type Role = "ADMIN" | "ARQUITETO" | "DESIGNER" | "ESTAGIARIO";
 type SettingsTab = "conta" | "escritorio" | "equipe" | "plano" | "seguranca";
@@ -90,13 +90,15 @@ const ROLE_LABELS: Record<Role, string> = {
   ESTAGIARIO: "Estagiário",
 };
 
-const TABS = [
+const ALL_TABS = [
   { id: "conta", label: "Minha conta", description: "Dados pessoais", icon: User },
   { id: "escritorio", label: "Escritório", description: "Identidade e regras", icon: Building2 },
   { id: "equipe", label: "Equipe", description: "Membros e custos", icon: Users },
   { id: "plano", label: "Plano e uso", description: "Limites da assinatura", icon: CreditCard },
   { id: "seguranca", label: "Segurança", description: "Senha de acesso", icon: ShieldCheck },
 ] satisfies Array<{ id: SettingsTab; label: string; description: string; icon: typeof User }>;
+
+const TABS = ALL_TABS.filter((tab) => !FREE_TEST_MODE || tab.id !== "plano");
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
@@ -437,7 +439,11 @@ export default function SettingsClient({
           <div>
             <p className="font-mono-tech text-[10px] tracking-[.16em] text-[#FF4D00]">ADMINISTRAÇÃO / PREFERÊNCIAS</p>
             <h1 className="mt-1 font-display text-3xl font-bold tracking-tight">Configurações</h1>
-            <p className="mt-1 text-sm text-black/50">Gerencie sua conta, escritório, equipe e assinatura.</p>
+            <p className="mt-1 text-sm text-black/50">
+              {FREE_TEST_MODE
+                ? "Gerencie sua conta, escritório e equipe durante o período de testes gratuitos."
+                : "Gerencie sua conta, escritório, equipe e assinatura."}
+            </p>
           </div>
         </header>
 
@@ -617,7 +623,7 @@ export default function SettingsClient({
               </section>
             )}
 
-            {activeTab === "plano" && (
+            {!FREE_TEST_MODE && activeTab === "plano" && (
               <section className="border border-black/10 bg-white">
                 <SectionHeader eyebrow="ASSINATURA" title={`Plano ${planDetails.name}`} description="Acompanhe o consumo dos limites contratados e acesse a gestão de pagamento." />
                 <div className="p-5 sm:p-7">

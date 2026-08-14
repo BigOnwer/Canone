@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { canManageBilling, requireAuth, isAuthError } from "@/app/lib/auth-helpers";
 import { getSubscription, checkPlanLimit, getProjectAccessPolicy } from "@/app/lib/billing";
-import { PLANS, type PlanKey } from "@/app/lib/stripe";
+import { FREE_TEST_MODE, PLANS, type PlanKey } from "@/app/lib/plans";
 
 export async function GET() {
   const ctx = await requireAuth();
@@ -19,6 +19,7 @@ export async function GET() {
   ]);
 
   return NextResponse.json({
+    testMode: FREE_TEST_MODE,
     accessPlan: projectsLimit.plan,
     subscription: {
       ...subscription,

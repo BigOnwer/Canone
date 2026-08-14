@@ -2,8 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAuthError, requireAuth, requireBillingAccess } from "@/app/lib/auth-helpers";
 import { prisma } from "@/app/lib/prisma";
 import { createPortalSession } from "@/app/lib/billing";
+import { FREE_TEST_MODE } from "@/app/lib/plans";
 
 export async function POST(req: NextRequest) {
+  if (FREE_TEST_MODE) {
+    return NextResponse.json(
+      { error: "A gestão de cobrança está desativada durante os testes gratuitos.", code: "FREE_TEST_MODE" },
+      { status: 403 },
+    );
+  }
+
   const ctx = await requireAuth();
   if (isAuthError(ctx)) return ctx;
 

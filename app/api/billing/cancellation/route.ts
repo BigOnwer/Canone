@@ -4,12 +4,20 @@ import { isAuthError, requireAuth, requireBillingAccess } from "@/app/lib/auth-h
 import { syncStripeSubscription } from "@/app/lib/billing";
 import { prisma } from "@/app/lib/prisma";
 import { stripe } from "@/app/lib/stripe";
+import { FREE_TEST_MODE } from "@/app/lib/plans";
 
 const schema = z.object({
   action: z.enum(["schedule", "resume"]),
 });
 
 export async function POST(req: NextRequest) {
+  if (FREE_TEST_MODE) {
+    return NextResponse.json(
+      { error: "A gestão de cobrança está desativada durante os testes gratuitos.", code: "FREE_TEST_MODE" },
+      { status: 403 },
+    );
+  }
+
   const ctx = await requireAuth();
   if (isAuthError(ctx)) return ctx;
 

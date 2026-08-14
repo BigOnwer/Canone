@@ -10,6 +10,7 @@ import {
 import NotificationCenter from "./NotificationCenter";
 import BrandLogo from "./BrandLogo";
 import {
+  FREE_TEST_MODE,
   PLAN_FEATURE_MINIMUM,
   PLANS,
   planIncludesFeature,
@@ -44,6 +45,10 @@ const navItems = [
   { id: "billing", label: "Plano & Billing", icon: CreditCard },
 ] satisfies Array<{ id: Page; label: string; icon: typeof LayoutDashboard; feature?: PlanFeature }>;
 
+const visibleNavItems = FREE_TEST_MODE
+  ? navItems.filter((item) => item.id !== "billing")
+  : navItems;
+
 const mobileNavIds: Page[] = ["dashboard", "projetos", "cotacoes", "comunicacao"];
 
 function getInitials(name?: string | null, email?: string | null) {
@@ -57,7 +62,7 @@ export default function Sidebar({ currentPage, onNavigate, user, onSignOut, onOp
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const currentLabel = currentPage === "projeto-detalhe"
     ? "Detalhes do projeto"
-    : navItems.find((item) => item.id === currentPage)?.label ?? "Painel";
+    : visibleNavItems.find((item) => item.id === currentPage)?.label ?? "Painel";
 
   const navigate = (page: Page) => {
     onNavigate(page);
@@ -108,7 +113,7 @@ export default function Sidebar({ currentPage, onNavigate, user, onSignOut, onOp
 
       {/* Nav */}
       <nav className="flex-1 py-4 space-y-0.5 px-2">
-        {navItems.map((item) => renderNavItem(item, collapsed))}
+        {visibleNavItems.map((item) => renderNavItem(item, collapsed))}
       </nav>
 
       {/* Bottom */}
@@ -189,7 +194,7 @@ export default function Sidebar({ currentPage, onNavigate, user, onSignOut, onOp
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-[#0f0f0f]/95 px-1 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1.5 text-white backdrop-blur-lg lg:hidden"
       >
         {mobileNavIds.map((id) => {
-          const item = navItems.find((entry) => entry.id === id)!;
+          const item = visibleNavItems.find((entry) => entry.id === id)!;
           const Icon = item.icon;
           const mobileLabel = item.id === "comunicacao" ? "Mensagens" : item.label;
           const active = currentPage === item.id || (item.id === "projetos" && currentPage === "projeto-detalhe");
@@ -231,7 +236,7 @@ export default function Sidebar({ currentPage, onNavigate, user, onSignOut, onOp
 
             <div className="scrollbar-hide flex-1 overflow-y-auto px-3 py-4">
               <p className="px-3 pb-2 font-mono-tech text-[9px] tracking-[0.18em] text-white/35">ÁREAS DO ESTÚDIO</p>
-              <div className="space-y-1">{navItems.map((item) => renderNavItem(item))}</div>
+              <div className="space-y-1">{visibleNavItems.map((item) => renderNavItem(item))}</div>
               <div className="mt-4 border-t border-white/10 pt-3">
                 <NotificationCenter collapsed={false} onNavigate={(page, projectId) => { onNavigate(page as Page, projectId); setMobileMenuOpen(false); }} />
                 <button onClick={() => { onOpenTutorial?.(); setMobileMenuOpen(false); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/55 hover:bg-white/10 hover:text-white"><HelpCircle size={17} />Ajuda</button>

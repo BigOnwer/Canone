@@ -7,6 +7,7 @@ import {
   createPlanChangePortalSession,
 } from "@/app/lib/billing";
 import { z } from "zod";
+import { FREE_TEST_MODE } from "@/app/lib/plans";
 
 const schema = z.object({
   plan: z.enum(["pro", "pro_ai", "enterprise"]),
@@ -19,6 +20,16 @@ const PRICE_IDS: Record<"pro" | "pro_ai" | "enterprise", string | undefined> = {
 };
 
 export async function POST(req: NextRequest) {
+  if (FREE_TEST_MODE) {
+    return NextResponse.json(
+      {
+        error: "O checkout está desativado durante os testes gratuitos do Canonê.",
+        code: "FREE_TEST_MODE",
+      },
+      { status: 403 },
+    );
+  }
+
   const ctx = await requireAuth();
   if (isAuthError(ctx)) return ctx;
 

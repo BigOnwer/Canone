@@ -232,7 +232,7 @@ export default function AIAssistant({ onNavigateToBudget }: { onNavigateToBudget
       <header className="flex flex-col gap-4 border-b border-black/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 font-mono-tech text-[10px] tracking-[.18em] text-[#FF4D00]">
-            <Sparkles size={13} /> CANONÊ IA / PLANO PRO IA
+            <Sparkles size={13} /> CANONÊ IA / ACESSO DE TESTE LIBERADO
           </div>
           <h1 className="font-display text-3xl font-bold text-[#0f0f0f]">Assistente de arquitetura</h1>
           <p className="mt-1 max-w-2xl text-sm text-[#625e58]">

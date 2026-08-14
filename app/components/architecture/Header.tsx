@@ -28,7 +28,7 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8 font-mono-tech text-xs uppercase tracking-widest">
           <a href="#blueprint" className="hover:text-accent transition-colors">Plataforma</a>
           <a href="#collaboration" className="hover:text-accent transition-colors">Colaboração</a>
-          <a href="#specification" className="hover:text-accent transition-colors">Planos</a>
+          <a href="#specification" className="hover:text-accent transition-colors">Teste grátis</a>
         </nav>
 
         <div className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest">

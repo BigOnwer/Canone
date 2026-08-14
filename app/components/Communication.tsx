@@ -7,7 +7,7 @@ import {
   Building2, UserPlus, Trash2, Check, Mail,
   RefreshCw, Search, DollarSign,
 } from "lucide-react";
-import { getPlan } from "@/app/lib/plans";
+import { FREE_TEST_MODE, getPlan } from "@/app/lib/plans";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -526,7 +526,9 @@ function TeamPanel({ studio, onUpdated }: { studio: Studio; onUpdated: () => voi
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-violet-900 truncate">{studio.name}</p>
-            <p className="text-xs text-violet-500">Plano {getPlan(studio.plan).name}</p>
+            <p className="text-xs text-violet-500">
+              {FREE_TEST_MODE ? "Acesso de teste gratuito" : `Plano ${getPlan(studio.plan).name}`}
+            </p>
           </div>
         </div>
       </div>

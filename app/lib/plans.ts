@@ -1,6 +1,12 @@
 // ⚠️  Este arquivo é seguro para importar no cliente (browser).
 // Não importa o Stripe SDK nem usa variáveis de ambiente secretas.
 
+/**
+ * Durante a validação do produto, todos os recursos e limites ficam liberados
+ * sem checkout. Defina NEXT_PUBLIC_FREE_TEST_MODE=false para restaurar os planos.
+ */
+export const FREE_TEST_MODE = process.env.NEXT_PUBLIC_FREE_TEST_MODE !== "false";
+
 export const PLANS = {
   free: {
     name: "Free",
@@ -56,6 +62,8 @@ export const PLANS = {
 
 export type PlanKey = keyof typeof PLANS;
 
+export const TEST_ACCESS_PLAN: PlanKey = "enterprise";
+
 export type PlanFeature =
   | "clientPortal"
   | "timeTracking"
@@ -88,6 +96,7 @@ export const PLAN_FEATURE_LABELS: Record<PlanFeature, string> = {
 };
 
 export function planIncludesFeature(plan: PlanKey, feature: PlanFeature) {
+  if (FREE_TEST_MODE) return true;
   return PLAN_ORDER.indexOf(plan) >= PLAN_ORDER.indexOf(PLAN_FEATURE_MINIMUM[feature]);
 }
 

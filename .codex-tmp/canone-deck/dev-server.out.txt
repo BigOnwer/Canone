@@ -1,0 +1,15 @@
+
+> arqui-saas@0.1.0 dev
+> node scripts/run-next.mjs dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://26.139.108.239:3000
+- Environments: .env
+✓ Ready in 5.5s
+○ Compiling proxy ...
+
+○ Compiling / ...
+ GET / 404 in 13.7s (next.js: 13.7s, proxy.ts: 7ms, application-code: 72ms)
+ GET / 404 in 92ms (next.js: 43ms, proxy.ts: 7ms, application-code: 42ms)
+[?25h

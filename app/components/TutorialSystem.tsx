@@ -29,8 +29,7 @@ type TutorialPage =
   | "fornecedores"
   | "portal"
   | "comunicacao"
-  | "orcamento"
-  | "billing";
+  | "orcamento";
 
 interface TutorialSystemProps {
   open: boolean;
@@ -70,7 +69,7 @@ const TOUR_STEPS: TourStep[] = [
     target: "[data-tour='nav-assistente']",
     title: "Ajuda e análise com IA",
     description: "Converse com o assistente sobre o uso do Canonê ou use os dados do projeto para analisar riscos, planejar etapas e preparar respostas.",
-    practicalTip: "Selecione um projeto antes de perguntar para receber orientações contextualizadas. A IA está disponível nos planos Pro IA e Enterprise.",
+    practicalTip: "Selecione um projeto antes de perguntar para receber orientações contextualizadas. Durante os testes, a IA está liberada para todas as contas.",
   },
   {
     target: "[data-tour='nav-projetos']",
@@ -131,12 +130,6 @@ const TOUR_STEPS: TourStep[] = [
     title: "Visão executiva",
     description: "Acompanhe orçamento, valores a receber, atrasos e progresso de toda a carteira de projetos.",
     practicalTip: "Faça uma revisão semanal do relatório para agir antes que pequenos desvios virem prejuízo.",
-  },
-  {
-    target: "[data-tour='nav-billing']",
-    title: "Plano e assinatura",
-    description: "Consulte seu plano, uso e dados da assinatura. O acesso fica separado da gestão financeira dos projetos.",
-    practicalTip: "Este módulo cuida da assinatura do Canonê; cobranças de clientes ficam dentro dos projetos.",
   },
 ];
 
